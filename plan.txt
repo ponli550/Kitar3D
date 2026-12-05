@@ -562,6 +562,52 @@ PROJECT NAME (05 Dec 2026): KITAR3D
 
 
 ==================================================================
+AGENTIC AI UPGRADE (05 Dec 2026, mentor feedback)
+Mentor: show clearly what the AI agents do. A single vision call looks like a chatbot. Kitar3D now runs an agent that plans, calls tools, checks its own results and loops. This section changes M6 and adds M16.
+==================================================================
+
+01 / ONE AGENT, THREE ROLES
+One LLM with vision and tool calling runs a loop: plan, call a tool, read the result, decide the next step. It stops when it is confident or when it hands off. It is presented as three roles:
+| Role              | Tools it calls                                                                                       | What it decides by itself |
+|-------------------|------------------------------------------------------------------------------------------------------|---------------------------|
+| Diagnosis         | identify_appliance (photo + sticker), lookup_library, ask_user (Malay/English), request_photo, verify_part, update_twin | which question to ask next; ranks the likely faults; asks for a part photo to confirm and re-ranks if wrong; stops at the confidence threshold or hands off |
+| Library builder   | hi3d_quote, hi3d_generate (Hi3D MCP: submit, track, fetch GLB), read_resin_marking, propose_joints  | when a model or part is missing, builds it with Hi3D and drafts its parts, materials and joints |
+| Circular decision | calc_repair_economics, calc_burn_energy, route_parts, build_links, find_nearby, create_job_card     | picks the best path for this case; writes a job card for a repair cafe or kedai elektrik when the user can't fix it |
+
+02 / GUARDRAILS (enforced in code, not only in the prompt)
+- Tools that change the JSON check it against the schema. An invalid write is rejected and the agent has to retry.
+- Teardown tools stay locked until the user confirms unplug and discharge. identify_appliance refuses high-voltage categories.
+- Numbers come only from the calculator tools and links only from build_links. The agent explains them; it never writes them.
+- Hi3D jobs cost points: hi3d_quote runs first and a person approves before hi3d_generate runs (this matches the Hi3D MCP rule).
+- Below the confidence threshold, or after 2 failed verifications, the agent hands off with create_job_card instead of guessing.
+- New library entries need a technician's approval.
+- About 8 tool calls per case at most, so the demo never hangs.
+- Demo speed: in the 3-min pitch, cap the run at about 4 tool calls (one question, one verify photo), stream each trace step as it happens, and warm up the API before going on stage. Each vision call takes several seconds, so 8 steps can mean 40-80 s of waiting. The full run is for the judging walkthrough.
+
+03 / LEARNING LOOP
+- record_outcome: after a repair (by the user, a repair cafe or a shop), the real fault and fix are logged against the model.
+- lookup_library then returns the most common faults for that model first, so diagnosis improves with every repair.
+- For the demo, seed the log with the common faults from the repair-cafe volunteer (M12).
+
+04 / WHAT JUDGES SEE
+- An agent trace panel next to the 3D view. Each step shows the plan, the tool called, its result and the JSON change (e.g. "verify_part -> capacitor top bulging -> capacitor.status = confirmed").
+- A judge can answer the agent's questions and watch it change course.
+- The trace is the real log of the run, never a scripted animation (lesson from ClaimWise).
+
+05 / HOW TO MEASURE IT (for the AI Integration score)
+- 5-10 fault cases (from the volunteer and our own fan): diagnosis correct or not, steps taken, questions asked, handoffs.
+- If time allows, compare with the old single call on the same cases.
+
+06 / TIER CHANGES
+- M6 (changed): the agent loop with tools replaces the single vision call. Fallback if the loop breaks during the demo: the single structured call.
+- M16 (new): the agent trace panel, built from the real run log.
+- G16 (new): record_outcome and "most common faults first".
+- G17 (new): handoff job card for a repair cafe or kedai elektrik.
+- The library builder role depends on G2/G15 (live Hi3D) and is cut with them.
+- Cut order for the new items: G17, then G16, then the existing order. Never cut M16.
+
+
+==================================================================
 KITAR3D - CURRENT STATE IN ONE PLACE (05 Dec 2026)
 This section sums up the decisions spread across the sections above. Where they differ, this section is the current one.
 ==================================================================
@@ -577,14 +623,29 @@ Snap a photo of a broken appliance and get suggestions on every path: repair it,
   - tagged with its material and marking (">ABS<", ">ABS-FR<") and sent to its bin from the routing table;
   - added to the shared library after a technician approves it.
   An agent submits the photo to Hi3D through MCP, tracks the job, fetches the GLB and writes it into the JSON. Use flash mode (15 points) live and quality mode (45) for pre-generated demo parts. Fine damage such as burn marks may not show in 3D, so call it a visual model and keep the photo as the evidence.
+- Safety line shown on screen: "Guidance only. Unplug first. If unsure, take it to a repair cafe or technician."
+
+01b / WHO BENEFITS AND THE IMPACT (mentor feedback)
+Problem in one sentence: Malaysians throw away small appliances that could be fixed cheaply, because they can't see inside, don't know which part failed and can't tell whether fixing is worth it; small appliances fall outside the planned take-back scheme.
+| Who                                  | Pain today                                         | What Kitar3D gives them |
+|--------------------------------------|----------------------------------------------------|-------------------------|
+| Households and students (main users) | A broken fan means buying a new one                | a diagnosis in minutes, a 3D look inside, an honest fix / sell / recycle answer; saves money on each repair (estimate, check prices at a kedai elektrik) |
+| Repair cafes (Jom Repair, KakiRepair) | Volunteers diagnose every item from scratch       | items triaged before the event, and a shared 3D library they help build |
+| Kedai elektrik and repair shops      | Wasted inspections, customers who walk away        | pre-diagnosed jobs through the handoff job card (G17), more quotes accepted thanks to the repair-vs-replace card |
+| Recyclers and DOE collection centres | Mixed, contaminated e-waste                        | parts already sorted, with FR-marked plastic kept apart |
+| Communities and the environment      | Plastic burned or dumped                           | less e-waste in general waste and fewer toxic emissions from burning FR plastic |
+Impact, kept in three groups on the slide:
+- Measured at the hackathon: diagnosis accuracy on 5-10 fault cases, time to diagnosis with and without Kitar3D (3-5 students), "would you repair this?" before and after.
+- Per repaired fan (estimate): money saved vs a new fan, about 1.5 kg of plastic plus the motor kept out of waste, years of use instead of about 65 hours of electricity from burning.
+- Scenario (label it as a scenario): 10 repair cafes or shops x 100 repairs a year = 1,000 appliances and about 1.5 t of plastic kept in use.
 
 02 / MUST-HAVE LIST (final numbering)
-- M1  Both official submissions.
+- M1  All submissions by 11:30 on 6 Dec: Attrax demo, Feishu project and PPT form, and the separate Hi3D workshop submission (portfolio.attrax.ai/hi3d). Include an AI and data disclosure: AI tools and models used, data sources, Hi3D proof (model links, screenshots), and what was built during the event.
 - M2  Hi3D used in a core stage, with proof.
 - M3  A real broken fan as the prop.
 - M4  A library of one model (the demo fan) built from parts through Hi3D.
 - M5  JSON as the single source of truth (parts, joints, materials, routes).
-- M6  One vision AI call on the photo returns suggestions for all paths as JSON.
+- M6  An AI agent loop with tools (diagnose, verify, decide) writes the JSON and the suggestions for all paths; fallback is one structured vision call. See "AGENTIC AI UPGRADE".
 - M7  A JSON-driven 3D teardown; the demo fault is the capacitor, with a discharge step.
 - M8  Testing with 3-5 APU students, with evidence.
 - M9  A local-need slide using the verified numbers.
@@ -592,8 +653,11 @@ Snap a photo of a broken appliance and get suggestions on every path: repair it,
 - M11 An unplug safety gate; high-voltage appliances excluded.
 - M12 One repair-cafe volunteer consulted.
 - M13 Burn-vs-fix comparison and part-by-part routing on the decision screen.
-- M14 A sell card with links built from code templates.
-- M15 A 2D "what happens if" path explorer using sourced numbers.
+- M14 (moved to Good as G18, 05 Dec evening) A sell card with links built from code templates.
+- M15 (moved to Good as G19; a static slide covers it) A 2D "what happens if" path explorer using sourced numbers.
+- M16 An agent trace panel next to the 3D view, built from the real run log.
+- Core demo path (protect all of it): photo -> agent (one question + one verify photo) -> trace panel -> exploded 3D fan with the capacitor glowing -> 3-4 step teardown animation -> repair-vs-burn card + part-by-part routing list.
+- Live Hi3D generation (library builder, G2) is shown in the walkthrough only, with pre-generated output as backup. G16 and G17 are pitched as next steps if not built.
 - G15 (new, Good): broken-part 3D through Hi3D (see 01). Pre-generate the demo part. In the cut order it goes just before G1, so it is cut after every other G item.
 
 03 / EVIDENCE PICTURES
@@ -604,10 +668,19 @@ Snap a photo of a broken appliance and get suggestions on every path: repair it,
 - On slides, state the number in our own text and cite the source next to the screenshot, because several headlines do not contain the number.
 - The screenshots are third-party content. Whether they are committed to the public repo is still undecided.
 
-04 / STILL OPEN
+04 / TIMELINE (from 05 Dec evening; there is no overnight campus access)
+- Sat until 18:00 (on site): Hi3D split test and broken-part test; photograph the opened fan part by part; get the repair-cafe contact going (M12).
+- Sat night (off site): Hi3D parts -> JSON twin -> Three.js exploded view and teardown; agent loop with 3-4 tools; trace panel; repair-vs-burn card and routing list.
+- Sun 08:30-10:00: test with 3-5 APU students and record the results (M8); fix what breaks.
+- Sun 10:00-11:30: slides (local need, beneficiaries, impact, FixBot answer, fact/assumption slide), 60-90 s backup video, rehearse to 3 min. Submit all three forms by 11:30 (M1).
+- Sun 13:00: judging walkthrough (full agent run, live Hi3D); 15:00 finalist pitch (4-step run).
+
+05 / STILL OPEN
 - Nothing is built yet.
+- Decide before sharing the repo link with judges: the evidence/ screenshots are third-party news content. Either make the repo private or replace the images with links only.
 - Not done: the repair-cafe contact (M12), the student tests (M8), getting the fan (M3), and the Hi3D split test (20 points).
 - No Malaysian survey exists on people discarding small appliances; our tests have to cover it.
 - Unchecked: whether the name Kitar3D is taken, and whether the sell links open correctly on a real phone.
 - Not tested: how well Hi3D rebuilds a small broken part (capacitor, knob) from one phone photo. Test it together with the split test.
+- Not chosen yet: the LLM for the agent. It needs vision and tool calling; check its cost, since organisers provide no API tokens.
 - Unanswered organiser questions: one project winning both a main award and the Hi3D award; rules on pre-built code and assets; final criteria and prizes.
