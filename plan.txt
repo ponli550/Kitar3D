@@ -1,0 +1,560 @@
+My job is to find good ideas based on judging criteria and the previous winners of similar hackathon as this
+
+
+every joint part of 3d model or simulations values gonna be connected to json and it can be controlled by AI
+
+
+every character/objects/scene not gonna be created straightforward. each have to have parts where its combined and formed the 3d.
+
+
+==================================================================
+HACKATHON BRIEFING (from "Online Briefing.pdf", 04 Dec 2026)
+ATOX x Watcha x TAMAPUSC  |  Special-track partner: Hi3D
+==================================================================
+
+01 / ABOUT THE HACKATHON
+- Theme: "Build for Malaysia."
+- Start with a real user need. Build and test an AI prototype. Demonstrate your work.
+- Organisers:
+  - ATOX: a global outlier community, initiated by builders from Tsinghua University and Peking University.
+  - TAMAPUSC: Technological Association Malaysia, APU Student Chapter (university student chapter).
+  - Watcha: an AI product community focused on discovery, hands-on exploration and real user experiences.
+- Exclusive AI 3D special-track partner: Hi3D, an all-in-one AI 3D creation platform.
+
+02 / PROGRAMME & PARTICIPATION
+- 04 Dec, 13:00-14:00 MYT: Online Briefing (activity overview, tracks, rules and submissions).
+- 05 Dec, 09:00-18:00 MYT: Opening & Building (welcome, team planning, Hi3D Creator Workshop and building).
+- 06 Dec, 08:30-17:30 MYT: Demo & Final (build, submit, showcase, pitch and celebrate).
+- Participation: register individually; build solo or find teammates. Team changes are allowed on site (inform the organisers). In-person attendance is required.
+- Venue (5-6 Dec): Auditorium 3, Block C, Level 9, Asia Pacific University, Kuala Lumpur. Campus entry details: TBC.
+
+03 / CHALLENGE TRACKS
+- Hi3D Special Track, "Imagine Beyond 3D": games, digital art, interactive experiences, product design, creative storytelling.
+- Main tracks:
+  01. Inclusive Services & Language Accessibility
+  02. SMEs & Cross-Border Commerce
+  03. Climate Resilience & Circular Cities
+  04. Smart Mobility & Campus Life
+  05. Education, Skills & Employment
+  06. Community Health & Wellbeing
+- Start with a real need. Show your working prototype, AI contribution and evidence of testing.
+
+04 / HI3D - TECHNOLOGY (Hi3D v3.0)
+- From reference images to detailed 3D models. Generates high-fidelity geometry and textures.
+- 2048^3 voxel resolution; up to 8K texture resolution.
+
+04 / HI3D - WORKFLOW ("Create with Hi3D Agent")
+- Plan, generate and refine 3D workflows through conversation.
+- 01 Agent: create and refine in chat. Plan workflows, review each result and iterate.
+- 02 MCP: connect compatible AI assistants to submit jobs, track progress and retrieve models.
+- Output example: GLB file.
+
+04 / HI3D - APPLICATIONS ("From ideas to 3D creations")
+- Web prototyping, character animation, game prototyping, craft visualisation, product visualisation, 3D printing.
+
+04 / HI3D - SPECIAL TRACK AWARD
+- Hi3D Special Award: RM500, Best AI 3D Creation, one winning team.
+- Use Hi3D in a core stage; register and use Hi3D for one of:
+  01. AI 3D generation
+  02. 3D modelling
+  03. Model refinement and iteration
+- Show proof of actual use; provide any one of:
+  01. Model link
+  02. Process screenshots
+  03. Short workflow description
+- Complete both official hackathon project submissions.
+
+06 / JUDGING ("From demo to final pitch")
+- 13:00-15:00: Project Walkthrough. 6-8 judges score projects individually.
+- 15:00-16:30: Finalist Pitches. Top 10 shortlisted projects.
+- Per finalist project: 3 min pitch + 3 min Q&A.
+- Proposed scoring criteria (pending final approval):
+  - Local Need & Potential Impact: 30% (need to research(news))
+  - Innovation & Creativity: 20% (combination of ideas that can solve )
+  - AI Integration: 20% (each parts connected)
+  - Prototype Execution: 20% (working)
+  - Presentation & Pitch: 10% (slide+voice)
+
+
+==================================================================
+IDEA RESEARCH & DIRECTION (added 05 Dec 2026)
+This is research and decisions only. It is not a build plan or timeline.
+==================================================================
+
+01 / PREVIOUS WINNERS (what we could find)
+- No previous ATOX Malaysia winners exist. This appears to be the first Malaysia edition.
+- Closest proxies for what wins locally:
+  - AI Muda@NADI: TerraScan.
+  - Tencent x UTM: AI Scam Shield.
+  - APU hackathon wins: drone, air purifier, waste sorting, river pollution (hardware + local problem).
+  - Tripothon S1: 3D generation used as the core mechanic, turning physical objects into digital ones.
+- Prize details are unconfirmed. A participant's GitHub mentions "7 awards / RM1,500 grand prize", while Luma only says RM5,000+. The judging criteria are still "pending final approval".
+- Judges have not been identified yet. Luma hosts: SoulRich, Tan Yin Yi, Charles CHEN, Yue Zhang.
+
+02 / IDEA SHORTLIST (ranked against the criteria)
+1. Repair Twin (Track 03 Climate Resilience & Circular Cities). This is the chosen direction; see sections 03-07.
+2. BIM Signing Hands (Track 01). Pursue only if a deaf tester can be reached by 6 Dec. Evidence: about 60 BIM interpreters for 44k-54k deaf Malaysians.
+3. Flood Street Twin (Track 03). It is the obvious idea, the hydrology would be faked, and APU has had many flood projects. Evidence: KL flash floods in Apr, May, Jul and Sep 2026. The figure "25 dead, RM3.1B" for the Dec 2025 floods has an unclear source and needs verifying.
+4. TVET Assembly Tutor (Track 05). Evidence: 36% job mismatch, 31.9% underemployment, more than 100k unfilled jobs.
+- Rejected: SME product configurator, elderly exercise coach, scam rehearsal (scam losses are RM6.95B since 2023, but the space is crowded).
+
+03 / REPAIR TWIN - PROBLEM STATEMENT
+- Problem: Malaysians throw away broken appliances that could be fixed, because they can't see inside them or tell which part failed.
+- How might we: let anyone see inside their broken appliance and know which part to fix, before it goes in the bin?
+- Local evidence:
+  - Less than 25% of e-waste is recycled (DOE, via The Edge).
+  - E-waste imports have been banned since 1 Apr 2026 (Mongabay).
+  - Barriers to repair are covered in The Star (Oct 2026).
+- Weakest point: we have no Malaysian statistic for small-appliance discards. Keep looking.
+- Placeholders that need replacing with real data: the persona "Aina", and the "RM15 part vs RM150 new appliance" comparison.
+- Assumptions to validate with testers on 5 Dec:
+  - Students discard appliances that could be fixed.
+  - The blocker is knowing "which part" failed, not the cost of the part.
+  - People will trust an AI diagnosis.
+
+04 / REPAIR TWIN - HOW PEOPLE USE IT
+Users only photograph the outside of the appliance. A shared library supplies the inside: each model is photographed part by part once (by a contributor), and everyone with the same model benefits. Otherwise users would have to open the appliance first, which defeats the point.
+
+User flow:
+1. Snap: photograph the appliance and its model sticker. AI vision identifies the category, brand and model. (~10 s)
+2. Match: look the model up in the library and load its JSON and part meshes. If the model is not there, load the category template (most standing fans share a motor, capacitor, blades, guard, gear and switch). (~2 s)
+3. Describe: the user describes the symptom in Malay or English, by voice or text (e.g. "kipas tak berpusing, ada bunyi dengung"). The AI asks 1-2 follow-up questions. (~30 s)
+4. Diagnose: the AI ranks the likely parts and writes the result into the JSON (e.g. capacitor status "suspect", highlight true). (~5 s)
+5. See inside: an exploded 3D view rendered from the JSON, with the suspect part glowing. (~20 s)
+6. Teardown: step-by-step instructions. Step 0 is always "unplug". Each step is a joint change in the JSON (guard clip rotates, blade nut slides out), with tools and screw count shown. (2-5 min)
+7. Verify: the user photographs the real part, and the AI confirms or re-ranks. (~15 s)
+8. Decide: fix (part name, rough price, where to buy), print (Hi3D printable model for plastic parts like clips and knobs), repair hub (nearest one), or recycle (proper e-waste drop-off).
+
+Who uses it:
+- Students and households run steps 1-8 when something breaks.
+- Repair-hub volunteers and technicians contribute: they open a model that isn't in the library, photograph each part, run it through Hi3D, and add it to the library as JSON. This happens once per model, and it answers "it only works for one fan".
+- The first owner of a new model can optionally contribute after their own teardown.
+
+Safety: an unplug gate comes before any teardown step. Microwaves, air-cons and other high-voltage appliances are out of scope, because their capacitors can hold a dangerous charge after unplugging. The demo sticks to fans, kettles and rice cookers.
+
+Demo mapping:
+- 3-min pitch: steps 1-8 on a real broken fan on the table.
+- Walkthrough at our table: the contributor path live (photograph a part, Hi3D generates it, it appears in the JSON).
+- Q&A "what if my model isn't listed?": the category template plus the contributor path.
+
+Unproven: whether users will follow a 2-5 minute teardown. Time 3-5 testers. If most quit partway, cut the teardown down to "see inside, then go to a repair hub".
+
+05 / REPAIR TWIN - JSON MODEL (fits my two rules above)
+- Every object is built from parts, never generated as one mesh. A URDF/MJCF-style JSON is the single source of truth:
+  - links: one rigid part each (mesh file, mass, status, highlight)
+  - joints: parent, child, axis, origin, type (revolute / prismatic / fixed), limits (lower, upper, effort, velocity)
+- The AI only writes JSON, and the Three.js scene only renders from JSON. MuJoCo can simulate the same file later (nice to have).
+- Illustrative shape:
+  { "links": [ { "name": "capacitor", "mesh": "capacitor.glb", "status": "suspect", "highlight": true } ],
+    "joints": [ { "name": "guard_clip", "parent": "rear_guard", "child": "front_guard", "type": "revolute",
+                  "axis": [0,0,1], "limits": { "lower": 0, "upper": 1.57 }, "value": 0 } ] }
+
+06 / REPAIR TWIN - MUST / GOOD / NICE TO HAVE
+Must have (never cut):
+- M1  Complete both official submissions.
+- M2  Hi3D used in a core stage, with proof (model link, screenshots or workflow description).
+- M3  A physical broken fan as a prop.
+- M4  A library of one model (the demo fan), built from parts via Hi3D. It also serves as the category template. (This replaced "photograph every part live".)
+- M5  URDF-style JSON as the single source of truth.
+- M6  The AI reads the symptom (Malay/English) and writes the JSON live.
+- M7  A teardown animation driven by the JSON.
+- M8  Testing with 3-5 APU students, with evidence.
+- M9  A local-need slide (<25% e-waste recycled, plus a named real user).
+- M10 Pre-generated assets and a 60-90 s backup video.
+- M11 Unplug safety gate; high-voltage appliances excluded.
+Good to have:
+- G1 JSON panel visible next to the 3D view.
+- G2 Live Hi3D generation during the walkthrough (the contributor path).
+- G3 Part identification from the camera.
+- G4 Repair-hub verdict.
+- G5 Printable replacement part via Hi3D multicolor.
+- G6 Exploded-view slider.
+- G7 Voice input.
+- G8 Test numbers on a slide.
+- G9 Model matching from the sticker photo.
+Nice to have:
+- N1 MuJoCo simulation.
+- N2 A second appliance.
+- N3 AR view.
+- N4 Chinese and Tamil.
+- N5 Parts pricing.
+- N6 "kg of e-waste saved" counter.
+- N7 Actually printing a part.
+- N8 Public URL.
+Cut order when time runs out: N* first, then G7, G6, G3 (and G9 with it), G4, G8, G5, G2, G1. Never cut an M item.
+
+07 / HI3D FACTS (from the MCP, checked 4-5 Dec)
+- Image to 3D only (no text-to-3D). Output is GLB only, with no rigging.
+- Cost in points:
+  - v3.0 quality 45, flash 15
+  - split 20
+  - texture 15 (10 without PBR)
+  - multicolor 10
+  - relief 10 (an EXR depth map; not printable)
+- Balance: 1120 points.
+- Split options: character templates a-f, or general levels low/medium/high.
+- Not tested yet: whether split returns separate meshes or only segments. One test costs 20 points.
+- Paid jobs need a quote first, then explicit confirmation. Uploaded images give a file token valid for 24 h.
+
+08 / LESSONS FROM OTHER TEAMS' WORK (Hydrospark deck, ClaimWise AI app)
+Neither is a confirmed winner; both appear to be entries from other hackathons.
+- Hydrospark (in-pipe turbine + IoT, business-plan deck):
+  - Copy:
+    - A jury Q&A appendix with the hard questions answered in advance.
+    - A "fact / assumption / next step" slide.
+    - A stress test ("what if savings halve?").
+    - A risk matrix and a one-sentence final answer.
+  - Avoid:
+    - No AI and no working prototype (that is 40% of ATOX marks).
+    - A main diagram whose physics is wrong (a pump feeding a turbine in the same loop).
+    - Numbers that don't reconcile (CO2, yearly profit, salaries).
+    - Patents and pilots shown without making clear whose they are.
+    - An opening hook (non-revenue water) that the product doesn't solve.
+    - A product name that changes between slides.
+- ClaimWise AI (claims dashboard):
+  - Copy:
+    - AI findings shown as Accept / Reject cards with a points impact; for us, each card writes into the JSON.
+    - A before/after confidence score.
+    - An AI helper that "does not submit changes".
+  - Avoid:
+    - A fake input: uploaded files are never read, only their names reach the AI. Judges will test with their own file.
+    - Real hospital and company names next to fake data.
+    - Unsourced percentages that contradict each other.
+    - A cosmetic progress timer presented as real AI stages.
+- For us:
+  - Use only our own credibility, e.g. a quote from a repair technician.
+  - Every input the judges can try must really work. If it doesn't, don't show it.
+
+09 / OPEN QUESTIONS FOR THE ORGANISERS
+- Can one project win a main award and the Hi3D RM500?
+- Are pre-built code and pre-generated assets allowed?
+- What are the final criteria and the prize split?
+
+
+==================================================================
+DIRECTION CHANGE (05 Dec 2026): "PASANG" - AI ASSEMBLY GUIDES FOR MUAR FLAT-PACK FURNITURE
+Pasang is now the chosen direction. Repair Twin (sections 03-06 above) is the fallback.
+Why we switched:
+- The obvious Muar idea (a 3D/AR showroom) is the default idea at a Hi3D event, so it will be crowded.
+- Pasang uses the AI to drive the joints, which no other team will do.
+- It keeps the verified Muar evidence.
+- It allows a measurable test (assembly with vs without the guide).
+==================================================================
+
+01 / PROBLEM STATEMENT
+- Problem: Muar's furniture exporters are losing their biggest market and must sell to Saudi Arabia, Africa, Latin America and Europe. Buyers there need assembly instructions in their own language, and in the EU and Saudi Arabia this is a legal requirement. Small factories have no technical writers or illustrators to produce those instructions.
+- How might we: let a small Muar factory produce a clear, compliant assembly guide in any buyer's language from a few photos, in minutes?
+
+02 / EVIDENCE
+Verified:
+- US furniture shipments fell 19.2% to RM3.77B in Jan-Sep 2026, and nearly half of Malaysia's furniture exports go to the US (Bernama, 10 Nov 2026).
+- MATRADE is pushing furniture into Africa, Latin America and Central Asia (The Star, 10 Nov 2026), and into Saudi Arabia with MIFF (The Star, 2 Feb 2026). Exports to Saudi Arabia were RM196M in 2025, up 4.3%.
+- Muar has about 800 factories and makes 55-60% of national furniture exports, per the Muar Furniture Association (older sources say 45-50%).
+- EU: Article 9(7) of the General Product Safety Regulation requires instructions and safety information in a language consumers easily understand, as decided by each member state. English-only may be rejected. Compliance guides stress this for flat-pack furniture. Furniture standards ask self-assembly products for a parts list, a tool list and a fastening diagram in the language of the delivery country (that source is from 2021, so re-check).
+- Saudi Arabia: guides say consumer product manuals must be in Arabic, or Arabic and English, and safety warnings must be in Arabic. These sources are general or electrical guides, so the furniture-specific SASO regulation is not yet confirmed.
+- Malaysian output includes knock-down sets assembled abroad. No figure exists for their share.
+Unverified, so don't put on slides until confirmed:
+- That Muar SMEs struggle to produce manuals (this is the core pain; call a factory or MFA today).
+- Return rates caused by bad instructions. The best lead is an RLA-cited survey that about 80% of consumers would not buy again after a bad instruction experience, but the original study is unclear. A Gitnux "15% returns" figure could not be traced, so don't use it.
+- Middle East instability affected buyers at MIFF 2026, which is a risk to the Saudi growth story.
+
+03 / HOW IT WORKS (USER FLOW)
+Factory side:
+1. Photograph each flat-pack piece and the finished product.
+2. Hi3D generates each part (or splits the finished product). The factory enters real dimensions so the parts are at true scale.
+3. The AI builds the joint graph in JSON: which part connects to which, the joint type (dowel slide = prismatic, cam lock = revolute, screw = prismatic plus revolute), and the fastener and tool for each joint.
+4. The AI orders the assembly steps (base first, a parent before its child, no collisions). It writes the step text in the target languages and generates the parts list, tool list and safety warnings.
+5. Output: an animated web guide reached by a QR code on the box, plus a printable PDF manual with a parts list, a tool list and a fastening diagram for each step.
+End user side:
+6. Scan the QR code to get an animated step-by-step 3D guide in their own language, rotatable at every step.
+7. Photograph the half-built stage. The AI compares it with the expected JSON state and replies "step 3 correct" or "panel B is upside down".
+Feedback (good to have): steps where users get stuck are reported back to the factory.
+
+04 / JSON MODEL
+Same URDF-style file as section 05 above (links plus joints), with these per-joint fields added:
+- fastener (dowel / cam lock / screw / bolt)
+- tool (Allen key 4 mm, screwdriver PH2)
+- step number
+- an assembled value from 0 to 1 that the animation plays
+The AI writes this JSON. The guide, the animation, the PDF and the photo check all read from it.
+
+05 / DEMO AND TEST
+- Demo: a judge assembles a real flat-pack stool by following the Arabic guide, then uses the photo check on one step.
+- Test today:
+  - Buy a flat-pack stool or shelf (Mr DIY or similar, about RM20-60).
+  - 5 students assemble it, half with the paper manual and half with Pasang. Record time and errors.
+  - Ask international students to check how well they understand the Arabic, French and Spanish versions.
+- Validate today: ask one Muar factory or the MFA whether they ship knock-down products, what manuals they ship now, and what new-market buyers have asked for.
+
+06 / PASANG - MUST / GOOD / NICE TO HAVE
+This list replaces the Repair Twin list while Pasang is the direction.
+Must have (never cut):
+- M1  Complete both official submissions.
+- M2  Hi3D used in a core stage, with proof.
+- M3  A real flat-pack item as the prop.
+- M4  One product built from parts through Hi3D, scaled to real dimensions.
+- M5  JSON as the single source of truth (parts, joints, fasteners, tools, step order).
+- M6  The AI generates the step order and step text in at least two languages (Arabic plus Malay or English) from the JSON.
+- M7  An assembly animation driven by the JSON.
+- M8  The with/without test: 5 people, time and errors recorded.
+- M9  A local-need slide (US -19.2%, MATRADE's new markets, the EU and Saudi language rules).
+- M10 Pre-generated assets and a 60-90 s backup video.
+- M11 A public HTTPS link via QR code that works on iPhone and Android.
+Good to have:
+- G1 Photo check of a half-built step (AI vision against the JSON state).
+- G2 Printable PDF manual with parts list, tool list and fastening diagrams.
+- G3 Live Hi3D generation during the walkthrough.
+- G4 JSON panel visible next to the 3D view.
+- G5 AR view of each step.
+- G6 More languages (Spanish, French, Chinese).
+- G7 Voice narration.
+Nice to have:
+- N1 Collision and feasibility check with physics.
+- N2 A second product.
+- N3 Factory dashboard showing where users get stuck.
+- N4 MuJoCo simulation.
+Cut order: N* first, then G7, G6, G5, G4, G3, G2, G1. Never cut an M item.
+
+07 / PASANG - RISKS
+- The core pain is unverified. If no factory confirms it today, the local-need score depends on the regulation argument alone.
+- Flat panels are close to plain boxes, so Hi3D can look unnecessary. Pick a product with curved or carved parts (for example rubberwood chair legs), or generate the finished product and split it.
+- Hi3D split has not been tested (20 points). It decides whether the parts come from Hi3D or have to be built by hand.
+- AI step-order mistakes. Validate in code (a parent must be assembled before its child) and give the factory an approve button.
+- Arabic is written right to left, so the guide and the PDF must render it correctly.
+- Technical terms (cam lock, dowel, Allen key) need a glossary so translations stay consistent.
+- The furniture-specific SASO rule is unconfirmed. The EU requirement is solid.
+
+08 / SOURCES
+- Bernama, US furniture shipments -19.2%: https://www.bernama.com/en/region/news.php?id=2632480
+- The Star, MATRADE new markets: https://www.thestar.com.my/business/business-news/2026/11/10/matrade-eyes-new-export-markets-in-africa-latin-america-central-asia
+- The Star, MATRADE and MIFF in Saudi Arabia: https://www.thestar.com.my/business/business-news/2026/02/02/matrade-miff-aim-for-expansion-in-saudi-arabia
+- KLSE Screener (MFA, 55-60%): https://www.klsescreener.com/v2/news/view/1695561/furniture-players-flag-on-the-ground-realities-as-rising-costs-threaten-rm32-bil-export-target
+- ComplianceGate, GPSR labelling requirements: https://www.compliancegate.com/gpsr-labelling-requirements/
+- FIRA, EU GPSR guide for the furniture industry: https://fira.co.uk/bookshop/products/eu-general-product-safety-regulations-guide-for-the-furniture-industry
+- Intertek, Saudi Arabia labelling requirements: https://www.intertek.com/government/export-import/regulatory-news-updates/news-saudi-arabia/regulatory-update-product-labeling-saudi-arabia/
+- RLA, set-up experience and returns: https://www.rla.org/media/article/view?id=1218
+- The Star, MIFF 2026: https://www.thestar.com.my/news/nation/2026/04/15/miff-2026s-success-underscores-continued-global-reach-and-boosts-the-furniture-trade
+
+
+==================================================================
+FINAL DIRECTION (05 Dec 2026): REPAIR TWIN (E-WASTE) - "ONE WE GO"
+Repair Twin is the project. Pasang (above) and SeatCheck (a child car-seat check, discussed but not written up) are parked.
+The Repair Twin sections above (03 problem, 04 user flow, 05 JSON, 06 Must/Good/Nice) still apply, with the changes below.
+==================================================================
+
+01 / LOCAL NEED - VERIFIED NUMBERS (use these on the slide)
+- Malaysia generates 12.2 kg of e-waste per person a year: third highest in ASEAN and well above the global average of 7.8 kg (Global E-waste Monitor 2024, 2022 data, reported by The Star, 12 Feb 2026). Older articles quote 8.8 kg from an earlier edition, so don't mix the two.
+- The DOE estimated 24.5 million units of e-waste would be discarded in 2025 (Bernama).
+- Less than 25% of e-waste is recycled (DOE, via The Edge, Jun 2026).
+- Household e-waste collection is tiny:
+  - 2,459 tonnes in 2021.
+  - 13,363 tonnes over 10 years.
+  - The DOE's target is only 3,000 tonnes a year from 2026.
+  - There are 157 registered household collection centres.
+- Our own estimate (label it as ours on the slide): 12.2 kg x ~34M people is about 415,000 tonnes a year, so the DOE's collection target covers under 1% of it. The 12.2 kg covers all e-waste, not only households, so present this as an order of magnitude.
+- The absolute ban on e-waste imports took effect on 1 Apr 2026 (Customs Order gazetted 31 Mar 2026), so Malaysia now has to deal with its own e-waste.
+- The planned household e-waste regulations (based on extended producer responsibility, final draft under review, not confirmed in force) cover six big items: TVs, air-conditioners, fridges, washing machines, computers and mobile phones. Small appliances such as fans, kettles, rice cookers, irons and blenders are not among them. This is the gap we target.
+- Why people replace instead of repairing (Ikim, The Star, 19 Oct 2026, "the economics of repair"):
+  - high spare-part costs
+  - limited access to repair services
+  - designs that make repair difficult
+- Malaysia has no right-to-repair law for appliances. The only related rule is Consumer Protection Act 1999 s37 (an implied guarantee that spare parts are available). KPDN's right-to-repair study covers cars only.
+- The repair community exists but is small and volunteer-run:
+  - Repair Cafe Klang Valley
+  - Jom Repair (Zero Waste Malaysia; monthly, focused on toasters, rice cookers and ovens)
+  - KakiRepair (Facebook group and a campervan)
+  - Repair Kopitiam
+  These are our contributors and our source of a named real user.
+- Existing digital tools get little use: the DOE's MyEwaste app only finds collection centres and had 449 downloads by May 2021 (old figure).
+- Still missing: a Malaysian survey on discarding small appliances. Our own testing has to fill this gap.
+
+02 / REVISED PROBLEM STATEMENT
+Malaysia produces 12.2 kg of e-waste per person a year, third highest in ASEAN, and recycles less than a quarter of it. Small appliances like fans and rice cookers fall outside the planned take-back scheme. People throw them away instead of repairing them because they can't see inside, can't tell which part failed, and can't tell whether the fix is worth it.
+How might we: let anyone see inside a broken appliance, find the failed part and get an honest "fix it / print it / take it to a repair cafe / recycle it" answer before it goes in the bin?
+
+03 / COMPETITION (the biggest risk to the innovation score)
+- iFixit FixBot (launched Dec 2025) already does photo or chat diagnosis, step-by-step guides and voice coaching, built on iFixit's guide library. iFixit itself says obscure or rarely repaired devices may have no guide. It does have generic fan guides ("How to Repair a Portable Fan"), so don't claim it can't handle fans.
+- Other AI repair apps exist: "Fix It - Repair Anything w/ AI" and "Fix Stuff AI Repair Assistant".
+- No repair product with a 3D see-inside guide was found.
+- Our difference must be visible in the demo, not just claimed:
+  1. A 3D twin built from parts with Hi3D. You see inside your own model, and the teardown is joint movement, not text or photos.
+  2. Local models and languages: Malaysian brands, Malay, Manglish voice input.
+  3. A library grown by Malaysian repair cafes (the contributor path), which addresses FixBot's own stated gap.
+  4. The decision step connects to local options: the nearest repair cafe, one of the DOE's 157 collection centres, or a Hi3D printable part.
+- Expect the judge question "how is this different from FixBot?" and answer with points 1-4.
+
+04 / HONEST REPAIR ECONOMICS (the decision step must be truthful)
+- Fan motor coil burnt: RM150-300 to replace, which can cost more than a new fan (SAYS). Here the app must say "recycle" and point to a DOE centre.
+- Fan capacitor failure (hums but won't spin): a cheap part, roughly RM5-15 (our estimate; check at a kedai elektrik). This is the demo fault, because it's a clear, cheap fix.
+- Safety: fan run capacitors are rated around 450 V AC. The teardown should include a discharge step after unplugging. High-voltage appliances (microwaves, air-cons) stay out of scope.
+
+05 / CHANGES TO THE MUST / GOOD / NICE LIST
+- M9 local-need slide now uses section 01 above (12.2 kg, <25%, under 1% collected, the import ban, the small-appliance gap).
+- M7 teardown: the demo fault is the fan capacitor, with discharge as a step.
+- New Must, M12: one real repair-cafe volunteer (Jom Repair, Repair Cafe Klang Valley or KakiRepair) consulted today, for the most common faults, a quote and a named user.
+- New Good, G10: a slide that answers "how is this different from FixBot?".
+
+06 / TO DO TODAY (validation only, not a build plan)
+- Message Jom Repair, Repair Cafe Klang Valley or KakiRepair. Ask:
+  - What are the most common fan and rice cooker faults?
+  - What share of the items people bring can be fixed?
+  - Would they contribute a model to the library?
+- Test the three assumptions with 3-5 APU students:
+  - They throw away appliances that could be fixed.
+  - The blocker is knowing "which part" failed, not the part's cost.
+  - They would trust an AI diagnosis.
+- Get a broken standing fan, ideally one with a dead capacitor.
+- Hi3D split test (20 points) on the fan's parts. Quote first, run only after approval.
+
+07 / SOURCES
+- The Star, Malaysia third in ASEAN for e-waste output: https://www.thestar.com.my/news/nation/2026/02/12/third-in-e-waste-output
+- The Edge, DOE says recycling under 25%, EPR plan: https://theedgemalaysia.com/node/806821
+- The Star, move to simplify e-waste disposal: https://www.thestar.com.my/news/nation/2026/03/26/move-to-simplify-e-waste-disposal
+- Bernama, DOE e-waste collection target: https://bernama.com/en/bfokus/news.php?id=2505793
+- Malay Mail, the growing e-waste crisis (2021 collection, MyEwaste): https://www.malaymail.com/amp/news/malaysia/2025/02/07/the-growing-e-waste-crisis-in-malaysia-what-you-need-to-know-and-how-to-act/164970
+- Business Today, household recycling rate not above 25%: https://www.businesstoday.com.my/2024/03/04/managing-e-waste-is-key-to-our-sustainability/
+- The Star, absolute ban on e-waste imports from 1 Apr 2026: https://www.thestar.com.my/news/nation/2026/04/01/absolute-ban-on-e-waste-import-effective-april-1-says-customs
+- Mongabay, total e-waste import ban: https://news.mongabay.com/2026/07/malaysia-clamps-down-on-toxic-trade-with-total-e-waste-import-ban/
+- Malay Mail, the six household e-waste items (2019): https://www.malaymail.com/news/malaysia/2019/05/30/dumping-your-handphone-fridge-or-tv-govt-mulling-new-rules-for-that/1757714
+- The Sun, final draft of household e-waste regulations: https://thesun.my/malaysia-news/nres-scrutinises-final-draft-of-household-generated-e-waste-disposal-regulations-JJ12280081
+- The Star, the high cost of cheap tech (Ikim, economics of repair): https://www.thestar.com.my/tech/tech-news/2026/10/19/the-high-cost-of-cheap-tech-how-disposable-electronics-are-fuelling-an-e-waste-crisis
+- Consumer Protection Act 1999 s37: https://lawplayer.com/my/article/act-599/s-37
+- The Star, reviving the mission to fix in Klang Valley: https://www.thestar.com.my/metro/metro-news/2026/03/30/reviving-the-mission-to-fix-in-klang-valley
+- Zero Waste Malaysia, Jom Repair: https://zerowastemalaysia.org/jomrepair-community-programme/
+- FMT, KakiRepair: https://www.freemalaysiatoday.com/category/top-lifestyle/2022/10/25/kakirepair-the-community-that-asks-why-throw-when-you-can-fix
+- SAYS, appliance maintenance costs (fan coil RM150-300): https://says.com/my/lifestyle/home-appliances-malaysians-always-forget-to-maintain
+- iFixit, introducing FixBot: https://www.ifixit.com/News/114700/introducing-fixbot
+- iFixit, How to Repair a Portable Fan: https://www.ifixit.com/Guide/How+to+Repair+a+Portable+Fan/98015
+
+
+==================================================================
+ADDITION (05 Dec 2026): END-OF-LIFE SUGGESTIONS SHOWN TO THE USER
+Waste-to-energy is not a project on its own (see the reasons below). It is the last step of Repair Twin's decision screen, and the user sees these suggestions in the app.
+==================================================================
+
+01 / WHAT THE USER SEES ON THE DECISION SCREEN
+a) Burn vs fix comparison, calculated for their appliance from the JSON:
+   - "Burning this fan's plastic: about 3-4 kWh, enough to run the fan for about 60-70 hours (2-3 days)."
+   - "Fixing the capacitor (about RM5-15): years more use."
+   - Headline: "Burning it gives you 3 days of breeze. Fixing it gives you 3 years."
+   - Always labelled as an estimate.
+b) Where each part goes, listed part by part:
+   | Part type                                          | Suggestion shown to the user                                   |
+   |----------------------------------------------------|----------------------------------------------------------------|
+   | Working part                                       | reuse or repair                                                |
+   | Copper motor coil                                  | metal recycler (it is worth money)                             |
+   | Clean PP/ABS (no FR marking)                       | plastic recycler                                               |
+   | Plastic marked FR (flame retardant)                | licensed hazardous-waste facility only; never burn it or put it in general waste |
+   | Mixed plastic that can't be recycled and isn't halogenated | energy recovery (waste-to-energy), last resort          |
+c) The nearest place for each stream: a repair cafe, one of the DOE's 157 collection centres, a scrap-metal buyer, or a plastic recycler.
+d) The text is in Malay and English, like the rest of the app.
+
+02 / DATA NEEDED IN THE JSON (the material passport)
+- For each part (link): material (PP, ABS, PC+ABS, copper, steel), marking as moulded on the part (e.g. ">ABS-FR<"), mass_kg, and its route (reuse / metal / plastic / hazardous / energy).
+- For each appliance: rated power in watts (e.g. a 50-60 W fan) and a typical repair cost for each fault.
+- Calculation, in code (no AI needed):
+  - energy_kWh = sum of (mass_kg x heating value) for plastic parts that can be burned, x plant efficiency, / 3.6.
+  - Assumed heating value about 40 MJ/kg (PP about 44, ABS about 35-40). Assumed plant efficiency about 22%.
+  - Running hours = energy in Wh / the appliance's rated watts.
+  - FR-marked plastic is left out of the energy figure, because it must not be burned. The screen says so.
+
+03 / TIERS
+- M13 (Must): the decision screen shows the burn-vs-fix comparison and the part-by-part suggestions, calculated by rules from the JSON passport. This is cheap and needs no AI.
+- G11 (Good): the camera reads the resin marking moulded into each part (">PP<", ">ABS-FR<") during the teardown, and the AI fills in or corrects the passport. This is the extra AI task.
+- Cut order: G11 is cut before G1 (G11 sits just before G1 in the cut order).
+
+04 / WHY WASTE-TO-ENERGY IS NOT THE MAIN IDEA (for Q&A)
+- About 25% of e-waste plastic contains brominated flame retardants. Burning it produces dioxins, furans and brominated compounds. Pyrolysis needs the bromine removed first. The older retardants (PBDEs) are banned under the Stockholm Convention.
+- Energy recovery ranks below recycling. The World Bank names PP and ABS from home appliances (about 70 kt of plastic waste a year in Malaysia) as plastics to recycle.
+- The news hook is still useful:
+  - The Jeram WtE plant began commercial operation in May 2026 (1,700 t a day, 26 MW).
+  - Ladang Tanah Merah handles 800 t a day (15 MW).
+  - Sungai Udang (RM660M) is due by 2029.
+  - The national plan is 18 WtE plants by 2040 (up to 600 MW).
+- These plants burn household rubbish, and household e-waste is not regulated as hazardous waste, so appliance plastic can end up there. This is why the app tells users not to put FR-marked plastic in general waste.
+
+05 / SOURCES
+- The Star, Malaysia bets on waste-to-energy: https://www.thestar.com.my/esg/2026/06/26/malaysia-bets-on-waste-to-energy-technology
+- The Star, second WtE plant from 2029: https://www.thestar.com.my/news/nation/2025/06/19/second-waste-to-energy-plant-to-operate-from-2029-says-nga
+- The Star, making WtE ambitions a reality: https://www.thestar.com.my/business/business-news/2026/04/04/making-wte-ambitions-a-reality
+- Biofuels Digest, Malaysia approves 18 WtE projects: https://biofuelsdigest.com/malaysia-approves-18-wte-projects/
+- PubMed, thermochemical recycling of WEEE plastics with BFRs: https://pubmed.ncbi.nlm.nih.gov/32638300/
+- PMC, review of BFRs in e-waste plastics: https://pmc.ncbi.nlm.nih.gov/articles/PMC7712128/
+- World Bank, Malaysia E&E plastics report: https://openknowledge.worldbank.org/server/api/core/bitstreams/dc583bce-9090-4321-85e9-71e6dff728db/content
+- The Star (2019), no law against household e-waste disposal: https://thestar.com.my/news/nation/2019/05/30/no-law-against-household-ewaste-disposal-despite-risk
+
+
+==================================================================
+SCOPE UPDATE (05 Dec 2026): SNAP ONE PHOTO, GET SUGGESTIONS ON EVERY PATH
+The user snaps a photo and gets suggestions for repair, selling, making something new (upcycling), recycling and disposal. They can also explore what happens to each material on each path.
+Rule for every output: pick the easiest format that reliably works.
+==================================================================
+
+01 / SUGGESTION TYPES AND THE FORMAT CHOSEN FOR EACH
+- Order of the cards on screen (this order is itself the message): repair, then sell or reuse, then upcycle, then recycle, then energy recovery, then landfill.
+| Path        | What the user gets                                       | Format (easiest that works)                                          |
+|-------------|----------------------------------------------------------|----------------------------------------------------------------------|
+| Repair      | diagnosis, part, steps                                   | 3D teardown in Three.js (the core; Hi3D parts and JSON joints) plus text steps |
+| Sell/reuse  | where to sell or give it away, rough price               | text card plus links built in code from templates                    |
+| Upcycle     | an idea for a new product from the parts, with steps     | text steps; the parts it uses are highlighted in the same 3D viewer (no new animation) |
+| Recycle     | where each part goes (the routing table above)           | text cards plus Google Maps links                                    |
+| Burn/landfill | what happens if it is burned or dumped                 | 2D path explorer (section 03)                                        |
+- Snap: use a plain file input with the phone camera (input type="file" accept="image/*" capture="environment"). It works on any phone with no camera code.
+- AI: one vision call on the photo returns a single structured JSON: category, model guess, condition, and suggestions for repair, sell, upcycle and recycle. One renderer draws all the cards from it.
+- Upcycle safety: only non-electrical parts (blades, guard, base, housing). Never suggest rewiring mains motors or cables.
+
+02 / SELL LINKS - HOW TO MAKE THEM RELIABLE
+- Never let the AI write URLs; invented links break during the demo. The AI only returns the item name and keywords. Code builds the links from fixed templates:
+  - Carousell: https://www.carousell.com.my/search/<item>
+  - Mudah: https://www.mudah.my/malaysia/for-sale?q=<item>
+  - Facebook Marketplace: https://www.facebook.com/marketplace/kualalumpur/search?query=<item>
+  - Scrap buyers and e-waste centres: https://www.google.com/maps/search/?api=1&query=<e.g. kedai besi buruk / e-waste collection>
+- Scraping marketplaces is ruled out. Checked 5 Dec from a script: Carousell and Mudah returned 403 (bot blocking) and Facebook returned 400 (needs login). Only the Google Maps link returned 200. The links open fine in a real browser, but open each one on a real phone before the demo.
+- Price estimate (good to have): an LLM with web search returns a price range with sources. If it fails, show only the links.
+
+03 / PATH EXPLORER - "WHAT HAPPENS IF..." (the circular process)
+Each path leads to the next state, and the user taps a path to see its outcome. The numbers come from a fixed table with sources, never from the AI. The AI only picks and explains the path.
+- Repair: the product stays in use. This is the best outcome; show it first. (The emissions saved by not buying a new fan have no source yet, so don't quote a number.)
+- Sell/reuse: someone else uses it, and the loop continues.
+- Upcycle: the parts become a new product (planter, wall decor, storage). The loop continues, outside the appliance.
+- Recycle: clean PP/ABS is shredded and turned into pellets for new plastic products. Quality drops with each cycle (downcycling). Saves about 1.1-3.6 kg CO2e per kg compared with today's mix of burning and landfill (EU JRC). Compared with making new plastic, the saving is about 0.15-1.5 kg CO2e per kg.
+- Burn (waste-to-energy):
+  - About 2.4 kWh of electricity per kg (40 MJ/kg x 22% / 3.6). For the fan that is about 3-4 kWh, which runs it for about 60-70 hours.
+  - About 3 kg of CO2 released per kg of PP (PP is about 86% carbon). The net figure after crediting the energy is about 1.8 kg CO2e per kg for mixed plastic (BASF LCA, an industry source).
+  - The remaining ash goes to landfill.
+  - FR-marked plastic must not be burned (dioxins and furans).
+  - The loop ends here.
+- Landfill or dumped in nature ("composting"):
+  - PP and ABS do not compost at all. They break into microplastics instead of disappearing.
+  - Published half-life estimates range from years to over 1,000 years depending on thickness and conditions. An HDPE bottle is estimated at about 250 years in landfill or soil, and about 58 years at sea. Thick parts such as a fan base are at the slow end: centuries (Chamas et al. 2020).
+  - Never use the popular "450 years" figure. A 2020 review traced it to infographics with no scientific source.
+  - The loop ends here.
+- Format: a 2D flow diagram (HTML/SVG) with these numbers on each arrow. It is cheaper and clearer than 3D.
+- The numbers are worked out per appliance from the JSON passport (mass and material of each part) multiplied by the factors above.
+
+04 / TIER CHANGES
+- M6 (changed): one vision AI call returns the suggestions JSON for all paths (repair, sell, upcycle, recycle). The upcycle text comes from this call at no extra cost.
+- M14 (new): a sell card with links built from code templates (Carousell, Mudah, Facebook Marketplace, Google Maps). Every link tested on a real phone.
+- M15 (new): a 2D path explorer (repair / recycle / burn / landfill) using the sourced factor table.
+- G12 (new): parts used in the upcycle idea are highlighted in the 3D viewer.
+- G13 (new): price estimate from an LLM with web search, with sources (fallback: links only).
+- G14 (new): 3D animation of each fan part flying to its bin (reuse / metal / plastic / hazardous / energy), driven by the JSON routes.
+- N9 (new): Hi3D generates a 3D preview of the upcycled product (pre-generate it for the demo).
+- Cut order for the new items: N9, then G14, G13, G12, then the existing order. Never cut M14 or M15.
+
+05 / SOURCES
+- Chamas et al. 2020, Degradation Rates of Plastics in the Environment (ACS Sustainable Chem. Eng.): https://escholarship.org/uc/item/1sh070qz
+- Suh Lab summary of half-lives (UCSB): https://suhlab.bren.ucsb.edu/suh-lab-blog/what-do-we-know-about-time-needed-plastics-degrade-environment
+- 2020 review tracing the "450 years" claim: https://pmc.ncbi.nlm.nih.gov/articles/PMC7334500
+- WBUR, the missing science behind plastic lifetimes: https://www.wbur.org/news/2020/07/03/plastic-data-environmental-lifetime-infographics-research
+- EU JRC, recycling GHG savings: https://publications.jrc.ec.europa.eu/repository/bitstream/JRC132067/JRC132067_01.pdf
+- BASF ChemCycling LCA (industry source; incineration about 1.8 kg CO2e/kg mixed plastic): https://www.basf.com/global/documents/en/sustainability/we-drive-sustainable-solutions/LCA_ChemCycling_Slide_deck.pdf
+
+
+==================================================================
+PROJECT NAME (05 Dec 2026): KITAR3D
+==================================================================
+- The project is called Kitar3D. It replaces the working title "Repair Twin" used in the sections above.
+- "Kitar" means "cycle" in Malay, as in "kitar semula" (recycle). It covers every path in the app: repair, sell, upcycle and recycle. "3D" names the core feature and suits the Hi3D track.
+- Tagline: "Snap. Kitar. Jangan buang." (Snap. Cycle. Don't throw away.)
+- Not checked yet: whether the name is already used by another app or company. Search before it goes on the slides.
