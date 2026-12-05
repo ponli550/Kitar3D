@@ -1,7 +1,126 @@
-import { FlowDiagram } from './components/FlowDiagram';
-import { diagnosisFlow } from './components/flows';
+import { useEffect, useState } from 'react';
+import { api, fileToDataUrl, type Health } from './api';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Handover, Inventory, ModelPart, OrgType, UpcycleRun } from './types';
+import type { FleetData } from './components/FleetReport';
+import type { StartInput } from './components/StartForm';
+import { Shell, type Route } from './pages/Shell';
+import { Landing } from './pages/Landing';
+import type { Hi3dWork } from './components/Hi3dShowcase';
+import { DiagnosisView } from './pages/DiagnosisView';
+import { UpcycleView } from './pages/UpcycleView';
+import { FleetView } from './pages/FleetView';
+import { WrittenOffView } from './pages/WrittenOffView';
 
-// The page is not built yet. Components are developed in Storybook: pnpm storybook.
+const routeOf = (hash: string): Route => (hash.startsWith('#/item') ? 'item' : hash.startsWith('#/assets') ? 'assets' : 'about');
+const NONE: Inventory = { materials: [], tools: [] };
+type WrittenOff = { analysis: Analysis; aspect: Aspect; result: AspectResult | null; confirm: Record<string, boolean> };
+type Make3D = { source: { mime: string; image_base64: string } | null; quote: Hi3dQuote | null; balance: number | null; task: Hi3dTask | null; usage: Hi3dUsage | null };
+const NO_3D: Make3D = { source: null, quote: null, balance: null, task: null, usage: null };
+type Upcycle = { handover: Handover; options: (Inventory & { note?: string }) | null; inventory: Inventory; run: UpcycleRun | null; check: CheckResult | null; concept: Concept | null; approved: boolean };
+
+// All state and every request live here. The pages below only show what they are given.
 export default function App() {
-  return <main className="k-stack"><FlowDiagram title="Diagnosis" rows={diagnosisFlow} /></main>;
+  const [route, setRoute] = useState<Route>(() => routeOf(location.hash));
+  const [health, setHealth] = useState<Health | 'down' | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [run, setRun] = useState<AgentRun | null>(null);
+  const [up, setUp] = useState<Upcycle | null>(null);
+  const [report, setReport] = useState<FleetData | null>(null);
+  const [off, setOff] = useState<WrittenOff | null>(null);
+  const [m3d, setM3d] = useState<Make3D>(NO_3D);
+  const [work, setWork] = useState<Hi3dWork | null>(null);
+  const [sample, setSample] = useState<{ category: string; links: ModelPart[] } | null>(null);
+
+  useEffect(() => {
+    const on = () => { setRoute(routeOf(location.hash)); setError(null); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', on);
+    api.health().then(setHealth, () => setHealth('down'));
+    api.model('standing-fan').then(setSample, () => setSample(null));
+    // The record of what the team made with Hi3D: a static file next to the picture and the model it lists.
+    fetch('/hi3d/work.json').then(r => (r.ok ? r.json() : null)).then(setWork, () => setWork(null));
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+
+  // One request at a time; a failure becomes a sentence on the page and changes nothing else.
+  async function go<T>(work: () => Promise<T>, done: (value: T) => void) {
+    setBusy(true); setError(null);
+    try { done(await work()); } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); } finally { setBusy(false); }
+  }
+  const patchUp = (p: Partial<Upcycle>) => setUp(u => (u ? { ...u, ...p } : u));
+
+  const startUpcycle = (handover: Handover) => {
+    setUp({ handover, options: null, inventory: NONE, run: null, check: null, concept: null, approved: false });
+    void go(() => api.inventory(), options => patchUp({ options }));
+  };
+  const design = (r: UpcycleRun, u: Upcycle) => {
+    patchUp({ run: r, check: null });
+    if (r.design) void go(() => api.designCheck({ session_id: u.handover.session_id, design: r.design!, inventory: u.inventory }), check => patchUp({ check }));
+  };
+
+  // The item is recognised first. A written-off kind of device goes to the options; anything else goes to the diagnosis agent.
+  const start = (input: StartInput) => go(async () => {
+    const analysis = await api.analyze(input);
+    if (!analysis.model_id) throw new Error(`${analysis.message ?? 'This kind of item is not known yet.'} Recognised as: ${analysis.item.category ?? 'nothing'}.`);
+    if (analysis.kind === 'total_loss') return { analysis, result: await api.aspect('sell_parts', { session_id: analysis.session_id }) };
+    return { run: await api.agentStart(input) };
+  }, r => ('run' in r ? setRun(r.run!) : setOff({ analysis: r.analysis!, aspect: 'sell_parts', result: r.result!, confirm: {} })));
+  const showAspect = (o: WrittenOff, aspect: Aspect, confirm = o.confirm) => {
+    setOff({ ...o, aspect, confirm, result: null });
+    void go(() => api.aspect(aspect, { session_id: o.analysis.session_id, confirm }), result => setOff(x => (x ? { ...x, result } : x)));
+  };
+
+  // Hi3D. Asking the price spends nothing; the job is sent only when the user presses the spend button with that price.
+  const quote3d = (source: 'concept' | File) => go(async () => {
+    let src: Make3D['source'];
+    if (source === 'concept') src = { mime: up?.concept?.image.mime ?? 'image/png', image_base64: up?.concept?.image.base64 ?? '' };
+    else { const m = /^data:([^;]+);base64,(.*)$/s.exec(await fileToDataUrl(source)); src = { mime: m![1], image_base64: m![2] }; }
+    const q = await api.hi3dGenerate(src);
+    const balance = await api.hi3dBalance().then(b => b.credits, () => null);
+    return { source: src, quote: q.quote, balance };
+  }, r => setM3d(m => ({ ...m, ...r })));
+  const poll = (task_id: string) => api.hi3dTask(task_id).then(task => {
+    setM3d(m => ({ ...m, task }));
+    if (task.done) void api.hi3dUsage().then(usage => setM3d(m => ({ ...m, usage })), () => {});
+    else window.setTimeout(() => poll(task_id), 6000);
+  }, e => setError(e instanceof Error ? e.message : 'The Hi3D job could not be checked.'));
+  const approve3d = (credits: number) => m3d.source && go(() => api.hi3dGenerate({ ...m3d.source!, approve_credits: credits }), r => {
+    if (r.status !== 'submitted' || !r.task_id) { setError(r.message ?? 'Hi3D did not accept the job.'); return; }
+    setM3d(m => ({ ...m, task: { kind: 'generate', task_id: r.task_id!, state: 'submitted', url: null, cover_url: null, credits_consumed: null, done: false } }));
+    poll(r.task_id);
+  });
+
+  let page;
+  if (route === 'about') page = <Landing models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} />;
+  else if (route === 'assets') page = (
+    <FleetView report={report} busy={busy} error={error} onReset={() => setReport(null)}
+      onSubmit={(input: { csv: string; org_type: OrgType }) => go(() => api.fleet(input), setReport)} />
+  );
+  else if (up) page = (
+    <UpcycleView handover={up.handover} options={up.options} inventoryNote={up.options?.note} inventory={up.inventory} run={up.run} check={up.check} concept={up.concept} approved={up.approved} busy={busy} error={error}
+      onInventory={inventory => patchUp({ inventory })}
+      onStart={() => go(() => api.upcycleStart({ session_id: up.handover.session_id, inventory: up.inventory }), r => design(r, up))}
+      onAnswer={answers => up.run && go(() => api.upcycleReply({ upcycle_id: up.run!.upcycle_id, answers }), r => design(r, up))}
+      onConcept={() => up.run && go(() => api.conceptStart({ upcycle_id: up.run!.upcycle_id }), concept => patchUp({ concept }))}
+      onRevise={change => up.concept && go(() => api.conceptRevise({ concept_id: up.concept!.concept_id, change }), concept => patchUp({ concept }))}
+      onApprove={() => { patchUp({ approved: true }); setM3d(NO_3D); void api.hi3dUsage().then(usage => setM3d(m => ({ ...m, usage })), () => {}); }}
+      make3d={{ quote: m3d.quote, balance: m3d.balance, task: m3d.task, usage: m3d.usage, onQuote: quote3d, onApprove: approve3d }}
+      onBack={() => { setUp(null); setError(null); }} />
+  );
+  else if (off) page = (
+    <WrittenOffView category={off.result?.model.category ?? off.analysis.item.category ?? 'item'} aspect={off.aspect} result={off.result} busy={busy} error={error}
+      onAspect={aspect => showAspect(off, aspect)}
+      onConfirm={kind => showAspect(off, off.aspect, { ...off.confirm, [kind]: true })}
+      onReset={() => { setOff(null); setError(null); }} />
+  );
+  else page = (
+    <DiagnosisView run={run} busy={busy} error={error}
+      onStart={start}
+      onUnplug={() => run && go(() => api.agentReply({ agent_id: run.agent_id, unplugged: true }), setRun)}
+      onAnswer={answer => run && go(() => api.agentReply({ agent_id: run.agent_id, answer }), setRun)}
+      onPartPhoto={photo => run && go(async () => api.agentReply({ agent_id: run.agent_id, photo: await fileToDataUrl(photo) }), setRun)}
+      onUpcycle={startUpcycle}
+      onReset={() => { setRun(null); setError(null); }} />
+  );
+  return <Shell route={route} server={health === 'down' ? 'down' : health ? { llm: health.llm } : null}>{page}</Shell>;
 }

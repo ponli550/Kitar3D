@@ -1,0 +1,76 @@
+import type { CheckResult, Concept, Handover, Inventory, UpcycleRun } from '../types';
+import { FlowDiagram } from '../components/FlowDiagram';
+import { upcycleRows, type UpcycleStage } from '../components/flows';
+import { InventoryPicker } from '../components/InventoryPicker';
+import { PreferenceForm } from '../components/PreferenceForm';
+import { DesignSheet } from '../components/DesignSheet';
+import { DesignCheck } from '../components/DesignCheck';
+import { ConceptPanel } from '../components/ConceptPanel';
+import { RecoveryList } from '../components/RecoveryList';
+import { DesignModel3D } from '../components/DesignModel3D';
+import { Make3DPanel, type Make3DProps } from '../components/Make3DPanel';
+import { CostSheet } from '../components/CostSheet';
+import './pages.css';
+
+export type UpcycleProps = {
+  handover: Handover | null; options: Inventory | null; inventoryNote?: string; inventory: Inventory;
+  run: UpcycleRun | null; check: CheckResult | null; concept: Concept | null; approved?: boolean; busy?: boolean; error?: string | null;
+  /** The Hi3D decision, shown once the design is accepted. */
+  make3d?: Omit<Make3DProps, 'hasConcept' | 'busy'> | null;
+  onInventory: (value: Inventory) => void; onStart: () => void; onAnswer: (answers: string[]) => void;
+  onConcept: () => void; onRevise: (change: string) => void; onApprove: () => void; onBack: () => void;
+};
+
+/** The upcycle studio: stock check, questions, design, check, concept. It only shows what the backend returned. */
+export function UpcycleView(p: UpcycleProps) {
+  const design = p.concept?.design ?? p.run?.design ?? null;
+  const stage: UpcycleStage = p.approved ? 'approved' : p.concept ? 'concept' : design ? (p.check && !p.check.ok ? 'refused' : 'design') : p.run ? 'questions' : 'inventory';
+  return (
+    <div className="k-page">
+      <div className="k-page__main">
+        <div className="k-page__item k-card">
+          <div>
+            <span className="k-page__kicker">Upcycle studio</span>
+            <p className="k-page__itemname">{p.handover ? p.handover.reason : 'Make something from the safe parts'}</p>
+          </div>
+          {p.run?.llm === 'mock' && <span className="k-tag k-tag--warning">stand-in designer: no model key on the server</span>}
+          <button type="button" className="k-page__reset" onClick={p.onBack}>Back to the item</button>
+        </div>
+        {p.error && <p className="k-page__error" role="alert">{p.error}</p>}
+        {stage === 'inventory' && (
+          p.options ? (
+            <>
+              <InventoryPicker options={p.options} value={p.inventory} onChange={p.onInventory} note={p.inventoryNote} disabled={p.busy} />
+              <div className="k-page__row k-page__row--end"><button type="button" className="k-button" disabled={p.busy} onClick={p.onStart}>{p.busy ? 'Starting…' : 'Start designing'}</button></div>
+            </>
+          ) : !p.error && <p className="k-card k-muted" aria-live="polite">Loading the stock list…</p>
+        )}
+        {stage === 'questions' && p.run && (p.run.questions.length > 0
+          ? <PreferenceForm key={p.run.upcycle_id} questions={p.run.questions} onAnswer={p.onAnswer} busy={p.busy} />
+          : <p className="k-card">{p.run.message ?? 'The agent returned no design and no question.'}</p>)}
+        {p.concept && !p.approved && <ConceptPanel concept={p.concept} onRevise={p.onRevise} onApprove={p.onApprove} busy={p.busy} />}
+        {p.approved && (
+          <section className="k-card k-page__approved">
+            <span className="k-stamp">Design accepted</span>
+            <p>The build sheet below is your guide. It is kept for this session only: there is no saving to an account yet.</p>
+            <button type="button" className="k-page__reset" onClick={() => window.print()}>Print the build sheet</button>
+          </section>
+        )}
+        {p.approved && p.make3d && <Make3DPanel {...p.make3d} hasConcept={p.concept?.image.state === 'ready'} busy={p.busy} />}
+        {p.approved && design && (
+          <CostSheet product={design.title}
+            jobs={p.make3d?.task && p.make3d.quote && p.make3d.task.state !== 'failed' ? [{ step: '3D model', task_id: p.make3d.task.task_id, credits: p.make3d.quote.credits }] : []}
+            notRecorded={['ILMU AI calls (not recorded yet)', ...(p.concept?.image.state === 'ready' ? ['The concept picture (its price is not recorded)'] : [])]} />
+        )}
+        {design && <DesignModel3D key={design.id} design={design} />}
+        {design && <DesignSheet design={design} />}
+        {design && p.check && <DesignCheck check={p.check} />}
+        {stage === 'design' && <div className="k-page__row k-page__row--end"><button type="button" className="k-button" disabled={p.busy || !p.check} onClick={p.onConcept}>{p.busy ? 'Working…' : 'Draw the concept'}</button></div>}
+        {p.run && <RecoveryList items={p.run.recovery} />}
+      </div>
+      <aside className="k-page__side">
+        <FlowDiagram title="Upcycling" rows={upcycleRows(stage, { checked: !!p.check?.ok, imageState: p.concept?.image.state, imageMessage: p.concept?.image.message, hi3d: p.make3d?.task ? (p.make3d.task.done ? (p.make3d.task.url ? 'done' : 'failed') : 'running') : 'none' })} />
+      </aside>
+    </div>
+  );
+}
