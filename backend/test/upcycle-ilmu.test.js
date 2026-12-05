@@ -78,7 +78,7 @@ test('live path: questions, then a hostile design is rejected and retried until 
   const tries = b.trace.filter(t => t.tool === 'propose_design');
   assert.equal(tries.length, 2);
   assert.equal(tries[0].ok, false);
-  assert.ok(tries[0].errors.some(e => /electrical part motor/.test(e)) && tries[0].errors.some(e => /wiring/.test(e)) && tries[0].errors.some(e => /angle grinder/.test(e)));
+  assert.ok(tries[0].errors.some(e => /"motor" .* is an electrical part/.test(e)) && tries[0].errors.some(e => /wiring/.test(e)) && tries[0].errors.some(e => /angle grinder/.test(e)));
   const retry = seen.at(-1).messages.at(-1).content;
   assert.match(retry, /checker rejected it/);
   assert.match(seen.at(-1).messages.at(-3).content, /Q: Di mana mahu letak\?\nA: balkoni/);

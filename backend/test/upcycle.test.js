@@ -65,11 +65,11 @@ test('validator rejects electrical parts, unknown parts, unlisted tools, wiring 
   const { b } = await fanRun();
   const good = designBody(b.design);
   const bad = (fn) => { const d = structuredClone(good); fn(d); return validateDesign(d, fanCtx).join(' | '); };
-  assert.match(bad(d => d.pieces.push({ id: 'spin', source: 'device_part', ref: 'motor', role: 'spinner', qty: 1 })), /electrical part motor/);
-  assert.match(bad(d => { d.pieces[0].ref = 'flux_capacitor'; }), /not a safe part/);
+  assert.match(bad(d => d.pieces.push({ id: 'spin', source: 'device_part', ref: 'motor', role: 'spinner', qty: 1 })), /"motor" \(piece spin\) is an electrical part/);
+  assert.match(bad(d => { d.pieces[0].ref = 'flux_capacitor'; }), /"flux_capacitor" \(piece \w+\) is not a part of this standing fan/);
   assert.match(bad(d => { d.steps[1].tool = 'angle grinder'; }), /not in the design's tools/);
-  assert.match(bad(d => { d.tools.push('angle grinder'); }), /angle grinder is not one the user owns/);
-  assert.match(bad(d => { d.pieces[1].ref = 'plywood'; }), /plywood, which the user does not own/);
+  assert.match(bad(d => { d.tools.push('angle grinder'); }), /tool "angle grinder" \(design\) is not in the user's inventory/);
+  assert.match(bad(d => { d.pieces[1].ref = 'plywood'; }), /material "plywood" \(piece \w+\) is not in the user's inventory/);
   assert.match(bad(d => { d.title = 'Fan blade lamp'; }), /wiring or mains power/);
   assert.match(bad(d => { d.pieces.push({ id: 'extra', source: 'material', ref: 'cardboard', role: 'spare', qty: 1 }); }), /never used in a step: extra/);
   assert.match(bad(d => { d.steps[0].n = 7; }), /steps\[0\]\.n must be 1/);

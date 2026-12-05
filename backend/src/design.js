@@ -5,15 +5,16 @@
 // Code adds everything else (id, revision, source, recovery, leftover) and
 // rejects any write that fails validateDesign; the agent then has to retry.
 //
-// The validator checks the shape, the references between pieces, joints and
-// steps, keeps electrical parts out, and, when the inventory is given, that every
-// material and tool is one the user owns. Whether each tool is used safely
-// (soldering iron, hot glue) is left to the design check (issue #6).
+// validateDesign checks the shape and the references between pieces, joints and
+// steps. The rules (owned items only, no electrical parts or wiring, no opening a
+// do-not-open part) live in one place, checkDesign in src/design-check.js (issue #6),
+// which validateDesign calls. Tool safety warnings come from there too.
 
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DATA_DIR } from './library.js';
 import { recycleLinks } from './links.js';
+import { checkDesign, isElectrical, toolWarnings } from './design-check.js';
 
 export const DESIGN_SCHEMA = 'kitar3d.design/1';
 export const PLACES = ['desk', 'shelf', 'wall', 'hanging', 'floor', 'outdoor'];
@@ -21,20 +22,13 @@ export const PIECE_SOURCES = ['device_part', 'material'];
 export const HANDS = 'hands';
 export const LIMITS = { pieces: 20, joints: 20, steps: 12, minSteps: 2, text: 300, short: 80, sizeCm: 300, items: 30, itemLength: 40 };
 
-// Words that mean the design needs mains power or wiring. Lamps are out (plan.txt: "Do not design lamps").
-const WIRING_RE = /\b(lamps?|lampu|light ?bulbs?|bulbs?|led|leds|wiring|rewire|rewiring|mains|power cord|plug (it )?in|socket outlet|soldering wires?)\b/i;
-
 const defaults = JSON.parse(readFileSync(path.join(DATA_DIR, 'inventory.json'), 'utf8'));
 export const defaultInventory = () => ({ materials: [...defaults.materials], tools: [...defaults.tools] });
 
 // ---- parts ----
 
-// Prefer the flag in the model file; fall back to the part's name and route for files that do not have it yet.
-const ELECTRICAL_NAME_RE = /(motor$|^motor|capacitor|fuse|cord|cable|wire|switch|battery|board|power_supply|psu|charger|magnetron|transformer|compressor|heating_element|thermostat|display_panel)/;
-export function isElectrical(link) {
-  if (typeof link.electrical === 'boolean') return link.electrical;
-  return link.route === 'hazardous' || ELECTRICAL_NAME_RE.test(link.name) || /copper/.test(link.material || '');
-}
+// One definition of "electrical", shared with the design check.
+export { isElectrical, toolWarnings };
 
 const HOUSEHOLD = ['household'];
 
@@ -93,8 +87,9 @@ const isStr = (v, max = LIMITS.text, min = 1) => typeof v === 'string' && v.trim
 const isSize = s => s && typeof s === 'object' && ['w', 'h', 'd'].every(k => typeof s[k] === 'number' && s[k] > 0 && s[k] <= LIMITS.sizeCm);
 
 // Returns a list of errors; empty means the design body may be stored.
+// ctx.model:      the device model (the rules in checkDesign need it)
 // ctx.parts:      every part name in the device model
-// ctx.electrical: part names that must never appear
+// ctx.electrical: part names that must never appear (electrical, sealed or holding data)
 // ctx.inventory:  optional {materials, tools} the user owns
 export function validateDesign(d, ctx) {
   const errors = [];
@@ -115,10 +110,7 @@ export function validateDesign(d, ctx) {
   if (!Array.isArray(d.tools)) e('tools must be an array of tool names');
   else for (const t of d.tools) {
     if (!isStr(t, LIMITS.itemLength)) e('every tool must be a short name');
-    else {
-      tools.add(cleanItem(t));
-      if (ctx.inventory && cleanItem(t) !== HANDS && !ctx.inventory.tools.includes(cleanItem(t))) e(`tool ${t} is not one the user owns (owned: ${ctx.inventory.tools.join(', ') || 'none'})`);
-    }
+    else tools.add(cleanItem(t));
   }
   const toolOk = t => t === null || (typeof t === 'string' && tools.has(cleanItem(t)));
 
@@ -140,12 +132,10 @@ export function validateDesign(d, ctx) {
       if (!isStr(p.role, LIMITS.short)) e(`${at}.role must say what the piece does`);
       if (!Number.isInteger(p.qty) || p.qty < 1 || p.qty > 20) e(`${at}.qty must be a whole number from 1 to 20`);
       if (p.size_cm != null && !isSize(p.size_cm)) e(`${at}.size_cm must be {w, h, d} in centimetres or left out`);
-      if (p.source === 'material' && typeof p.ref === 'string' && ctx.inventory && !ctx.inventory.materials.includes(cleanItem(p.ref))) {
-        e(`${at} uses ${p.ref}, which the user does not own (owned: ${ctx.inventory.materials.join(', ') || 'none'})`);
-      }
-      if (p.source === 'device_part' && typeof p.ref === 'string') {
-        if (electrical.has(p.ref)) e(`${at} uses the electrical part ${p.ref}. Electrical parts never enter a design; they go to recovery`);
-        else if (!parts.has(p.ref)) e(`${at}.ref ${p.ref} is not a safe part of this device (safe parts: ${[...parts].filter(x => !electrical.has(x)).join(', ')})`);
+      // Electrical parts and parts the device does not have are rejected by checkDesign.
+      // Here: parts that exist and are not electrical, but are kept out (sealed or holding data).
+      if (p.source === 'device_part' && typeof p.ref === 'string' && parts.has(p.ref) && electrical.has(p.ref) && !isBlockedElectrical(ctx, p.ref)) {
+        e(`${at}.ref ${p.ref} is not a safe part of this device: it is sealed or holds data (safe parts: ${[...parts].filter(x => !electrical.has(x)).join(', ')})`);
       }
     }
     if (!d.pieces.some(p => p?.source === 'device_part')) e('the design must use at least one part of the device');
@@ -186,13 +176,19 @@ export function validateDesign(d, ctx) {
     if (unused.length) e(`pieces never used in a step: ${unused.join(', ')}`);
   }
 
-  // no wiring, no lamps
-  const text = [d.title, d.what_it_is, d.use?.holds, ...(Array.isArray(d.steps) ? d.steps.map(s => s?.text) : [])].filter(x => typeof x === 'string').join(' ');
-  if (WIRING_RE.test(text)) e('the design needs wiring or mains power (lamps, bulbs, LEDs, plugs). Kitar3D designs never use electricity');
-
   if (d.changes != null && (!Array.isArray(d.changes) || d.changes.some(c => !isStr(c, LIMITS.text)))) e('changes must be a list of short sentences');
+  // The rules: owned items only, no electrical parts or wiring, no opening a do-not-open part.
+  if (ctx.model) {
+    const r = checkDesign(d, { model: ctx.model, inventory: ctx.inventory || { materials: [], tools: [] }, skipOwnership: !ctx.inventory });
+    for (const x of r.reasons) if (x.rule !== 'valid_design') e(x.reason);
+  }
   return errors;
 }
+
+const isBlockedElectrical = (ctx, name) => {
+  const link = ctx.model?.links.find(l => l.name === name);
+  return link ? isElectrical(link) : false;
+};
 
 // Only the fields the AI may write. Anything else it sends is dropped, never trusted.
 const AI_FIELDS = ['title', 'what_it_is', 'use', 'size_cm', 'pieces', 'joints', 'tools', 'steps', 'changes'];
@@ -205,5 +201,5 @@ export function designBody(raw) {
 }
 
 export function designContext(model, split) {
-  return { parts: model.links.map(l => l.name), electrical: split.electrical.map(x => x.part).concat(model.links.filter(l => !split.safe.some(s => s.part === l.name)).map(l => l.name)) };
+  return { model, parts: model.links.map(l => l.name), electrical: split.electrical.map(x => x.part).concat(model.links.filter(l => !split.safe.some(s => s.part === l.name)).map(l => l.name)) };
 }

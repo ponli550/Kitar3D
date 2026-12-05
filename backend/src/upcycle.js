@@ -16,7 +16,7 @@ import { getSession } from './pipeline.js';
 import { HttpError } from './errors.js';
 import {
   DESIGN_SCHEMA, PLACES, LIMITS, HANDS, splitParts, leftoverFor, normaliseInventory,
-  validateDesign, designBody, designContext, defaultInventory,
+  validateDesign, designBody, designContext, defaultInventory, toolWarnings,
 } from './design.js';
 import { mockPropose, mockRevise, NoFitError, DEFAULT_OPTS } from './design-mock.js';
 
@@ -87,6 +87,7 @@ function fullDesign(sess, body, source, revision) {
     changes: revision > 0 ? (body.changes || []) : [],
     recovery: sess.split.electrical,
     leftover: leftoverFor(body, sess.split),
+    safety_warnings: toolWarnings(body),
     caption: 'Guidance only. Your result will look rougher than any picture of it.',
   };
 }
