@@ -4,7 +4,7 @@
 //
 // Decisions, strongest first: deny > ask > rewrite > approve.
 
-import { PATCHABLE } from './contracts.js';
+import { PATCHABLE, NEVER_RECOMMENDED } from './contracts.js';
 import { isAllowedUrl } from './links.js';
 
 const STATUSES = ['ok', 'suspect', 'faulty', 'removed', 'replaced'];
@@ -27,11 +27,14 @@ const rules = [
 
   // Appliances with dangerous stored energy are never opened by a user.
   function noHighVoltageTeardown(ctx) {
-    if (!ctx.model.high_voltage || ctx.suggestion.aspect !== 'repair') return null;
-    ctx.suggestion.steps = []; ctx.suggestion.patch = [];
-    ctx.suggestion.next_aspect = 'recycle';
-    ctx.suggestion.summary = 'This appliance holds dangerous voltage even when unplugged. Do not open it. Take it to a repair shop or a collection centre.';
-    return { decision: 'deny', reason: 'High-voltage appliance: teardown steps are not allowed.' };
+    const s = ctx.suggestion;
+    if (!ctx.model.high_voltage) return null;
+    if (s.aspect !== 'repair' && !s.steps.length && !(s.recipes || []).length) return null;
+    s.steps = []; s.patch = [];
+    if (s.recipes) s.recipes = [];
+    s.next_aspect = 'recycle';
+    s.summary = 'This appliance holds dangerous voltage even when unplugged. Do not open it. Hand it whole to a technician or a licensed recovery facility.';
+    return { decision: 'deny', reason: 'High-voltage appliance: no teardown steps or recipes are shown.' };
   },
 
   // Not sure what the item is: ask, do not guess.
@@ -112,6 +115,56 @@ const rules = [
       moved += before - keep.length; r.parts = keep;
     }
     return moved ? { decision: 'rewrite', reason: `Took ${moved} flame-retardant part(s) out of the burning route.` } : null;
+  },
+
+  // Burning and landfill are shown as a simulation only. Nothing recommends them or hands over to them.
+  function neverRecommendBurnOrLandfill(ctx) {
+    const s = ctx.suggestion; const fixed = [];
+    if (NEVER_RECOMMENDED.includes(s.next_aspect)) { s.next_aspect = 'recycle'; fixed.push('hand-over changed to licensed recovery'); }
+    if (Array.isArray(s.recommended_paths)) {
+      const n = s.recommended_paths.length;
+      s.recommended_paths = s.recommended_paths.filter(p => !NEVER_RECOMMENDED.includes(p));
+      if (s.recommended_paths.length !== n) fixed.push('removed from the recommended paths');
+    }
+    if (s.aspect === 'end_of_life' && (s.simulation_only !== true || s.recommended !== false)) {
+      s.simulation_only = true; s.recommended = false; fixed.push('marked as simulation only');
+    }
+    if (s.aspect !== 'end_of_life' && /\b(burn it|incinerate it|bakar|landfill it|throw it away|buang sahaja)\b/i.test(s.summary) && s.ai_summary) {
+      s.summary = ''; fixed.push('removed an AI summary that advised burning or dumping');
+    }
+    return fixed.length ? { decision: 'rewrite', reason: `Burn and landfill are never recommended: ${fixed.join('; ')}.` } : null;
+  },
+
+  // Parts marked do-not-open (battery packs, power supplies, magnetrons) are never taken apart.
+  function doNotOpenParts(ctx) {
+    const s = ctx.suggestion;
+    const sealed = new Set(ctx.model.links.filter(l => l.do_not_open).map(l => l.name));
+    if (!sealed.size) return null;
+    const out = [];
+    if (s.recipes) {
+      const bad = s.recipes.filter(r => (r.opens || []).some(p => sealed.has(p)));
+      s.recipes = s.recipes.filter(r => !bad.includes(r));
+      if (bad.length) out.push(`removed recipe(s) that open a sealed part: ${bad.map(r => r.id).join(', ')}`);
+    }
+    const badSteps = s.steps.filter(st => st.opens && sealed.has(st.opens));
+    if (badSteps.length) { s.steps = s.steps.filter(st => !badSteps.includes(st)); out.push(`removed ${badSteps.length} step(s) that open a sealed part`); }
+    return out.length ? { decision: 'rewrite', reason: `Do-not-open parts: ${out.join('; ')}.` } : null;
+  },
+
+  // A drive leaves the organisation only after it has been wiped.
+  function wipeDataFirst(ctx) {
+    const s = ctx.suggestion;
+    const drives = new Set(ctx.model.links.filter(l => l.data_bearing).map(l => l.name));
+    if (!drives.size || ctx.confirm.data_wiped === true) return null;
+    let held = 0;
+    if (s.parts) { const n = s.parts.length; s.parts = s.parts.filter(p => !drives.has(p.part)); held += n - s.parts.length; }
+    if (s.recipes) { const n = s.recipes.length; s.recipes = s.recipes.filter(r => !r.uses.some(p => drives.has(p))); held += n - s.recipes.length; }
+    if (s.links.length) s.links = s.links.filter(l => ![...drives].some(d => l.label?.includes(d.replace(/_/g, ' '))));
+    if (!held) return null;
+    s.withheld_parts = [...drives];
+    s.needs_confirm = [...new Set([...(s.needs_confirm || []), 'data_wiped'])];
+    s.questions.unshift('Has the storage drive been wiped under your data policy? Until you confirm, it is kept out of the list.');
+    return { decision: 'ask', reason: `Storage held back until the user confirms it is wiped: ${[...drives].join(', ')}.` };
   },
 
   // When the model file says the repair costs more than it is worth, do not show a repair.

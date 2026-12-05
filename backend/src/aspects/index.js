@@ -4,9 +4,15 @@ import { emptySuggestion } from '../contracts.js';
 import { factors } from '../library.js';
 import { sellLinks, recycleLinks } from '../links.js';
 import { burnVsFix } from '../numbers.js';
+import { optionNumbers } from '../simulate.js';
 import { repair } from './repair.js';
+import { sellParts, upcycle as upcycleParts, recovery, whatIf } from './total-loss.js';
 
-export const ORDER = ['repair', 'sell', 'upcycle', 'recycle', 'end_of_life'];
+export const ORDER = ['repair', 'sell', 'upcycle', 'recycle'];
+// A written-off device is never offered a repair.
+export const TOTAL_LOSS_ORDER = ['sell_parts', 'upcycle', 'recycle'];
+export const WHAT_IF = ['end_of_life'];
+export const pathsFor = model => (model?.kind === 'total_loss' ? TOTAL_LOSS_ORDER : ORDER);
 
 const tag = (arr, extra) => arr.map(x => ({ ...x, ...extra }));
 const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
@@ -33,15 +39,8 @@ async function recycle({ model }) {
   s.steps = model.joints.filter(j => j.type !== 'fixed').map((j, i) => ({ n: i + 1, joint: j.name, part: j.child, tool: j.tool, fastener: j.fastener, text: j.action, joint_value: j.limits.upper }));
   s.patch = s.steps.map(st => ({ target: 'joint', name: st.joint, field: 'value', value: st.joint_value }));
   s.links = tag(recycleLinks(), { from_template: true });
-  const plasticKg = (by.plastic || []).reduce((a, p) => a + p.mass_kg, 0);
-  const [lo, hi] = factors.recycle.co2e_saved_kg_per_kg;
-  const src = `${factors.recycle.source} (${factors.recycle.url})`;
-  s.numbers = tag([
-    { id: 'recycle_plastic_kg', label: 'Plastic that can be recycled', value: round(plasticKg), unit: 'kg', estimated: true, source: 'Part masses in the model file' },
-    { id: 'recycle_co2e_saved_min', label: 'CO2e saved by recycling the plastic, low', value: round(plasticKg * lo, 1), unit: 'kg CO2e', estimated: true, source: src },
-    { id: 'recycle_co2e_saved_max', label: 'CO2e saved by recycling the plastic, high', value: round(plasticKg * hi, 1), unit: 'kg CO2e', estimated: true, source: src },
-  ], { from_table: true });
-  s.next_aspect = 'end_of_life';
+  s.numbers = tag(optionNumbers(model, 'recycle').numbers, { from_table: true });
+  s.next_aspect = null; // licensed recovery is the last recommended step
   return s;
 }
 
@@ -50,6 +49,8 @@ async function endOfLife({ model }) {
   const s = emptySuggestion('end_of_life');
   s.source = 'code';
   s.summary = `If it is thrown away: ${factors.landfill.text} Burning recovers a little electricity and releases the carbon.`;
+  s.simulation_only = true;
+  s.recommended = false;
   s.numbers = tag(burnVsFix(model, null), { from_table: true });
   s.notes = [{ text: factors.landfill.text, source: `${factors.landfill.source} (${factors.landfill.url})` }];
   s.next_aspect = null;
@@ -65,11 +66,18 @@ async function upcycle() {
   return s;
 }
 
-export const aspects = { repair, sell, upcycle, recycle, end_of_life: endOfLife };
+const forKind = (totalLoss, other) => ctx => (ctx.model.kind === 'total_loss' ? totalLoss(ctx) : other(ctx));
+export const aspects = {
+  repair, sell,
+  sell_parts: sellParts,
+  upcycle: forKind(upcycleParts, upcycle),
+  recycle: forKind(recovery, recycle),
+  end_of_life: forKind(whatIf, endOfLife),
+};
 
 // Where an item goes next when an aspect did not work out.
-export function nextAspect(current, suggested) {
-  if (suggested && ORDER.includes(suggested)) return suggested;
-  const i = ORDER.indexOf(current);
-  return i >= 0 && i < ORDER.length - 1 ? ORDER[i + 1] : null;
+export function nextAspect(current, suggested, order = ORDER) {
+  if (suggested && order.includes(suggested)) return suggested;
+  const i = order.indexOf(current);
+  return i >= 0 && i < order.length - 1 ? order[i + 1] : null;
 }

@@ -1,0 +1,160 @@
+{
+  "note": "Recipes are written by the team, not by the AI. 'opens' lists parts that must be taken apart; a recipe that opens a do-not-open part is refused by the rules. 'guide_url' is a published build guide; 'checked' stays false until a team member has followed or read the guide in full.",
+  "recipes": [
+    {
+      "id": "panel-to-monitor",
+      "title": "Second monitor from the display panel",
+      "devices": [
+        "laptop"
+      ],
+      "uses": [
+        "display_panel"
+      ],
+      "opens": [],
+      "extra_parts": "LCD controller board matched to the panel model, 12 V adapter, frame",
+      "tools": "small screwdriver",
+      "difficulty": "medium",
+      "safety": "Older panels have a mercury backlight lamp: do not crack the panel.",
+      "output": "A working external monitor",
+      "guide_url": "https://hackaday.com/2014/02/06/turning-a-broken-laptops-lcd-into-a-fancy-monitor",
+      "checked": false
+    },
+    {
+      "id": "drive-to-external",
+      "title": "External storage from the drive",
+      "devices": [
+        "laptop",
+        "desktop pc"
+      ],
+      "uses": [
+        "storage_drive"
+      ],
+      "opens": [],
+      "extra_parts": "USB drive enclosure",
+      "tools": "small screwdriver",
+      "difficulty": "easy",
+      "safety": "Wipe the drive first.",
+      "output": "A USB storage drive",
+      "guide_url": null,
+      "checked": false
+    },
+    {
+      "id": "battery-cells-powerbank",
+      "title": "Power bank from battery cells",
+      "devices": [
+        "laptop"
+      ],
+      "uses": [
+        "battery"
+      ],
+      "opens": [
+        "battery"
+      ],
+      "extra_parts": "cell holder, protection board",
+      "tools": "spot welder",
+      "difficulty": "hard",
+      "safety": "Opening a lithium pack can cause a fire.",
+      "output": "A power bank",
+      "guide_url": null,
+      "checked": false
+    },
+    {
+      "id": "casing-to-stand",
+      "title": "Laptop stand or tray from the casing and frame",
+      "devices": [
+        "laptop"
+      ],
+      "uses": [
+        "casing"
+      ],
+      "opens": [],
+      "extra_parts": "rubber feet",
+      "tools": "screwdriver, file",
+      "difficulty": "easy",
+      "safety": "Sharp edges.",
+      "output": "A desk stand",
+      "guide_url": null,
+      "checked": false
+    },
+    {
+      "id": "drive-magnets",
+      "title": "Strong magnets from a hard disk drive",
+      "devices": [
+        "laptop",
+        "desktop pc"
+      ],
+      "uses": [
+        "storage_drive"
+      ],
+      "opens": [
+        "storage_drive"
+      ],
+      "extra_parts": "none",
+      "tools": "Torx T4/T6/T8 drivers, vise",
+      "difficulty": "easy",
+      "safety": "The magnets are strong: they pinch fingers and shatter if they snap together. Only for a spinning hard disk, not a solid-state drive. The drive is destroyed.",
+      "output": "Two neodymium magnets",
+      "guide_url": "https://makezine.com/article/science/energy/salvage-neodymium-magnets-old-hard-drive/",
+      "checked": false
+    },
+    {
+      "id": "optical-drive-plotter",
+      "title": "Pen plotter from two optical drives",
+      "devices": [
+        "laptop",
+        "desktop pc"
+      ],
+      "uses": [
+        "optical_drive"
+      ],
+      "opens": [
+        "optical_drive"
+      ],
+      "extra_parts": "second optical drive, two motor driver boards, small computer board, servo",
+      "tools": "soldering iron",
+      "difficulty": "medium",
+      "safety": "Low voltage only. Do not look into the laser lens of a powered drive.",
+      "output": "A small drawing machine for teaching",
+      "guide_url": "https://makezine.com/article/digital-fabrication/machining/build-drawbot-two-cd-drives-raspberry-pi/",
+      "checked": false
+    },
+    {
+      "id": "case-to-mailbox",
+      "title": "Mailbox or storage box from the tower case",
+      "devices": [
+        "desktop pc"
+      ],
+      "uses": [
+        "case"
+      ],
+      "extra_parts": "post, fixings",
+      "tools": "drill, rotary tool",
+      "difficulty": "medium",
+      "safety": "Cut sheet metal is sharp: file the edges and wear gloves.",
+      "output": "A weatherproof box",
+      "guide_url": "https://www.ifixit.com/Guide/How+to+build+a+Mailbox+out+of+an+old+Apple+Power+Mac+G5+tower/102046",
+      "opens": [],
+      "checked": false
+    },
+    {
+      "id": "psu-bench-supply",
+      "title": "Bench power supply from the PC power supply",
+      "devices": [
+        "desktop pc"
+      ],
+      "uses": [
+        "power_supply"
+      ],
+      "opens": [
+        "power_supply"
+      ],
+      "extra_parts": "binding posts, 10 W resistor, box",
+      "tools": "drill, soldering iron",
+      "difficulty": "medium",
+      "safety": "Mains capacitors inside the power supply stay charged.",
+      "output": "A 3.3 / 5 / 12 V bench supply",
+      "guide_url": "https://makezine.com/projects/computer-power-supply-to-bench-power-supply-adapter",
+      "checked": false
+    }
+  ]
+}

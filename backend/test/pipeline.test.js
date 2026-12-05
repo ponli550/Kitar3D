@@ -145,9 +145,12 @@ test('hook and numbers: flame-retardant plastic is never burned', () => {
 test('numbers: burn figures follow the table', () => {
   const m = getModel('standing-fan');
   const n = Object.fromEntries(burnVsFix(m, m.faults[0]).map(x => [x.id, x.value]));
-  // PP 1.12 kg x 44 + ABS 0.48 kg x 38 = 67.52 MJ; x 0.22 / 3.6 = 4.1 kWh; / 55 W = 75 h
-  assert.equal(n.burn_energy_kwh, 4.1);
-  assert.equal(n.burn_run_hours, 75);
+  // PP 1.12 kg x 46.3 + ABS 0.48 kg x 39.6 = 70.86 MJ (HHV); x 0.178 / 3.6 = 3.5 kWh; / 55 W = 64 h
+  assert.equal(n.burn_energy_kwh, 3.5);
+  assert.equal(n.burn_run_hours, 64);
+  // PP 1.12 x 3.08 + ABS 0.48 x 3.16 = 4.97 kg CO2; grid 3.5 kWh x 0.74 = 2.6 kg CO2e
+  assert.equal(n.burn_co2_kg, 5);
+  assert.equal(n.burn_grid_credit_kg, 2.6);
   assert.equal(n.fix_cost_rm_max, 15);
 });
 

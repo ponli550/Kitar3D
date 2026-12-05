@@ -3,7 +3,10 @@
 // item.json        what the vision step saw in the photo
 // suggestion.json  what an aspect proposes; the hooks check it before anyone sees it
 
-export const ASPECTS = ['repair', 'sell', 'upcycle', 'recycle', 'end_of_life'];
+export const ASPECTS = ['repair', 'sell', 'sell_parts', 'upcycle', 'recycle', 'end_of_life'];
+
+// end_of_life is a what-if simulation. It is never recommended and nothing hands over to it.
+export const NEVER_RECOMMENDED = ['end_of_life', 'burn', 'landfill'];
 export const ROUTES = ['reuse', 'metal', 'plastic', 'hazardous', 'energy'];
 
 // Fields the AI is allowed to change on a part or a joint. Anything else is denied.

@@ -1,21 +1,292 @@
 {
   "note": "Every number shown to a user comes from this file or from a model's parts file. The AI never supplies numbers.",
   "burn": {
-    "heating_value_mj_per_kg": { "PP": 44, "ABS": 38, "default_plastic": 40 },
-    "plant_efficiency": 0.22,
-    "co2_kg_per_kg_plastic": 3.0,
+    "plant_efficiency": 0.178,
+    "heat_basis": "HHV",
     "estimated": true,
-    "source": "Own estimate: heating values are typical figures, efficiency is a typical waste-to-energy plant figure, CO2 follows from the carbon content of polypropylene."
-  },
-  "recycle": {
-    "co2e_saved_kg_per_kg": [1.1, 3.6],
-    "estimated": false,
-    "source": "EU Joint Research Centre, savings versus the current mix of incineration and landfill",
-    "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC132067/JRC132067_01.pdf"
+    "source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf): mass-burn plant delivers 17.8% of the waste's energy content as electricity. Used with higher heating values, the basis WARM uses.",
+    "note": "Controlled incineration with energy recovery. A US figure; no Malaysian plant figure was found."
   },
   "landfill": {
     "text": "PP and ABS do not compost. They break into microplastics over centuries.",
     "source": "Chamas et al. 2020, Degradation Rates of Plastics in the Environment",
     "url": "https://escholarship.org/uc/item/1sh070qz"
+  },
+  "materials": {
+    "_note": "Per kg of material. null means no sourced figure exists; the calculator then reports the mass as not counted. Heating values are higher heating values (HHV). Burn CO2 is gross stack CO2 from controlled incineration, with no energy credit.",
+    "PP": {
+      "group": "plastic",
+      "heat_mj_per_kg": 46.3,
+      "burn_co2_kg_per_kg": 3.08,
+      "recycle_co2e_avoided_kg_per_kg": [
+        0.87,
+        0.87
+      ],
+      "estimated": true,
+      "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (86% carbon, 98% oxidised).",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics."
+    },
+    "ABS": {
+      "group": "plastic",
+      "heat_mj_per_kg": 39.6,
+      "burn_co2_kg_per_kg": 3.16,
+      "recycle_co2e_avoided_kg_per_kg": [
+        0.84,
+        1.15
+      ],
+      "estimated": true,
+      "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: derived by the team: measured carbon content 86.2% (same table) x 44/12, full oxidation. No published ABS factor was found.",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics."
+    },
+    "PS": {
+      "group": "plastic",
+      "heat_mj_per_kg": 41.3,
+      "burn_co2_kg_per_kg": 3.32,
+      "recycle_co2e_avoided_kg_per_kg": [
+        0.84,
+        1.15
+      ],
+      "estimated": true,
+      "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (92% carbon).",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics."
+    },
+    "HIPS": {
+      "group": "plastic",
+      "heat_mj_per_kg": 41.3,
+      "burn_co2_kg_per_kg": 3.32,
+      "recycle_co2e_avoided_kg_per_kg": [
+        0.84,
+        1.15
+      ],
+      "estimated": true,
+      "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (92% carbon).",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.",
+      "note": "Polystyrene figures used as a stand-in; no HIPS figure was found."
+    },
+    "PVC": {
+      "group": "plastic",
+      "heat_mj_per_kg": 18.3,
+      "burn_co2_kg_per_kg": 1.38,
+      "recycle_co2e_avoided_kg_per_kg": null,
+      "estimated": true,
+      "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (PVC granulate). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (38% carbon).",
+      "recycle_source": null
+    },
+    "plastic": {
+      "group": "plastic",
+      "heat_mj_per_kg": 39.6,
+      "burn_co2_kg_per_kg": 2.75,
+      "recycle_co2e_avoided_kg_per_kg": [
+        0.84,
+        1.15
+      ],
+      "estimated": true,
+      "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (ABS value used as a stand-in for unspecified device plastics). Stack CO2: IPCC 2006 Guidelines Vol. 5, Table 2.4: plastics 75% carbon, 100% fossil (https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf) x 44/12.",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.",
+      "note": "Used for PC, PC+ABS, PA6, PBT, LDPE and unspecified plastics: no figure specific to them was found."
+    },
+    "steel": {
+      "group": "metal",
+      "heat_mj_per_kg": 0,
+      "burn_co2_kg_per_kg": 0,
+      "recycle_co2e_avoided_kg_per_kg": [
+        1.5,
+        2.02
+      ],
+      "estimated": true,
+      "source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-25: no combustion CO2 for metals.",
+      "recycle_source": "Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023)."
+    },
+    "aluminium": {
+      "group": "metal",
+      "heat_mj_per_kg": 0,
+      "burn_co2_kg_per_kg": 0,
+      "recycle_co2e_avoided_kg_per_kg": [
+        7.94,
+        7.94
+      ],
+      "estimated": true,
+      "source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-25: no combustion CO2 for metals.",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, aluminium ingot 7.20. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023)."
+    },
+    "copper": {
+      "group": "metal",
+      "heat_mj_per_kg": 0,
+      "burn_co2_kg_per_kg": 0,
+      "recycle_co2e_avoided_kg_per_kg": [
+        4.95,
+        4.95
+      ],
+      "estimated": true,
+      "source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-25: no combustion CO2 for metals.",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023)."
+    },
+    "glass": {
+      "group": "glass",
+      "heat_mj_per_kg": 0,
+      "burn_co2_kg_per_kg": 0,
+      "recycle_co2e_avoided_kg_per_kg": [
+        0.31,
+        0.31
+      ],
+      "estimated": true,
+      "source": "IPCC 2006 Guidelines Vol. 5, Table 2.4: glass has no carbon.",
+      "recycle_source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 1-4, glass 0.28. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Container glass; display panels are a separate row with no figure."
+    },
+    "display": {
+      "group": "display",
+      "heat_mj_per_kg": null,
+      "burn_co2_kg_per_kg": null,
+      "recycle_co2e_avoided_kg_per_kg": null,
+      "estimated": true,
+      "source": null
+    },
+    "pcb": {
+      "group": "pcb",
+      "heat_mj_per_kg": null,
+      "burn_co2_kg_per_kg": null,
+      "recycle_co2e_avoided_kg_per_kg": null,
+      "estimated": true,
+      "source": null,
+      "note": "No CO2 per kg for burning and no avoided CO2 per kg for recycling circuit boards was found."
+    },
+    "li-ion": {
+      "group": "battery",
+      "heat_mj_per_kg": null,
+      "burn_co2_kg_per_kg": null,
+      "recycle_co2e_avoided_kg_per_kg": null,
+      "estimated": true,
+      "source": null,
+      "note": "Recycling benefit is published per kWh of cell capacity (13.8-21.1 kg CO2e/kWh, Mohr et al. 2020), not per kg, so it is not applied."
+    },
+    "mixed": {
+      "group": "other",
+      "heat_mj_per_kg": null,
+      "burn_co2_kg_per_kg": null,
+      "recycle_co2e_avoided_kg_per_kg": null,
+      "estimated": true,
+      "source": null
+    }
+  },
+  "grid": {
+    "co2e_kg_per_kwh": 0.74,
+    "region": "Peninsular Malaysia",
+    "year": 2024,
+    "source": "Suruhanjaya Tenaga, Grid Emission Factor (GEF) in Malaysia 2022-2024, provisional (https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-)",
+    "other": {
+      "Sabah": 0.539,
+      "Sarawak": 0.199
+    }
+  },
+  "hazards": {
+    "bfr": "Brominated flame retardants in the plastic: burning releases dioxins and furans.",
+    "lithium": "Lithium cells: fire and explosion risk when crushed, heated or burned.",
+    "lead": "Lead in solder: stays in ash and leaches from landfill.",
+    "mercury": "Mercury in older backlight lamps: released when broken or burned.",
+    "high_voltage": "Holds a dangerous charge after unplugging. Do not open.",
+    "beryllium": "Beryllium oxide ceramic: toxic dust if broken.",
+    "toner": "Toner dust: do not inhale; keep cartridges sealed.",
+    "bfr_possible": "Housing or board plastic may contain brominated flame retardants; not confirmed for this device. If present, burning releases dioxins and furans.",
+    "ink": "Ink residue: keep cartridges sealed."
+  },
+  "legal": {
+    "landfill": "E-waste is a scheduled waste (code SW110) in Malaysia. It may not be put in a landfill; it must go to a registered collection centre or a licensed recovery facility.",
+    "burn": "Burning e-waste is not a disposal method this tool recommends. Shown as a simulation only.",
+    "source": "Environmental Quality (Scheduled Wastes) Regulations 2005; Department of Environment guidance",
+    "verified": "SW110 classification read in a municipal council leaflet (MBSP, Feb 2024), not a DOE page. Open-burning penalty not confirmed.",
+    "government": {
+      "document": "Tatacara Pengurusan Aset Alih Kerajaan: Pelupusan (AM 2.7), Perbendaharaan Malaysia",
+      "url": "https://ppp.treasury.gov.my/loadpdf/pindaan/0e561b3c-b974-4f31-8fb4-14552ff91072",
+      "read": "Text extracted from the official PDF by the team on 2026-12-05. The PDF prints no date and is not consolidated with the amendment letter of 15 May 2025.",
+      "e_waste": {
+        "para": "13.1",
+        "text": "Aset Alih yang dikategorikan sebagai e-waste di bawah Jadual Pertama, Peraturan-Peraturan Kualiti Alam Sekeliling (Buangan Terjadual) 2005, hendaklah dikendalikan dan dilupuskan mengikut Peraturan-Peraturan ... yang berkuat kuasa."
+      },
+      "scrap_sale": {
+        "para": "14.1",
+        "text": "Kaedah pelupusan secara jualan sisa dilaksanakan bagi Aset Alih selain daripada Buangan Terjadual dan Sisa Pepejal."
+      },
+      "spare_parts": {
+        "para": "20.2.3",
+        "text": "Bahan-bahan yang boleh digunakan sebagai alat ganti hendaklah ditanggalkan atau dikeluarkan terlebih dahulu untuk kegunaan akan datang"
+      },
+      "gift": {
+        "para": "18.1",
+        "text": "Aset Alih tidak ekonomi diperbaiki tetapi boleh diguna sebagai bahan latihan dan pameran."
+      },
+      "destroy": {
+        "para": "20.1",
+        "text": "Kaedah pemusnahan hendaklah menjadi pilihan terakhir ... dengan cara berikut:- 20.1.1 Ditanam 20.1.2 Dibakar 20.1.3 Dibuang 20.1.4 Ditenggelam 20.1.5 Diletup/ diledak/ dilebur"
+      },
+      "deadline": {
+        "para": "8",
+        "text": "dilaksanakan dalam tempoh enam (6) bulan dari tarikh kelulusan"
+      },
+      "methods": [
+        "Jualan (tender, sebut harga, lelong)",
+        "Buangan Terjadual (E-Waste) dan Sisa Pepejal",
+        "Jualan Sisa",
+        "Tukar Barang atau Perkhidmatan",
+        "Tukar Beli",
+        "Tukar Ganti",
+        "Hadiah",
+        "Serahan",
+        "Musnah"
+      ],
+      "forms": {
+        "KEW.PA-19": "Perakuan Pelupusan",
+        "KEW.PA-21": "Borang Pelupusan Aset Alih",
+        "KEW.PA-22": "Sijil Penyaksian Pemusnahan",
+        "KEW.PA-23": "Sijil Pelupusan Aset Alih",
+        "KEW.PA-32": "Laporan Pelupusan Aset Alih"
+      }
+    },
+    "penalty": {
+      "text": "boleh dihukum penjara tidak melebihi lima (5) tahun dan denda tidak kurang dari satu ratus ribu Ringgit Malaysia (RM100,000) dan tidak melebihi sepuluh juta Ringgit Malaysia (RM10 juta)",
+      "section": "Environmental Quality Act 1974, section 34B",
+      "source": "NRES reply in the Dewan Rakyat, 10 Feb 2026; the gazetted Act text was not read",
+      "url": "https://www.nres.gov.my/Parlimen/MQT/MQT%20-%20TUAN%20KHOO%20POAY%20TIONG%20[KOTA%20MELAKA]%20-%2010%20FEBRUARI%202026.pdf"
+    }
+  },
+  "pollutants": {
+    "_note": "Dioxin and furan releases to air. The three values were re-read on the source pages by the team on 2026-12-06. 1 ug TEQ per tonne = 1 ng TEQ per kg.",
+    "dioxin_ng_teq_per_kg": {
+      "open_burn_circuit_boards": {
+        "value": 100,
+        "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.2.14 class 2 (https://toolkit.pops.int/Publish/Main/II_02_Metals.html)"
+      },
+      "open_burn_cable": {
+        "value": 12000,
+        "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.2.14 class 1 (https://toolkit.pops.int/Publish/Main/II_02_Metals.html)"
+      },
+      "controlled_incinerator": {
+        "value": 0.5,
+        "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.1.3 class 4: municipal waste incinerator with sophisticated flue-gas cleaning (https://toolkit.pops.int/Publish/Main/II_01_Waste.html)",
+        "note": "Per kg of municipal waste, not of e-waste."
+      }
+    },
+    "not_found": [
+      "lead, cadmium and mercury released per kg burned",
+      "brominated dioxins per kg",
+      "particulates from a controlled incinerator",
+      "leaching rate per kg in a landfill"
+    ]
+  },
+  "device_footprints": {
+    "_note": "Makers' own life-cycle figures for one current product each. Reference only: not used by the calculator, and not a credit for reusing parts. Figures differ about 2x between makers and methods.",
+    "laptop": {
+      "product": "13-inch MacBook Air M3, 256 GB",
+      "total_kg_co2e": 135,
+      "production_share_pct": 75,
+      "source": "https://www.apple.com/environment/pdf/products/notebooks/M3_MacBook_Air_PER_March2024.pdf",
+      "read": "research agent, on the page"
+    },
+    "smartphone": {
+      "product": "iPhone 15, 128 GB",
+      "total_kg_co2e": 56,
+      "production_share_pct": 80,
+      "source": "https://www.apple.com/environment/pdf/products/iphone/iPhone_15_and_iPhone_15_Plus_PER_Sept2023.pdf",
+      "read": "research agent, on the page"
+    }
   }
 }
