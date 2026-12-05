@@ -410,7 +410,8 @@ How might we: let anyone see inside a broken appliance, find the failed part and
 - The Star, Malaysia third in ASEAN for e-waste output: https://www.thestar.com.my/news/nation/2026/02/12/third-in-e-waste-output
 - The Edge, DOE says recycling under 25%, EPR plan: https://theedgemalaysia.com/node/806821
 - The Star, move to simplify e-waste disposal: https://www.thestar.com.my/news/nation/2026/03/26/move-to-simplify-e-waste-disposal
-- Bernama, DOE e-waste collection target: https://bernama.com/en/bfokus/news.php?id=2505793
+- Bernama (1 Nov 2025), DOE targets 3,000 tonnes of household e-waste a year; 13,363 tonnes in 10 years; 157 collection centres: https://bernama.com/en/general/news.php?id=2486113
+- Bernama Fokus, Toxic Legacy of Malaysia's Discarded Electronics (24.5 million units discarded in 2025): https://bernama.com/en/bfokus/news.php?id=2505793
 - Malay Mail, the growing e-waste crisis (2021 collection, MyEwaste): https://www.malaymail.com/amp/news/malaysia/2025/02/07/the-growing-e-waste-crisis-in-malaysia-what-you-need-to-know-and-how-to-act/164970
 - Business Today, household recycling rate not above 25%: https://www.businesstoday.com.my/2024/03/04/managing-e-waste-is-key-to-our-sustainability/
 - The Star, absolute ban on e-waste imports from 1 Apr 2026: https://www.thestar.com.my/news/nation/2026/04/01/absolute-ban-on-e-waste-import-effective-april-1-says-customs
@@ -588,8 +589,10 @@ Snap a photo of a broken appliance and get suggestions on every path: repair it,
 - M15 A 2D "what happens if" path explorer using sourced numbers.
 
 03 / EVIDENCE PICTURES
-- The evidence/ folder holds 10 screenshots of the source articles (e-waste ranking, recycling rate, import ban, repair economics, collection target, disposal habits, repair cafes, waste-to-energy, FixBot, Jom Repair).
-- evidence/README.md lists each file with its headline, date, the fact it supports and the link.
+- The evidence/ folder holds 21 screenshots of the source articles: 10 of headlines, and 11 of the paragraph that contains each fact, with the sentence highlighted. Topics: e-waste ranking, recycling rate, import ban, repair economics, collection target, units discarded, licensed facilities, repair cafes, waste-to-energy, FixBot, Jom Repair.
+- evidence/README.md lists each file with its headline, date, the exact sentence shown and the link.
+- Correction: the DOE's 3,000-tonne target comes from a Bernama article of 1 Nov 2025, not the Bernama Fokus feature cited earlier. The source list above is fixed.
+- No screenshot yet supports "households throw e-waste into general waste". Find a source before using that line.
 - On slides, state the number in our own text and cite the source next to the screenshot, because several headlines do not contain the number.
 - The screenshots are third-party content. Whether they are committed to the public repo is still undecided.
 
