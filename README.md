@@ -4,37 +4,53 @@
 
 Kitar3D is a hackathon project for ATOX x Watcha x TAMAPUSC "Build for Malaysia" (5-6 Dec 2026, Asia Pacific University), entered in Track 03 Climate Resilience & Circular Cities and the Hi3D special track. "Kitar" is Malay for "cycle", as in *kitar semula* (recycle).
 
-**Status: backend built, no user interface yet.** The backend turns a list of written-off devices into a parts plan and an impact report, and has run once end to end against the real ILMU service. No 3D model has been generated. See [Backend](#backend).
+**Status: backend built, interface components in Storybook, no assembled page yet.** The organisation report runs end to end; the household repair path runs for one appliance (a standing fan). The two AI agents described below are designed and partly built. No 3D model has been generated. See [Backend](#backend).
+
+## Two ways in, one product
+
+Kitar3D answers one question about an electrical device that has stopped working: is it worth repairing, and if not, what is the best thing to do with its parts?
+
+| | Households and students | Organisations |
+|---|---|---|
+| Starts with | A photo and a symptom, in Malay or English | An asset list of written-off equipment |
+| First answer | Worth repairing or not, and who should repair it | Each device opened into its parts |
+| Then | A repair guide, a job card for a shop, or upcycling | Reuse or sell the parts, upcycle, licensed recovery |
+| Output | Steps the user can follow | A report with mass, carbon and hazards |
+
+Both end at the same place for a device that is not worth repairing: electrical parts go to a scrap buyer or licensed e-waste recovery, safe parts can be upcycled, and burning or landfill is shown only as a simulation that Kitar3D never recommends.
 
 ## The problem
 
-Government offices, schools and companies end up with laptops, PCs, phones and printers that are not worth repairing. In government this is a formal status, *tidak ekonomi dibaiki*, and disposal follows the Treasury procedure AM 2.7. That procedure classes computers, printers and phones as e-waste that must follow the scheduled-waste rules (para 13.1), asks for usable spare parts to be removed first (para 20.2.3), and still lists burying, burning and dumping as a last resort (para 20.1). The device is handled as one lump: nobody sees which parts could still be used, or what the disposal route costs the environment.
+**At home.** Malaysia generates 12.2 kg of e-waste per person a year, the third highest in ASEAN, and less than a quarter is recycled. People throw small appliances away instead of repairing them because they cannot see inside, cannot tell which part failed, and cannot tell whether the fix is worth it.
 
-Malaysia generated more than 55,000 tonnes of e-waste in 2024, and 12.2 kg per person a year, the third highest in ASEAN. We found no public figure for how many government or school assets are written off each year.
+**In organisations.** Government offices, schools and companies end up with laptops, PCs, phones and printers that are not worth repairing. In government this is a formal status, *tidak ekonomi dibaiki*, and disposal follows the Treasury procedure AM 2.7. That procedure classes computers, printers and phones as e-waste (para 13.1), asks for usable spare parts to be removed first (para 20.2.3), and still lists burying, burning and dumping as a last resort (para 20.1). The device is handled as one lump. We found no public figure for how many such assets are written off each year.
 
 Sources are in [docs/slides.md](docs/slides.md), `backend/data/factors.json` and `evidence/README.md`.
 
 ## What it does
 
-You upload an asset list, or photograph one device. For each device that is not worth repairing, Kitar3D gives two options for its parts:
+**Agent 1: diagnosis.** It finds the faulty part from a photo, a symptom and follow-up questions. Code, not the AI, then picks one of three outcomes from the repair cost against the price of a new item, and from whether the part is safe to handle:
 
-| Option | What you get |
-|---|---|
-| Reuse or sell the parts | Which parts can be taken out, which must not be opened, and which hold data. For companies and NGOs, search links per part; for government and schools, the paragraphs of AM 2.7 that apply |
-| Upcycle | Recipes for giving parts a second use, with a published guide where one exists |
+| Outcome | When | What the user gets |
+|---|---|---|
+| DIY repair | The part is safe to replace and costs under 50% of a new item | A step-by-step teardown guide |
+| Shop repair | Not safe to do yourself, part and labour under 50% | A job card for a repair shop |
+| Not worth fixing | Anything else | Agent 2 |
 
-What neither option uses goes to licensed recovery, which is the last step Kitar3D recommends.
+**Agent 2: upcycling.** Electrical parts are never upcycled. For the safe parts, the agent asks what materials and tools the user owns, writes a design, and revises it from a concept picture until the user is satisfied. Code checks that the design uses only owned items and no electrical part. Hi3D then turns the approved picture into a 3D model, once, after the price is approved.
 
-Kitar3D also shows what burning or landfill would release. This is a simulation only. It is marked "not recommended", and no path leads to it.
+**For organisations.** An asset list becomes a report: for each device type, the parts that can be reused or sold, the recipes for upcycling, the mass that goes to licensed recovery and the carbon that avoids, the hazards inside, and the rows that could not be matched. For government and schools the report quotes AM 2.7 and shows no marketplace links.
 
-The report gives the mass of each route, the carbon avoided by recovering the materials, the carbon and electricity from burning, the dioxins from burning circuit boards in the open, and which parts carry lithium, lead, mercury or possible flame retardants. Where no published figure exists, the report says so and counts the mass as "not counted". For a laptop that is two thirds of its mass, because circuit boards, batteries and display panels have no published carbon figure per kilogram.
+**What if it were burned or dumped.** A simulation only, marked "not recommended"; no path leads to it.
 
-An earlier version of the project helped households repair small appliances, using a standing fan. That path still works in the backend.
+Where no published figure exists, Kitar3D says so and counts the mass as "not counted". For a laptop that is two thirds of its mass, because circuit boards, batteries and display panels have no published carbon figure per kilogram.
+
+What is built and what is not: the organisation report, the fan repair path with its safety rules, and the upcycling recipes written by the team are built. The agent loop, the 50% rule, the design, the concept picture and the Hi3D step are tracked as issues #3 to #8 and are not built yet.
 
 ## How it works
 
 1. A JSON file per device type lists its parts, each part's material and mass, and where the figure came from.
-2. An AI vision or text call names the device. That is the AI's only job on this path.
+2. An AI vision or text call names the device and, on the repair path, picks the fault from a known list.
 3. Code works out the options and the report from the device file and a table of sourced factors.
 4. A set of rules checks every answer before it is returned.
 

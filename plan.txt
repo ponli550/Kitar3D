@@ -950,3 +950,15 @@ Hi3D facts behind this design (checked 6 Dec):
 - Hi3D blog, built-in text-to-image in the web app: https://www.hitem3d.ai/blog/Hi3D-Text-to-Image-to-3D-Full-Workflow-From-Prompt-to-Printable-3D-Model-%E2%80%93-One-Click-No-Detours/
 - Fabbaloo, Hi3D text to image to 3D, about 5 minutes: https://www.fabbaloo.com/news/hi3d-announced-a-new-3d-print-workflow-for-ai-generated-models
 - SAYS, fan coil RM150-300: see the sources of the "ONE WE GO" section above.
+
+
+UPDATE (6 Dec 2026, later) - BOTH DIRECTIONS KEPT
+- Decision by the team lead: take both. Households and students get the two-agent
+  flow above (diagnosis, then repair or upcycle). Organisations get the report on
+  written-off equipment. One product, two ways in; the same parts data and rules.
+- Pitch: the household flow is the story and the demo; the organisation report shows scale.
+- README.md, docs/README.md and docs/slides.md now describe both.
+- Still to do before any ratio is shown: a real price for a new fan and one repair
+  shop's labour charge (RM80 and RM30 above are placeholders), and a source for the 50% rule.
+- Work is tracked as GitHub issues: #3-#7 agents (Neoh, Celine), #8 Hi3D,
+  #10-#16 interface (Irfan), #17 slides (Bashirah).

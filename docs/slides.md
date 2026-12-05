@@ -2,16 +2,22 @@
 
 Owner: Bashirah. Follows the 10-slide pitch deck template from the HackDev x AIESEC pitching workshop.
 
-**This brief replaces the earlier one.** Kitar3D changed direction on 5 Dec: it is now a tool for organisations (government bodies, schools, companies, NGOs) that hold written-off electrical equipment. The household repair story, the "4 kWh / 75 hours" fan figure and the repair-cafe plan are no longer the pitch. If a slide still uses them, replace it.
+**Direction, settled on 6 Dec: Kitar3D serves both households and organisations.** Two directions were written down within a day (organisations on 5 Dec, households with two agents on 6 Dec at 01:10 in `plan.txt`). The team keeps both. They are one product with two ways in:
+
+- **Households and students are the story and the demo.** A broken fan, a photo, an honest answer.
+- **Organisations are the scale.** The same parts logic applied to a list of written-off equipment, with a report.
+
+Use the household flow for the first two minutes and the organisation report as the "and it scales" beat. Do not present them as two products.
 
 For each template slide this brief gives what Kitar3D can honestly show today, where the fact comes from, and what is missing. Where it says "not found", leave the item out. Do not fill a gap with a made-up number.
 
-## The pitch in four sentences
+## The pitch in five sentences
 
-1. Every government office, school and company ends up with laptops, PCs, phones and printers that are not worth repairing. In government this is a formal status: *tidak ekonomi dibaiki*.
-2. The Treasury's own disposal procedure still lists burying, burning and dumping as a last resort, and treats the device as one lump. Nobody sees what is inside it.
-3. Kitar3D takes an asset list or a photo, opens each device into its parts, and gives two options for them: reuse or sell the parts, or upcycle them. Whatever is left goes to licensed recovery.
-4. It also shows, as a simulation only, what burning or dumping the same devices would release. Kitar3D never recommends that route.
+1. When a fan or a laptop stops working, people cannot see inside it, so they throw it away.
+2. Kitar3D's first agent finds the faulty part and code decides: fix it yourself, take it to a shop, or it is not worth fixing. The line is repair cost against the price of a new one.
+3. If it is not worth fixing, the second agent sends the electrical parts to recovery and helps the user build something from the safe parts with what they already own.
+4. The same logic reads an organisation's list of written-off equipment and returns a report of what can be reused and what the disposal route costs the environment.
+5. Burning and landfill appear only as a simulation. Kitar3D never recommends them.
 
 ## Read this first: the template and the judging do not match
 
@@ -32,11 +38,26 @@ Forty percent of the marks (AI and prototype) have no slide in the template. Kee
 ### 1. Title
 
 - Name: Kitar3D. Tagline: "Snap. Kitar. Jangan buang."
-- One line: turns a list of written-off devices into a parts plan and an impact report.
+- One line: tells you whether a dead device is worth fixing, and what to do with its parts if it is not.
 - Track: 03 Climate Resilience and Circular Cities, plus the Hi3D special track.
 - Picture: **no page exists yet.** Use a screenshot of the fleet report output, or a photo of an opened laptop.
 
 ### 2. The problem
+
+Lead with the household half; give the organisation half one line or a second slide.
+
+**Households**
+
+| Point | Fact | Source | Evidence image |
+|---|---|---|---|
+| The pain | Replacing is often more worthwhile because of spare-part cost, limited repair access and hard-to-repair designs | The Star, 19 Oct 2026 | `04a-economics-of-repair.png` |
+| How big | 12.2 kg of e-waste per person a year, third highest in ASEAN | The Star, 12 Feb 2026 | `01a-12.2kg-per-person.png` |
+| | Less than 25% of e-waste is recycled | DOE, in The Edge, 18 Jun 2026 | `02a-under-25pct-recycled.png` |
+| | 24.5 million units estimated to be discarded this year | DOE, in Bernama | `05b-24.5-million-units.png` |
+
+Real scenario: a standing fan that hums but does not spin. The likely fault is a capacitor.
+
+**Organisations**
 
 Use the government's own words. The term is *pelupusan* (disposal) of an asset that is *tidak ekonomi dibaiki* (not economic to repair). "Total loss" is our shorthand; say it once and then use theirs.
 
@@ -62,13 +83,16 @@ The AM 2.7 text was read from the official PDF: <https://ppp.treasury.gov.my/loa
 
 ### 3. The solution
 
-- One sentence: Kitar3D opens a written-off device into its parts and tells the owner what each part can still do.
-- Three steps: upload an asset list (or snap one device); Kitar3D matches each device to a parts file; it returns two options and a report.
-- The two options: **reuse or sell the parts**, and **upcycle**. What neither option uses goes to **licensed recovery**, which is the last step Kitar3D recommends.
-- The what-if: burning and landfill are shown as a simulation, marked "not recommended", so the owner sees what the old route would cost.
-- This is the place for the live demo.
+- One sentence: Kitar3D tells you whether a dead device is worth fixing, and what to do with its parts if it is not.
+- Agent 1, diagnosis: photo and symptom in, faulty part out. Code then picks DIY repair, shop repair or not worth fixing.
+- Agent 2, upcycling: electrical parts to recovery; safe parts plus what the user owns become a design, a concept picture, and build steps.
+- For organisations: an asset list in, a parts plan and an impact report out.
+- The what-if: burning and landfill as a simulation, marked "not recommended".
+- This is the place for the live demo. Use the two flow diagrams from Storybook (`web/`, component `FlowDiagram`) if the page is not ready.
 
-For a government body or a school, Kitar3D shows no marketplace links: an open-market sale of parts is not a method in AM 2.7. It quotes the paragraphs on spare parts (20.2.3) and on gifting equipment as training material (18.1) instead, and tells the user to confirm the method with their asset officer. For a company or an NGO it shows search links for each part.
+**The 50% rule needs care.** It compares repair cost with the price of a new item. The plan's fan table uses RM80 for a new fan and RM30 for shop labour; both are marked as placeholders by the team, so the ratios built on them (19%, 48%, 69%) must not go on a slide until someone has checked a real price and asked one repair shop. The rule itself has no source yet: say "a rule of thumb", not "the industry standard".
+
+For a government body or a school, Kitar3D shows no marketplace links: an open-market sale of parts is not a method in AM 2.7. It quotes the paragraphs on spare parts (20.2.3) and on gifting equipment as training material (18.1) instead.
 
 ### 4. Market size
 
@@ -79,12 +103,13 @@ What can be shown:
 | Level | Figure | Status |
 |---|---|---|
 | Whole problem | 55,000+ tonnes of e-waste a year; 24.5 million units | sourced (The Star); the two figures have different scopes |
+| Households | Small appliances fall outside the planned take-back scheme, which is not yet in force | check the wording against The Edge, 18 Jun 2026 |
 | Who must follow the procedure | Every ministry and department that holds movable assets | true by the procedure; a count of departments was not looked up |
 | First target | One department's or one school's disposal list | a scenario; label it "scenario" |
 
 ### 5. Business model
 
-**Not decided by the team.** One honest line: a yearly licence per organisation, with the report as the product. Mark it "to be tested". Kitar3D does not promise money back from parts: no checked price data exists, so the report shows "no price found" for every part.
+**Not decided by the team.** One honest line: free for households; organisations pay a yearly licence for the report. Mark it "to be tested". Kitar3D does not promise money back from parts: no checked price data exists, so the report shows "no price found" for every part.
 
 ### 6. Go-to-market
 
@@ -94,7 +119,8 @@ See "Who we could work with" below. Nothing has been agreed with anyone; say "pl
 
 There are no users. Show what was built and tested during the event:
 
-- A working backend with 37 automated tests passing.
+- A working backend with 37 automated tests passing, and 10 interface components in Storybook with 39 tests passing.
+- The fan repair path: a symptom in Malay is matched to a fault, steps are held back until the user confirms the plug is out, and a burnt motor is refused and handed on.
 - Five device types with published material data: laptop, desktop PC, smartphone, inkjet printer, microwave oven.
 - A fleet report: an asset list in Malay or English goes in, totals come out.
 - Run once against the real AI service (ILMU): a description in Malay of a dead office laptop was recognised, the government answer came back with the AM 2.7 quotations, and repair was refused.
@@ -105,6 +131,9 @@ One run shows the path works. It is not an accuracy figure.
 
 | Alternative | What it does | Gap Kitar3D fills |
 |---|---|---|
+| Repair videos and guides | General instructions | Not about your unit; no answer on whether fixing is worth it |
+| iFixit FixBot | AI repair help; says itself that "AI sometimes gets things wrong" | See `evidence/09a-fixbot-limits.png` before claiming more |
+| Buying a new one | The default | Kitar3D puts the repair cost next to it |
 | The disposal forms (KEW.PA-19 to 23) | Record that an asset was disposed of and how | No view of the parts or of the impact |
 | Licensed e-waste collectors | Collect and recover materials | They are the last step in Kitar3D, not a rival. Kitar3D decides what is taken out first |
 | Refurbishers (for example SOLS Tech, MR DIY Foundation's laptop programme) | Repair working devices and donate them | They need devices that can be repaired; Kitar3D covers the ones that cannot |
@@ -122,10 +151,10 @@ Names, photos and one line each: Bashirah to collect. Known roles: backend (Irfa
 
 ### Extra: how the AI is used (20% of the marks)
 
-- The AI (ILMU, a Malaysian model) does one job on this path: it names the device from a photo or a description. It answers from a list of device types the system knows.
-- It does not write numbers, prices, steps or links. Code builds those from the device file and a table of sourced figures.
-- Twelve rules check every answer. The ones to mention: nothing may recommend or lead to burning or landfill; a high-voltage device such as a microwave is never opened; a battery pack or power supply is never opened; a storage drive is held back until the user confirms it has been wiped.
-- When a figure does not exist, the answer says so. The report shows `null` and "mass not counted", not a guess.
+- Two agents with code between them. Purple means the AI decided, green means code decided; the Storybook diagrams use the same colours.
+- **Built today:** the AI (ILMU, a Malaysian model) names the device from a photo or description and picks the fault from a known list. It does not write numbers, prices, steps or links; code builds those. Twelve rules check every answer: no step before the plug is out, a microwave is never opened, a battery pack is never opened, a drive is held until wiped, nothing may recommend burning or landfill.
+- **Designed, not built yet:** the loop in which the agent chooses its next tool and asks follow-up questions, the 50% rule, the upcycling design with its code check, the concept picture and the Hi3D step. Show these as the design unless they are working by the walkthrough. Do not demo a recording as if it were live.
+- When a figure does not exist, the answer says so.
 
 ### Required with the submission: disclosure
 
@@ -135,6 +164,8 @@ Names, photos and one line each: Bashirah to collect. Known roles: backend (Irfa
 - What was built during the event.
 
 ## Numbers that can go on a slide
+
+For the fan: burning its plastic in a plant would make about 3.5 kWh, enough to run the fan for about 64 hours, and release about 5 kg of CO2. A capacitor costs about RM5 to RM15 (the team's estimate; label it). Do not use the older "4 kWh / 75 hours" or "65 hours".
 
 All of these come out of the backend. Each device figure is for one typical published device of that type, not for a specific asset.
 
@@ -184,11 +215,12 @@ Where Kitar3D attaches inside government, for the same slide:
 
 ## Look
 
-Very large bold headings, few words, three colours. Evidence screenshots are other publishers' pages: crop to the highlighted sentence and print the publisher and date under each. The existing screenshots in `evidence/` are about household e-waste; only `01a`, `05b` and `06a` still fit this pitch. There is no screenshot of the AM 2.7 paragraphs yet: take one from the PDF, with the sentence highlighted.
+Very large bold headings, few words, three colours. Evidence screenshots are other publishers' pages: crop to the highlighted sentence and print the publisher and date under each. The existing screenshots in `evidence/` cover the household half. There is no screenshot of the AM 2.7 paragraphs yet: take one from the PDF, with the sentence highlighted.
 
 ## Still needed from the team
 
 - A screenshot of AM 2.7 paragraphs 13.1 and 20.1.
 - A decision on the business model line.
-- Someone to build the page; without it the demo is the report output only.
+- The page (issue #14). Without it the demo is Storybook and the backend's report output.
+- A real price for a new fan and one repair shop's labour charge, before any ratio is shown.
 - The final judging criteria.
