@@ -4,43 +4,49 @@
 
 Kitar3D is a hackathon project for ATOX x Watcha x TAMAPUSC "Build for Malaysia" (5-6 Dec 2026, Asia Pacific University), entered in Track 03 Climate Resilience & Circular Cities and the Hi3D special track. "Kitar" is Malay for "cycle", as in *kitar semula* (recycle).
 
-**Status: backend built, no user interface yet.** The backend has run end to end against the real ILMU service: it read a photo of a fan, named the brand on it, and matched the described symptom to a fault. The Hi3D client is written but has not yet made a real call. See [Backend](#backend).
+**Status: backend built, no user interface yet.** The backend turns a list of written-off devices into a parts plan and an impact report, and has run once end to end against the real ILMU service. No 3D model has been generated. See [Backend](#backend).
 
 ## The problem
 
-Malaysia generates 12.2 kg of e-waste per person a year, the third highest in ASEAN and well above the global average of 7.8 kg. Less than a quarter of it is recycled. Small appliances such as fans, kettles and rice cookers fall outside the planned take-back scheme, which covers six large items. People throw them away instead of repairing them because they can't see inside, can't tell which part failed, and can't tell whether the fix is worth it.
+Government offices, schools and companies end up with laptops, PCs, phones and printers that are not worth repairing. In government this is a formal status, *tidak ekonomi dibaiki*, and disposal follows the Treasury procedure AM 2.7. That procedure classes computers, printers and phones as e-waste that must follow the scheduled-waste rules (para 13.1), asks for usable spare parts to be removed first (para 20.2.3), and still lists burying, burning and dumping as a last resort (para 20.1). The device is handled as one lump: nobody sees which parts could still be used, or what the disposal route costs the environment.
 
-Sources for these figures are listed in `plan.txt` and `evidence/README.md`.
+Malaysia generated more than 55,000 tonnes of e-waste in 2024, and 12.2 kg per person a year, the third highest in ASEAN. We found no public figure for how many government or school assets are written off each year.
+
+Sources are in [docs/slides.md](docs/slides.md), `backend/data/factors.json` and `evidence/README.md`.
 
 ## What it does
 
-You photograph a broken appliance and get suggestions on every path:
+You upload an asset list, or photograph one device. For each device that is not worth repairing, Kitar3D gives two options for its parts:
 
-| Path | What you get | Format |
-|---|---|---|
-| Repair | The likely failed part and a step-by-step teardown | 3D view in the browser |
-| Sell or reuse | Where to sell or give it away | Text card with search links |
-| Upcycle | An idea for making something new from the parts | Text steps |
-| Recycle | Where each part should go | Text cards with map links |
-| Burn or landfill | What happens to the material on that path | 2D diagram |
+| Option | What you get |
+|---|---|
+| Reuse or sell the parts | Which parts can be taken out, which must not be opened, and which hold data. For companies and NGOs, search links per part; for government and schools, the paragraphs of AM 2.7 that apply |
+| Upcycle | Recipes for giving parts a second use, with a published guide where one exists |
 
-The decision screen also compares burning with fixing. For the demo fan, burning its plastic yields roughly 4 kWh, enough to run the fan for about 75 hours (about a week of normal use), while a capacitor costing a few ringgit gives it years more use. These figures are estimates.
+What neither option uses goes to licensed recovery, which is the last step Kitar3D recommends.
+
+Kitar3D also shows what burning or landfill would release. This is a simulation only. It is marked "not recommended", and no path leads to it.
+
+The report gives the mass of each route, the carbon avoided by recovering the materials, the carbon and electricity from burning, the dioxins from burning circuit boards in the open, and which parts carry lithium, lead, mercury or possible flame retardants. Where no published figure exists, the report says so and counts the mass as "not counted". For a laptop that is two thirds of its mass, because circuit boards, batteries and display panels have no published carbon figure per kilogram.
+
+An earlier version of the project helped households repair small appliances, using a standing fan. That path still works in the backend.
 
 ## How it works
 
-1. Each appliance model is photographed part by part once. Hi3D turns the photos into 3D parts.
-2. A JSON file describes the parts, the joints between them, each part's material and where it should go at end of life. This file is the single source of truth.
-3. One AI vision call on the user's photo returns suggestions for all paths as JSON.
-4. The 3D teardown, the cards and the diagram are all drawn from that JSON.
+1. A JSON file per device type lists its parts, each part's material and mass, and where the figure came from.
+2. An AI vision or text call names the device. That is the AI's only job on this path.
+3. Code works out the options and the report from the device file and a table of sourced factors.
+4. A set of rules checks every answer before it is returned.
 
-Numbers shown to the user, such as energy and emissions, come from a fixed table with sources. Links are built in code from templates. The AI does not write numbers or links.
+The AI does not write numbers, prices, steps or links.
 
 ## Safety
 
-- The app requires the user to unplug the appliance before any teardown step, and to discharge the capacitor.
-- Microwaves, air-conditioners and other high-voltage appliances are out of scope.
-- Upcycling ideas use non-electrical parts only.
-- Plastic marked as flame retardant is never routed to burning or general waste.
+- A device that holds a dangerous charge, such as a microwave oven, is never opened: no parts, no recipes.
+- Battery packs, chargers and power supplies are never opened.
+- A storage drive is held back from sale or upcycling until the user confirms it has been wiped.
+- Nothing recommends burning or landfill.
+- On the repair path, steps are withheld until the user confirms the appliance is unplugged.
 
 ## Repository contents
 
@@ -51,7 +57,7 @@ Numbers shown to the user, such as energy and emissions, come from a fixed table
 
 ## Backend
 
-`backend/` is a Node service with no dependencies (Node 20 or later).
+`backend/` is a Node service with no dependencies (Node 24.7 or later).
 
 ```
 cd backend
@@ -63,7 +69,8 @@ npm test
 | Endpoint | What it does |
 |---|---|
 | `POST /api/analyze` | Takes a photo (base64) and/or text, returns what the item is and a session id |
-| `POST /api/aspect/:name` | Runs `repair`, `sell`, `recycle` or `end_of_life` and returns the checked suggestion, the rule log and the 3D model state |
+| `POST /api/aspect/:name` | Runs `sell_parts`, `upcycle`, `recycle` or the `end_of_life` simulation (for a repairable appliance also `repair` and `sell`) and returns the checked suggestion and the rule log |
+| `POST /api/fleet` | Takes an asset list (items or CSV text) and returns totals per device type, with rows it could not match |
 | `POST /api/feedback` | Saves whether it worked and returns the next path to try |
 | `GET /api/models/:id` | Returns an appliance model: parts, joints, faults |
 | `GET /api/health` | Shows whether the real AI or the stand-in is in use |
@@ -76,7 +83,7 @@ The AI is asked only which known fault fits and for a short summary. Steps, link
 
 Hi3D calls cost credits, so the server sends nothing until the caller approves the exact price, checks the balance first, and stops at a spending cap (`HI3D_MAX_CREDITS_PER_RUN`).
 
-What is not done: the Hi3D client is tested only against a local stand-in server, not the real service; the ILMU run used one fan photo and one symptom, which is not an accuracy test; `upcycle` is a placeholder; the endpoints have no login or rate limit; part masses and most part prices are estimates; the repair steps have not been checked by a repair technician.
+What is not done: there is no page; no 3D model has been generated, and the Hi3D client is tested only against a local stand-in server; the device masses come from products made between 2005 and 2016; the recovery figures are US figures; no price data for used parts has been entered; no person has followed the upcycling guides; the endpoints have no login or rate limit; one description of a laptop has been run through the real AI, which is not an accuracy test.
 
 ### API keys for team members
 

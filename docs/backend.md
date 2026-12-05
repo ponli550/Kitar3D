@@ -99,3 +99,29 @@ Known weaknesses:
 - The endpoints have no login or rate limit.
 - Sessions are kept in memory and are lost on restart.
 - The AI's follow-up questions reach the user with only links removed.
+
+## Written-off devices (added 5-6 Dec)
+
+A device file with `kind: "total_loss"` is one that is not worth repairing. Repair is refused for it. The paths are `sell_parts`, `upcycle` and `recycle` (licensed recovery, the last recommended step). `end_of_life` is a what-if simulation: it is marked `simulation_only: true` and `recommended: false`, and no path hands over to it.
+
+| File | What it does |
+|---|---|
+| `src/simulate.js` | The one calculator: where each part goes under an option, mass kept in use, recovery credit, the burning what-if, hazard flags |
+| `src/aspects/total-loss.js` | The four answers for a written-off device, and `assess()`, which puts both options side by side |
+| `src/fleet.js` | `POST /api/fleet`: an asset list (JSON items or CSV text, Malay or English headers) to totals. Rows that match no device are listed, never guessed |
+| `data/library/*.parts.json` | Laptop, desktop PC, smartphone, inkjet printer, microwave oven. Each mass carries its source; a part whose mass is not in the source has `mass_kg: null` |
+| `data/upcycle.json` | Upcycling recipes, written by the team. `opens` lists parts a recipe takes apart |
+| `data/factors.json` | Factors per material, the grid factor, dioxin figures, and the quoted paragraphs of the Treasury procedure AM 2.7 |
+
+`POST /api/analyze` accepts `org_type` (`household`, `government`, `school`, `company`, `ngo`). For `government` and `school`, `sell_parts` shows no marketplace links and quotes AM 2.7 instead.
+
+Rules added in `src/hooks.js`:
+
+- Nothing may recommend or hand over to burning or landfill.
+- A part marked `do_not_open` (battery pack, charger, power supply) is never opened; a recipe that opens one is removed.
+- A storage drive is held back from sale and upcycling until the request carries `confirm.data_wiped: true`.
+- A high-voltage device gets no steps, no recipes and no part sale on any path.
+
+How missing data is handled: a material with no published factor gives `null`, and its mass is reported under "not counted". When kept parts have no mass, recovery figures carry `upper_bound: true`. No price is entered without a checked source, so every `resale_rm` is `null` today.
+
+Not proven: the device masses are from products made between 2005 and 2016; the recovery credits are US figures; no person has followed the upcycling guides; a photo of a laptop has not been run through the vision model (one text description has).

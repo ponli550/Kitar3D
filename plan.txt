@@ -745,3 +745,27 @@ UPDATE (5 Dec 2026, later) - ILMU LIVE, HI3D API CLIENT
 - Risk for a public demo: the endpoints have no login. Anyone with the address could
   spend ILMU calls, and Hi3D credits up to the cap. Keep the cap low or add a demo password.
 
+
+UPDATE (6 Dec 2026) - CHANGE OF DIRECTION: WRITTEN-OFF DEVICES, FOR ORGANISATIONS
+- Who it is for now: government bodies, schools, companies, NGOs holding electrical
+  equipment that is not worth repairing (laptop, PC, phone, printer, microwave).
+  The household repair path (standing fan) still works but is not the pitch.
+- What it gives: two options for the parts - reuse or sell them, or upcycle them.
+  What is left goes to licensed recovery. Burning and landfill are shown only as a
+  what-if simulation; Kitar3D never recommends them.
+- Government wording: "pelupusan" of an asset that is "tidak ekonomi dibaiki".
+  Treasury procedure AM 2.7: computers, printers and phones are e-waste and follow the
+  scheduled-waste rules (para 13.1); scrap sale excludes them (14.1); usable spare
+  parts are to be removed first (20.2.3); burn, bury and dump are still listed as a
+  last resort (20.1). An open-market sale of parts is not a listed method, so for
+  government and schools Kitar3D shows no marketplace links.
+- Built: 5 device files from published tables, one calculator, fleet report from an
+  asset list (POST /api/fleet), 12 rules. 37 tests pass. Run once on the real ILMU service.
+- Fan figure corrected with published values: 3.5 kWh / 64 hours (was 4.1 / 75, and
+  "65 hours" above). Not part of the pitch.
+- NOT found: how many government or school assets are written off per year; any news
+  of such equipment piling up; carbon figures per kg for circuit boards, batteries and
+  displays; lead, mercury or cadmium released per kg burned; checked prices for used parts.
+- Money back from parts is not promised: every price is empty until a checked source exists.
+- The agent loop ("AGENTIC AI UPGRADE" above, docs/agent-loop.md) is on hold.
+- Still no page and no 3D model. Neither has an owner.

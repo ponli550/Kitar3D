@@ -2,6 +2,8 @@
 
 Status: design only. Nothing here is built. Owners: Neoh and Celine.
 
+**On hold since the change of direction on 5 Dec.** This design was written for the household repair path (finding a fault in a fan). The written-off device path that is now the pitch uses no AI beyond naming the device, so this loop is not needed for the demo. It is kept as the design for the repair path, should that return.
+
 This replaces the three-role, fourteen-tool outline in `plan.txt` ("AGENTIC AI UPGRADE") with a smaller version that fits the time left and reuses the backend that exists. Read [backend.md](backend.md) first.
 
 ## What exists and what is missing

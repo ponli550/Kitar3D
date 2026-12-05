@@ -5,34 +5,37 @@ Start here. Each document covers one thing.
 | Document | What it is | State |
 |---|---|---|
 | [backend.md](backend.md) | The backend as it is built today: pipeline, endpoints, rules, tests | Built and tested |
-| [agent-loop.md](agent-loop.md) | Design for the AI agent loop, its tools and the trace | Design only, not built |
+| [agent-loop.md](agent-loop.md) | Design for the AI agent loop on the repair path | On hold; design only |
 | [connectors.md](connectors.md) | Hi3D through a user's own account, and Kitar3D as an MCP server | Design only, not built |
+| [slides.md](slides.md) | What goes on each pitch slide, with sources, and what is still missing | Brief, slides not made |
 | [../plan.txt](../plan.txt) | Hackathon briefing, research, feature tiers, timeline | Living document |
 | [../evidence/README.md](../evidence/README.md) | Source articles behind the problem research | Done |
 
 Where the plan and these documents disagree about how the software works, these documents are newer. The plan remains the reference for scope, tiers and the timeline.
 
-## Where things stand (5 Dec 2026, evening)
+## Direction (changed 5 Dec 2026)
+
+Kitar3D is now aimed at organisations that hold written-off electrical equipment: government bodies, schools, companies and NGOs. For a device that is not worth repairing it gives two options, reuse or sell the parts and upcycle, sends what is left to licensed recovery, and shows burning and landfill only as a simulation. The household repair path (the standing fan) still works in the backend but is no longer the pitch.
+
+## Where things stand (6 Dec 2026, morning)
 
 | Part | State | Owner |
 |---|---|---|
-| Backend base: analysis, paths, rules | Built, 22 tests pass, run against the real ILMU service | Irfan |
-| Hi3D API client | Built; signs in for real; the API account has 0 credits, so nothing has been generated | Irfan |
-| Encrypted team keys | Built | Irfan |
-| Agent loop, tools, trace | Designed in [agent-loop.md](agent-loop.md) | Neoh, Celine |
-| Page (upload, trace panel, cards) | Not started | Not assigned |
-| 3D fan view | Not started; no mesh files exist | Not assigned |
-| Hi3D connector (own account) | Designed; sign-in not tested | Not assigned |
-| Kitar3D MCP server | Designed | Not assigned |
+| Backend: written-off device path, fleet report | Built, 37 tests pass, run once against the real ILMU service | Irfan |
+| Device data: laptop, desktop PC, smartphone, inkjet printer, microwave oven | Entered from published tables, with links | Irfan |
+| Factors: recovery, burning, grid, dioxins | Entered where a source exists; circuit boards, batteries and displays have none | Irfan |
+| Backend: repair path (fan) | Built and tested; not part of the pitch | Irfan |
+| Hi3D API client | Built; the API account has 0 credits, so nothing has been generated | Irfan |
+| Agent loop | On hold, see [agent-loop.md](agent-loop.md) | Neoh, Celine |
+| Pitch slides | Brief rewritten for the new direction in [slides.md](slides.md) | Bashirah |
+| Page | Not started | Not assigned |
+| 3D view | Not started; no 3D model exists | Not assigned |
 
-Submissions close at 11:30 on 6 Dec. The page and the 3D fan view have no owner, and the demo cannot run without them.
+Submissions close at 11:30 on 6 Dec. The page has no owner. Without it the demo is the report output from the backend.
 
 ## Corrections to the plan
 
-The plan was written before the backend ran. These points in it are now out of date:
-
-- The AI model is chosen: ILMU, with `ilmu-vision-v1.3` for photos and `ilmu-v3.1` for text and tool calling.
-- A step takes about 0.5 to 2.5 seconds, not "several seconds". Eight steps take roughly 10 to 20 seconds, not 40 to 80.
-- The backend computes 4.1 kWh and 75 hours for burning the fan's plastic, from estimated part masses. The plan says 65 hours in places. Weigh the real fan and use one figure everywhere.
+- The direction changed; see above and the last section of `plan.txt`.
+- Burning the fan's plastic now works out to 3.5 kWh and 64 hours of fan use, not 4.1 kWh and 75 hours. The earlier figure used the team's own estimates for heating value and plant efficiency; the new one uses published values (Netsch et al. 2024; US EPA WARM). The plan also says 65 hours in places. None of these is part of the pitch any more.
+- The AI model is ILMU: `ilmu-vision-v1.3` for photos and `ilmu-v3.1` for text.
 - Hi3D has two separate credit pools. See [connectors.md](connectors.md).
-- The sell path and the "what happens if" numbers were moved down to Good in the plan, but the backend already has both.
