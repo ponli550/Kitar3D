@@ -5,6 +5,7 @@ import { llmMode } from './llm.js';
 import { listModels, getModel } from './library.js';
 import * as hi3d from './hi3d.js';
 import { fleet } from './fleet.js';
+import { startAgent, replyAgent } from './agent.js';
 
 const PORT = Number(process.env.PORT) || 8787;
 const MAX_BODY = 12 * 1024 * 1024; // room for one phone photo as base64
@@ -48,6 +49,9 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/analyze') return send(res, 200, await analyze(await readJson(req)));
     if (req.method === 'POST' && pathname.startsWith('/api/aspect/')) return send(res, 200, await runAspect(pathname.slice('/api/aspect/'.length), await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/fleet') return send(res, 200, fleet(await readJson(req)));
+    // Diagnosis agent loop: the model picks the next tool; every step is in the trace.
+    if (req.method === 'POST' && pathname === '/api/agent/start') return send(res, 200, await startAgent(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/agent/reply') return send(res, 200, await replyAgent(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/feedback') return send(res, 200, feedback(await readJson(req)));
     // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
     if (req.method === 'GET' && pathname === '/api/hi3d/usage') return send(res, 200, hi3d.usage());

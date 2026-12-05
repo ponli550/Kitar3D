@@ -6,6 +6,7 @@
 
 import { PATCHABLE, NEVER_RECOMMENDED } from './contracts.js';
 import { isAllowedUrl } from './links.js';
+import { repairWorth } from './worth.js';
 
 const STATUSES = ['ok', 'suspect', 'faulty', 'removed', 'replaced'];
 const RANK = { approve: 0, rewrite: 1, ask: 2, deny: 3 };
@@ -167,17 +168,40 @@ const rules = [
     return { decision: 'ask', reason: `Storage held back until the user confirms it is wiped: ${[...drives].join(', ')}.` };
   },
 
-  // When the model file says the repair costs more than it is worth, do not show a repair.
+  // The 50% rule (worth.js): repair cost against the price of a new unit picks the tier.
+  // Recomputed here from the model file, so a tier written by anyone else is overwritten.
   function repairWorthIt(ctx) {
-    if (ctx.suggestion.aspect !== 'repair') return null;
-    const fault = ctx.model.faults.find(f => f.id === ctx.suggestion.suspects[0]?.fault_id);
-    if (!fault || fault.verdict === 'repair') return null;
-    ctx.suggestion.steps = [];
-    ctx.suggestion.patch = ctx.suggestion.patch.filter(p => p.target !== 'joint');
-    ctx.suggestion.next_aspect = fault.verdict;
-    ctx.suggestion.needs_confirm = [];
-    ctx.suggestion.questions = ctx.suggestion.questions.filter(q => !q.startsWith('Is the plug out'));
-    return { decision: 'deny', reason: `Fault ${fault.id}: the model file marks this repair as not worth it, handing over to ${fault.verdict}.` };
+    const s = ctx.suggestion;
+    if (s.aspect !== 'repair') return null;
+    const fault = ctx.model.faults.find(f => f.id === s.suspects[0]?.fault_id);
+    if (!fault) { delete s.worth; return null; }
+    const worth = repairWorth(ctx.model, fault);
+    s.worth = worth;
+    const noDiy = () => {
+      s.steps = [];
+      s.patch = s.patch.filter(p => p.target !== 'joint');
+      s.needs_confirm = (s.needs_confirm || []).filter(c => c !== 'unplugged');
+      delete s.withheld_steps;
+      s.questions = s.questions.filter(q => !q.startsWith('Is the plug out'));
+    };
+    const share = worth.ratio_pct == null ? '' : ` (${worth.ratio_pct}% of a new unit)`;
+    if (worth.tier === 'diy_repair') {
+      return { decision: 'approve', reason: `Fault ${fault.id}: DIY repair${share}, under the 50% line.` };
+    }
+    if (worth.tier === 'shop_repair') {
+      noDiy();
+      s.job_card = { category: ctx.model.category, brand: ctx.item?.brand ?? null, model: ctx.item?.model ?? null,
+        fault_id: fault.id, part: fault.part, symptom: fault.description, repair_cost_rm: worth.repair_cost_rm, ratio_pct: worth.ratio_pct };
+      return { decision: 'rewrite', reason: `Fault ${fault.id}: not safe to do yourself; shop repair${share}. Teardown steps removed, job card added.` };
+    }
+    if (worth.tier === 'not_worth_fixing') {
+      noDiy();
+      s.next_aspect = 'upcycle';
+      return { decision: 'deny', reason: `Fault ${fault.id}: not worth fixing${share}, handing over to upcycle.` };
+    }
+    // cannot_decide: never guess a price. Teardown steps stay only for parts that are safe to replace yourself.
+    if (fault.diy_ok !== true) noDiy();
+    return { decision: 'rewrite', reason: `Fault ${fault.id}: cannot decide whether the repair is worth it; missing ${worth.missing.join(', ')}.` };
   },
 ];
 

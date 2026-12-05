@@ -9,6 +9,7 @@ import { matchModel, getModel, categories, DATA_DIR } from './library.js';
 import { aspects, nextAspect, pathsFor, WHAT_IF } from './aspects/index.js';
 import { assess } from './aspects/total-loss.js';
 import { runHooks, applyPatch } from './hooks.js';
+import { handoverFor } from './worth.js';
 import { HttpError } from './errors.js';
 
 const sessions = new Map();
@@ -56,7 +57,9 @@ export async function runAspect(name, { session_id, text, confirm }) {
   const { decision, suggestion, log } = runHooks({ suggestion: proposed, item: session.item, model, confirm: confirm || {} });
   session.history.push({ aspect: name, decision });
   const overview = model.kind === 'total_loss' ? assess(model, { withhold: suggestion.withheld_parts || [], usedParts: suggestion.recipes ? [...new Set(suggestion.recipes.flatMap(r => r.uses))] : undefined }) : undefined;
-  return { overview, session_id, aspect: name, decision, suggestion, hook_log: log, model: applyPatch(model, suggestion.patch), face: face(decision) };
+  // Repair only: the 50% rule's result, and the hand-over to the upcycle agent when it is not worth fixing.
+  const worth = suggestion.worth ?? null;
+  return { overview, session_id, aspect: name, decision, suggestion, worth, handover: handoverFor(worth, session_id), hook_log: log, model: applyPatch(model, suggestion.patch), face: face(decision) };
 }
 
 const OUTCOMES = ['worked', 'not_worked', 'skipped'];
@@ -68,6 +71,14 @@ export function feedback({ session_id, aspect, outcome, note }) {
   appendFileSync(FEEDBACK_FILE, JSON.stringify({ at: new Date().toISOString(), category: session.item.category, model_id: session.model_id, aspect, outcome, note: String(note || '').slice(0, 500) }) + '\n');
   const next = outcome === 'worked' ? null : nextAspect(aspect, null, pathsFor(getModel(session.model_id)));
   return { saved: true, next_aspect: next, face: face(outcome === 'worked' ? 'done' : 'next') };
+}
+
+// The agent loop opens a session once it has identified the item, so the
+// other aspects (/api/aspect/upcycle and the rest) work on the same item.
+export function openSession({ item, model_id, text = '', org_type = 'household' }) {
+  const session_id = randomUUID();
+  sessions.set(session_id, { item, model_id, text, org_type, history: [] });
+  return session_id;
 }
 
 // Test seam: point a session at a device without going through the AI.

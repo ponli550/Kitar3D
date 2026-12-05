@@ -5,6 +5,11 @@
   "is_category_template": true,
   "rated_power_w": 55,
   "high_voltage": false,
+  "new_price_rm": 129,
+  "new_price_source": "KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026",
+  "labour_rm": null,
+  "labour_source": "No sourced figure yet. Ask a kedai elektrik what they charge to replace a fan switch or thermal fuse, then add the amount with the shop name and date.",
+  "diy_ok_note": "diy_ok values are the team guess (the switch and thermal fuse touch mains wiring or need crimping). A repair technician should confirm them.",
   "notes": "Hand-written template for a generic standing fan. Masses are estimates until the real demo fan is weighed. Mesh files do not exist yet; Hi3D will generate them.",
   "links": [
     { "name": "base", "mesh": "base.glb", "material": "PP", "marking": ">PP<", "mass_kg": 0.9, "mass_estimated": true, "route": "plastic", "status": "ok", "highlight": false },
@@ -44,11 +49,11 @@
     "power_cord": ["switch_panel_screws", "cord_entry"]
   },
   "faults": [
-    { "id": "capacitor_failed", "part": "capacitor", "description": "Motor hums but the blade does not spin, or it only starts with a push.", "keywords": ["hum", "dengung", "tak berpusing", "won't spin", "not spinning", "push", "tolak", "slow start", "perlahan"], "part_cost_rm": [5, 15], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
-    { "id": "thermal_fuse_blown", "part": "thermal_fuse", "description": "Completely dead: no hum, no light, no movement.", "keywords": ["dead", "mati", "no power", "tak hidup", "nothing", "langsung"], "part_cost_rm": [2, 8], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
-    { "id": "switch_faulty", "part": "switch_panel", "description": "Some speeds work and others do not, or buttons do not stay down.", "keywords": ["speed", "kelajuan", "button", "butang", "switch", "suis"], "part_cost_rm": [8, 25], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
-    { "id": "gearbox_worn", "part": "oscillation_gearbox", "description": "Fan spins but does not swing left and right, or clicks while swinging.", "keywords": ["oscillat", "swing", "pusing kiri kanan", "click", "tik", "geleng"], "part_cost_rm": [10, 30], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
-    { "id": "motor_coil_burnt", "part": "motor", "description": "Burning smell, motor very hot, or the fuse blows again after replacement.", "keywords": ["burn", "hangus", "smell", "bau", "smoke", "asap", "hot", "panas"], "part_cost_rm": [150, 300], "cost_estimated": false, "cost_source": "SAYS: burnt motor coils may cost RM150 to RM300 to replace", "verdict": "recycle" },
-    { "id": "blade_damaged", "part": "blade", "description": "Shaking, wobbling or a rattling noise.", "keywords": ["wobble", "shake", "bergegar", "rattle", "bising", "noise", "noisy"], "part_cost_rm": [10, 25], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" }
+    { "id": "capacitor_failed", "part": "capacitor", "description": "Motor hums but the blade does not spin, or it only starts with a push.", "keywords": ["hum", "dengung", "tak berpusing", "won't spin", "not spinning", "push", "tolak", "slow start", "perlahan"], "part_cost_rm": [5, 15], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "diy_ok": true },
+    { "id": "thermal_fuse_blown", "part": "thermal_fuse", "description": "Completely dead: no hum, no light, no movement.", "keywords": ["dead", "mati", "no power", "tak hidup", "nothing", "langsung"], "part_cost_rm": [2, 8], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "diy_ok": false },
+    { "id": "switch_faulty", "part": "switch_panel", "description": "Some speeds work and others do not, or buttons do not stay down.", "keywords": ["speed", "kelajuan", "button", "butang", "switch", "suis"], "part_cost_rm": [8, 25], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "diy_ok": false },
+    { "id": "gearbox_worn", "part": "oscillation_gearbox", "description": "Fan spins but does not swing left and right, or clicks while swinging.", "keywords": ["oscillat", "swing", "pusing kiri kanan", "click", "tik", "geleng"], "part_cost_rm": [10, 30], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "diy_ok": true },
+    { "id": "motor_coil_burnt", "part": "motor", "description": "Burning smell, motor very hot, or the fuse blows again after replacement.", "keywords": ["burn", "hangus", "smell", "bau", "smoke", "asap", "hot", "panas"], "part_cost_rm": [150, 300], "cost_estimated": false, "cost_source": "SAYS: burnt motor coils may cost RM150 to RM300 to replace", "diy_ok": false },
+    { "id": "blade_damaged", "part": "blade", "description": "Shaking, wobbling or a rattling noise.", "keywords": ["wobble", "shake", "bergegar", "rattle", "bising", "noise", "noisy"], "part_cost_rm": [10, 25], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "diy_ok": true }
   ]
 }

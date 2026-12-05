@@ -27,7 +27,7 @@ Kitar3D serves both households and organisations. Households and students get th
 | Device data: laptop, desktop PC, smartphone, inkjet printer, microwave oven | Entered from published tables, with links | Irfan |
 | Factors: recovery, burning, grid, dioxins | Entered where a source exists; circuit boards, batteries and displays have none | Irfan |
 | Backend: repair path (fan) | Built and tested; the demo story | Irfan |
-| Two agents: loop, 50% rule, design, concept picture | Designed in `plan.txt`; issues #3 to #7 | Neoh, Celine |
+| Backend: diagnosis agent loop with trace (#3), repair-worth 50% rule (#4) | Built, tested with a scripted stand-in model; not yet run against the real ILMU service. Fan labour cost has no source yet, so shop-repair faults return "cannot decide" | Neoh |
 | Hi3D API client | Built; the API account has 0 credits, so nothing has been generated | Irfan |
 | Pitch slides | Brief rewritten for the new direction in [slides.md](slides.md) | Bashirah |
 | Interface components (Storybook, `web/`) | 10 components built from backend data; no page assembled | Not assigned |
