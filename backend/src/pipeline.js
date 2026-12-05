@@ -9,6 +9,7 @@ import { matchModel, getModel, categories, DATA_DIR } from './library.js';
 import { aspects, nextAspect, pathsFor, WHAT_IF } from './aspects/index.js';
 import { assess } from './aspects/total-loss.js';
 import { runHooks, applyPatch } from './hooks.js';
+import { checkDesign } from './design-check.js';
 import { HttpError } from './errors.js';
 
 const sessions = new Map();
@@ -42,18 +43,19 @@ export async function analyze({ image_base64, mime, text, org_type = 'household'
   };
 }
 
-export async function runAspect(name, { session_id, text, confirm }) {
+export async function runAspect(name, { session_id, text, confirm, inventory }) {
   if (!ASPECTS.includes(name)) throw new HttpError(404, `Unknown aspect ${name}.`);
   const session = sessions.get(session_id);
   if (!session) throw new HttpError(404, 'Unknown session_id. Call /api/analyze first.');
   if (!session.model_id) throw new HttpError(409, 'No model matched this item, so no aspect can run.');
   if (text) session.text = text;
+  if (inventory && typeof inventory === 'object') session.inventory = inventory;
   const model = getModel(session.model_id);
   if (name === 'repair' && model.kind === 'total_loss') throw new HttpError(409, 'This device is written off. Repair is not offered.');
   const proposed = await aspects[name]({ item: session.item, model, text: session.text, org_type: session.org_type });
   const errors = validateSuggestion(proposed);
   if (errors.length) throw new HttpError(502, `Invalid suggestion: ${errors.join('; ')}`);
-  const { decision, suggestion, log } = runHooks({ suggestion: proposed, item: session.item, model, confirm: confirm || {} });
+  const { decision, suggestion, log } = runHooks({ suggestion: proposed, item: session.item, model, confirm: confirm || {}, inventory: session.inventory || {} });
   session.history.push({ aspect: name, decision });
   const overview = model.kind === 'total_loss' ? assess(model, { withhold: suggestion.withheld_parts || [], usedParts: suggestion.recipes ? [...new Set(suggestion.recipes.flatMap(r => r.uses))] : undefined }) : undefined;
   return { overview, session_id, aspect: name, decision, suggestion, hook_log: log, model: applyPatch(model, suggestion.patch), face: face(decision) };
@@ -80,4 +82,16 @@ export function getSession(session_id) {
 export function __setModelForTest(session_id, model_id, item) {
   const s = sessions.get(session_id);
   s.model_id = model_id; if (item) s.item = item;
+}
+
+// POST /api/design/check: the same check the hooks run, for the upcycle agent and the page.
+export function designCheck({ session_id, model_id, design, inventory }) {
+  const session = session_id ? sessions.get(session_id) : null;
+  if (session_id && !session) throw new HttpError(404, 'Unknown session_id.');
+  const id = session ? session.model_id : model_id;
+  const model = id ? getModel(id) : null;
+  if (!model) throw new HttpError(404, 'Give a session_id with a matched model, or a known model_id.');
+  const inv = inventory || session?.inventory || {};
+  if (session && inventory) session.inventory = inventory;
+  return checkDesign(design, { model, inventory: inv });
 }

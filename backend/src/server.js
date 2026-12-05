@@ -1,6 +1,6 @@
 // HTTP layer only. Run with: node --env-file-if-exists=.env src/server.js
 import http from 'node:http';
-import { analyze, runAspect, feedback, HttpError } from './pipeline.js';
+import { analyze, runAspect, feedback, designCheck, HttpError } from './pipeline.js';
 import { llmMode } from './llm.js';
 import { listModels, getModel } from './library.js';
 import * as hi3d from './hi3d.js';
@@ -55,6 +55,7 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/upcycle/reply') return send(res, 200, await replyUpcycle(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/upcycle/revise') return send(res, 200, await reviseUpcycle(await readJson(req)));
     if (req.method === 'GET' && pathname.startsWith('/api/upcycle/')) return send(res, 200, getUpcycle(decodeURIComponent(pathname.slice('/api/upcycle/'.length))));
+    if (req.method === 'POST' && pathname === '/api/design/check') return send(res, 200, designCheck(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/feedback') return send(res, 200, feedback(await readJson(req)));
     // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
     if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, await hi3d.balance());

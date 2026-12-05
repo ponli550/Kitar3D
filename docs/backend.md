@@ -31,7 +31,8 @@ The AI is asked for two small things: what the item is, and which known fault fi
 | Endpoint | Input | Output |
 |---|---|---|
 | `POST /api/analyze` | `image_base64`, `mime`, `text` (any of) | `session_id`, `item`, `model_id`, available paths |
-| `POST /api/aspect/:name` | `session_id`, optional `text`, `confirm: {unplugged: true}` | `decision`, `suggestion`, `hook_log`, patched `model`, `face` |
+| `POST /api/aspect/:name` | `session_id`, optional `text`, `confirm: {unplugged: true}`, `inventory` | `decision`, `suggestion`, `hook_log`, patched `model`, `face` |
+| `POST /api/design/check` | `session_id` or `model_id`, `design`, `inventory` | `ok`, `reasons` (rule, item, reason), `log` |
 | `POST /api/feedback` | `session_id`, `aspect`, `outcome` (`worked`, `not_worked`, `skipped`) | `next_aspect` |
 | `GET /api/models/:id` | | parts, joints, faults |
 | `GET /api/health` | | whether the real AI and Hi3D are configured |
@@ -54,6 +55,7 @@ The AI is asked for two small things: what the item is, and which known fault fi
 | `src/llm.js` | ILMU client; a keyword stand-in answers when no key is set |
 | `src/contracts.js` | Shapes of `item` and `suggestion` |
 | `src/hooks.js` | The rules |
+| `src/design-check.js` | `checkDesign()`: the upcycle design check (owned items, no electrical parts, no opening do-not-open parts) |
 | `src/aspects/` | One function per path |
 | `src/numbers.js`, `src/links.js` | Numbers from the sourced table; links from fixed templates |
 | `src/hi3d.js` | Hi3D API client |
@@ -66,7 +68,7 @@ The AI is asked for two small things: what the item is, and which known fault fi
 
 ## Rules
 
-Every suggestion passes all nine. Each writes a line to `hook_log`.
+Every suggestion passes all of them. Each writes a line to `hook_log`.
 
 | Rule | Effect |
 |---|---|
@@ -78,6 +80,7 @@ Every suggestion passes all nine. Each writes a line to `hook_log`.
 | Sourced numbers only | Numbers without a source, and prices in the AI's text, are removed |
 | Allowed model changes only | The AI may change `status`, `highlight` and a joint's `value` within limits |
 | No burning flame-retardant plastic | Such parts are taken out of the burning route |
+| Checked design only | A suggestion's `design` must pass `checkDesign()`; if not, deny, the design is removed and the reasons are returned in `design_check` |
 | Repair worth it | A fault marked not worth repairing is denied and handed over |
 
 ## Keys
@@ -176,3 +179,21 @@ Code adds `schema`, `id` (`<upcycle_id>:r<n>`), `revision`, `based_on`, `model_i
 Not done here: whether a tool is used safely (soldering iron only to melt holes, with a ventilation warning; hot glue with a burn warning) is the design check, issue #6. The 2D concept image (issue #7) and Hi3D (issue #8) read this JSON; they are not built.
 
 Not proven: no design has been written by the real ILMU model. The stand-in test proves the reject-and-retry loop on the live code path, not that the model designs well. The offline designer knows three designs (hanging planter, desk organiser, wall memo board) and a few revision words in English and Malay. Part sizes are estimates. Upcycle sessions live in memory like the others.
+## Design check (issue #6, 6 Dec)
+
+An upcycle design is checked by code, not by the AI, before any image or 3D model is made from it. `checkDesign(design, { model, inventory })` in `src/design-check.js` rejects a design that:
+
+| Rule | Rejected when |
+|---|---|
+| `owned_items_only` | a material or tool is not in the user's inventory (`hands` needs no listing), or a part is not a part of the device |
+| `no_electrical_parts` | it uses a part with `electrical: true` (fan: motor, capacitor, thermal fuse, switch panel, power cord) |
+| `no_opening_sealed_parts` | it opens a part marked `do_not_open`. Using such a part whole is allowed |
+| `valid_design` | `parts`, `materials`, `tools` or `steps` is missing, or no device part is used |
+
+Every failure is returned at once, each with the rule, the item and a sentence the agent can act on. Items are checked both in the design's lists and inside each step, so a tool slipped into a step is caught. Names are compared without case, spaces, `_` or `-`.
+
+The same check runs as the `checkedDesignOnly` hook on any suggestion with a `design`, and as `POST /api/design/check`. Code that makes an image or a Hi3D model calls `assertDesignOk()`, which throws a 422 with the reasons.
+
+The design fields read here (`title`, `parts`, `materials`, `tools`, `opens`, `steps[].parts/materials/tools/opens`) are provisional until the full design schema of issue #5. A part in another device file without an `electrical` flag counts as electrical when its route is `hazardous` or its name looks electrical (motor, board, cable, battery, drive ...); this errs towards rejecting.
+
+Not covered: the plan's third check, unsafe tool use (soldering iron only to melt holes, with a ventilation warning; hot glue with a burn warning). Issue #6 replaced it with the do-not-open rule.
