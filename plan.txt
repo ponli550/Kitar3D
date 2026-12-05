@@ -769,3 +769,184 @@ UPDATE (6 Dec 2026) - CHANGE OF DIRECTION: WRITTEN-OFF DEVICES, FOR ORGANISATION
 - Money back from parts is not promised: every price is empty until a checked source exists.
 - The agent loop ("AGENTIC AI UPGRADE" above, docs/agent-loop.md) is on hold.
 - Still no page and no 3D model. Neither has an owner.
+
+
+==================================================================
+DIRECTION (6 Dec 2026, 01:10): TWO AGENTS - REPAIR TRIAGE, THEN UPCYCLE
+Status: agreed. Designed with Neoh after midnight; Irfan agreed at 01:09 to proceed
+and add this direction.
+Main user: ordinary people (households and students). Organisations, from the
+"written-off devices" change above, are the next step after households (section 06).
+This section is the current direction. Where the "written-off devices" change or
+the "current state" section above disagree with it, this section wins.
+The other documents (README.md, docs/) still describe the organisation direction
+and have not been updated yet.
+==================================================================
+
+01 / IN SHORT
+- Agent 1 decides whether the item is worth repairing, and who should repair it.
+- If it is not worth repairing, Agent 2 sends the electrical parts to scrap or
+  e-waste and helps the user upcycle the other parts with what they have at home.
+
+02 / AGENT 1 - DIAGNOSIS AND THREE TIERS
+- The agent finds the faulty part (photo, symptom in Malay or English, follow-up
+  questions, a part photo if needed). Code, not the AI, then picks the tier.
+- The tier comes from who can fix it and whether it is worth it, not from how bad
+  the damage looks. A dead capacitor stops the fan completely but costs RM5-15;
+  a burnt motor coil looks fine from outside but costs RM150-300. A photo of the
+  outside cannot show internal faults, so the tier is the result of the diagnosis.
+- Rule (the "50% rule", a rule of thumb used by appliance technicians):
+  ratio = repair cost / price of a comparable new item.
+  | Tier             | Condition                                         | What the user gets |
+  |------------------|---------------------------------------------------|--------------------|
+  | DIY repair       | part is safe to replace AND part cost < 50%       | 3D teardown guide  |
+  | Shop repair      | not safe to DIY, part + labour < 50%              | job card for a kedai elektrik (G17) |
+  | Not worth fixing | anything else                                     | Agent 2            |
+- Show the ratio on screen ("fixing it costs 19% of a new fan"); it convinces more
+  than a bare "repair".
+- Data changes:
+  - model file: new_price_rm, with its source.
+  - each fault: diy_ok (true / false) replaces verdict.
+  - "Repair worth it" rule in hooks.js reads the ratio instead of verdict.
+  - shop labour in RM, with its source.
+- Fan example. New fan RM80 and labour RM30 are PLACEHOLDERS: check a Shopee or
+  Mr DIY price for the same fan, and ask one kedai elektrik for labour.
+  | Fault              | Who  | Cost (upper)  | Ratio | Tier |
+  |--------------------|------|---------------|-------|------|
+  | capacitor_failed   | DIY  | RM15          | 19%   | DIY repair |
+  | blade_damaged      | DIY  | RM25          | 31%   | DIY repair |
+  | gearbox_worn       | DIY  | RM30          | 38%   | DIY repair |
+  | thermal_fuse_blown | shop | RM8 + 30      | 48%   | Shop repair (just under) |
+  | switch_faulty      | shop | RM25 + 30     | 69%   | Not worth fixing |
+  | motor_coil_burnt   | shop | RM300 + 30    | >400% | Not worth fixing |
+  diy_ok values are our guess (switch and thermal fuse touch mains wiring or need
+  crimping). A repair technician should confirm them.
+- Possible pitch point, only once labour is checked: for cheap appliances the shop
+  labour alone pushes repair past 50%, so people throw them away. That is why a
+  DIY guide matters.
+- Left out tonight: the age half of the 50% rule (replace when past half its
+  lifespan). Answer for Q&A: next step is one more question, "how many years old?".
+
+03 / AGENT 2 - UPCYCLE
+Split first (enforced in code):
+- Electrical parts (motor, capacitor, switch, wires): never upcycled. Copper motor
+  to a scrap buyer (kedai besi buruk); the rest to an e-waste collection centre.
+  A broken small fan is worth very little: never pitch it as "sell for good money".
+- Safe parts (blade, guard, base, housing): go to the upcycle agent. Plastic it
+  does not use goes to plastic recycling.
+Flow:
+1. Inventory: the user ticks materials and tools they have, from a default list,
+   and can add their own.
+   - Default materials: plastic bottle, plastic jar, cardboard, tin can, glass jar,
+     old cloth, string, ice-cream sticks or chopsticks, newspaper.
+   - Default tools: scissors, cutter, hot glue gun, screwdriver (already used for the
+     teardown), sandpaper, marker, soldering iron.
+2. The agent asks 1-2 questions about preferences and use (desk or wall? to hold what?).
+3. The agent writes a design JSON: parts, materials, joints, sizes. Same rule as the
+   rest of Kitar3D: objects are built from parts, the AI only writes JSON.
+4. check_design (code, not the prompt) rejects the design and sends it back if:
+   - it uses a material or tool not in the user's inventory;
+   - it uses an electrical part;
+   - a tool is used unsafely (soldering iron only to melt holes in plastic, with a
+     ventilation warning; hot glue gun with a burn warning).
+5. 2D concept image. The user says in their own words what they want; the agent
+   turns that into a change to the design JSON, and code builds the image prompt
+   from the JSON (materials, real sizes from the library, "handmade, rough finish,
+   plain background"). The user's text never goes straight to the image model.
+6. The user points out what they don't like; the agent revises the JSON; a new image
+   is made. Repeat until they are happy.
+7. Hi3D turns the final image into a 3D model, once, after the price is approved.
+8. Build steps come from the design JSON (not from the image) and play in our own
+   Three.js view, using the user's tools and materials.
+9. Save as a recipe: source appliance and parts, materials, tools, steps, preview,
+   number of revisions. Others with the same appliance model can reuse it.
+Agent tools: list_inventory, ask_user, propose_design, check_design, revise_design,
+make_image, verify_image, make_steps, hi3d_render, save_recipe.
+Do not design lamps or anything else that needs wiring.
+
+Image versus the real thing (it will differ). Known gaps: materials or tools the
+user doesn't have, wrong sizes (a fan guard is about 40 cm), structures that can't
+stand, a finish far neater than handmade, and a guessed back side after Hi3D.
+Counter-measures:
+- Must: image prompt built from the checked JSON (step 5); steps from the JSON.
+- Must: caption under every image: "Concept image. Your result will look rougher."
+- Good: verify_image - a vision model checks the image against the JSON and asks
+  for a new one if it shows anything not in the inventory or an electrical part.
+- Good: after building, the user photographs the result, and the recipe shows that
+  photo instead of the concept image.
+
+Hi3D facts behind this design (checked 6 Dec):
+- The Hi3D API (api.hitem3d.ai, used by backend/src/hi3d.js) has no text-to-image
+  endpoint. The pricing page lists only image to 3D, relief, embroidery, texturing,
+  splitting and multicolor.
+- The Hi3D web app does have text-to-image (left sidebar, "Image"), using third-party
+  image models.
+- Unknown: whether the personal-points MCP (agent.hi3d.ai/mcp) has an image tool.
+  Ask the team lead to read its tool list (5 minutes). If it has one, the backend can
+  use it; otherwise use another image model (check whether ILMU can make images).
+- A reported prompt-to-3D time is about 5 minutes, too slow for every revision. Hence
+  2D for the revisions and Hi3D only once at the end.
+
+04 / MEMORY AND LEARNING (a teammate's suggestion, 6 Dec 00:31)
+- Learning: already planned as G16 (record_outcome; the most common faults first).
+  /api/feedback saves outcomes but does not rank yet. No fine-tuning: there is no
+  data, it is unknown whether ILMU supports it, and ranking already makes the agent
+  improve with use.
+- Memory (cheap): save the user's inventory, preferences, saved recipes and repaired
+  items, and load them when an agent starts. Add an on/off switch and a "clear
+  memory" button. Sessions currently live in server memory and are lost on restart,
+  so memory must go to a file or the browser.
+
+05 / TIER CHANGES
+- M17 (new): three-tier triage with the 50% rule, ratio shown on screen.
+- G18 (new): upcycle agent, minimum demo version: inventory, 1 question, design JSON
+  with check_design, one 2D image, one revision, steps, save recipe.
+- G19 (new): one upcycle result pre-made in the Hi3D web app (image, then 3D), as
+  proof of Hi3D use and a fallback for the demo.
+- N10 (new): live Hi3D call inside the upcycle flow.
+- N11 (new): verify_image and the real-result photo.
+- N12 (new): memory settings.
+- The upcycle placeholder in backend/src/aspects/index.js is replaced by G18.
+- Cut order for the new items: N12, N11, N10, then G19 before G18. Never cut M17.
+- Pitch: the main line stays repair; upcycle gets 20-30 s (show one revision).
+  The full upcycle flow is for the walkthrough.
+
+06 / HOW THIS RELATES TO THE "WRITTEN-OFF DEVICES" CHANGE ABOVE (decided 6 Dec 01:10)
+- Decision: ordinary people are the main user and the pitch. Organisations
+  (government, schools, companies, NGOs) are the next step, shown on the
+  next-step / go-to-market slide together with the fleet report (POST /api/fleet).
+- Why ordinary people first, from the participant handbook:
+  - Prototype Execution (20%) scores testing evidence; ordinary users can be tested
+    during the event, government asset officers cannot.
+  - Local Need (30%) needs evidence of Malaysian user needs. Household figures are
+    verified (12.2 kg per person a year, under 25% recycled, small appliances outside
+    the planned take-back scheme); for organisations, the change above records that
+    no written-off figures were found.
+  - Track 03 is described as "community recycling and reuse"; the Hi3D award
+    favours creative product design, which fits the upcycle agent.
+- How organisations fit later: they already know an item is not worth repairing
+  ("tidak ekonomi dibaiki"), so they start at Agent 2; households start at Agent 1.
+  The 50% rule is one way to make "not economical to repair" a number.
+- Selling: households sell the copper motor to a scrap buyer. For government and
+  schools, AM 2.7 excludes e-waste from scrap sale (14.1) and Kitar3D shows no
+  marketplace links, so there the electrical parts go to licensed recovery only.
+- Agent loop: needed for both agents, so it is no longer on hold.
+- Upcycling equipment owned by an organisation may need its own approval. Not checked.
+
+07 / TO DO TONIGHT
+- Price of a new standing fan (same model) and one shop labour quote, to replace
+  the placeholders in 02.
+- Read the tool list of the personal-points Hi3D MCP.
+- Pre-make one upcycle result in the Hi3D web app (G19), e.g. fan guard + plastic jar
+  as a hanging planter, and keep the screenshots.
+- Update README.md and docs/ (slides brief, agent-loop status) to this direction.
+
+08 / SOURCES
+- House Digest via AOL, the 50% rule (technicians usually recommend replacing at 50%
+  or more of the new price): https://www.aol.com/articles/50-rule-thatll-help-determine-160000145.html
+- Gigwise, how to work out the repair percentage: https://www.gigwise.com/?p=49745
+- Liberty Home Guard, the age half of the rule: https://www.libertyhomeguard.com/blog/home-maintenance/repair-or-replace-appliance/
+- Hi3D API pricing (no text-to-image endpoint): https://docs.hi3d.ai/en/api/getting-started/pricing
+- Hi3D blog, built-in text-to-image in the web app: https://www.hitem3d.ai/blog/Hi3D-Text-to-Image-to-3D-Full-Workflow-From-Prompt-to-Printable-3D-Model-%E2%80%93-One-Click-No-Detours/
+- Fabbaloo, Hi3D text to image to 3D, about 5 minutes: https://www.fabbaloo.com/news/hi3d-announced-a-new-3d-print-workflow-for-ai-generated-models
+- SAYS, fan coil RM150-300: see the sources of the "ONE WE GO" section above.
