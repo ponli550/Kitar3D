@@ -1,0 +1,23 @@
+{
+  "note": "Default lists the user ticks before the upcycle agent starts (plan.txt, two-agent direction, section 03). The user can add their own items. Hands are always available and are not listed.",
+  "materials": [
+    "plastic bottle",
+    "plastic jar",
+    "cardboard",
+    "tin can",
+    "glass jar",
+    "old cloth",
+    "string",
+    "ice-cream sticks or chopsticks",
+    "newspaper"
+  ],
+  "tools": [
+    "scissors",
+    "cutter",
+    "hot glue gun",
+    "screwdriver",
+    "sandpaper",
+    "marker",
+    "soldering iron"
+  ]
+}

@@ -10,6 +10,7 @@ build/
 
 # Runtime data
 backend/data/feedback.jsonl
+backend/image-check.png
 *.log
 
 # Generated 3D files (large; decide later whether to commit)

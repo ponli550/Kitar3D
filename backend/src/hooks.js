@@ -7,6 +7,7 @@
 import { PATCHABLE, NEVER_RECOMMENDED } from './contracts.js';
 import { isAllowedUrl } from './links.js';
 import { repairWorth } from './worth.js';
+import { checkDesign } from './design-check.js';
 
 const STATUSES = ['ok', 'suspect', 'faulty', 'removed', 'replaced'];
 const RANK = { approve: 0, rewrite: 1, ask: 2, deny: 3 };
@@ -30,9 +31,10 @@ const rules = [
   function noHighVoltageTeardown(ctx) {
     const s = ctx.suggestion;
     if (!ctx.model.high_voltage) return null;
-    if (s.aspect !== 'repair' && !s.steps.length && !(s.recipes || []).length) return null;
+    if (s.aspect !== 'repair' && !s.steps.length && !(s.recipes || []).length && !s.design) return null;
     s.steps = []; s.patch = [];
     if (s.recipes) s.recipes = [];
+    if (s.design) s.design = null;
     s.next_aspect = 'recycle';
     s.summary = 'This appliance holds dangerous voltage even when unplugged. Do not open it. Hand it whole to a technician or a licensed recovery facility.';
     return { decision: 'deny', reason: 'High-voltage appliance: no teardown steps or recipes are shown.' };
@@ -152,6 +154,20 @@ const rules = [
     return out.length ? { decision: 'rewrite', reason: `Do-not-open parts: ${out.join('; ')}.` } : null;
   },
 
+  // An upcycle design is checked by code before any image or 3D model is made from it:
+  // owned materials and tools only, no electrical parts, no opening a do-not-open part.
+  // A rejected design is taken out and its reasons go back to the agent.
+  function checkedDesignOnly(ctx) {
+    const s = ctx.suggestion;
+    if (!s.design) return null;
+    const r = checkDesign(s.design, { model: ctx.model, inventory: ctx.inventory });
+    s.design_check = { ok: r.ok, reasons: r.reasons };
+    if (r.ok) return null;
+    s.rejected_design = s.design;
+    s.design = null;
+    return { decision: 'deny', reason: `Design rejected: ${r.reasons.map(x => x.reason).join(' ')}` };
+  },
+
   // A drive leaves the organisation only after it has been wiped.
   function wipeDataFirst(ctx) {
     const s = ctx.suggestion;
@@ -205,8 +221,8 @@ const rules = [
   },
 ];
 
-export function runHooks({ suggestion, item, model, confirm = {} }) {
-  const ctx = { suggestion: structuredClone(suggestion), item, model, confirm };
+export function runHooks({ suggestion, item, model, confirm = {}, inventory = {} }) {
+  const ctx = { suggestion: structuredClone(suggestion), item, model, confirm, inventory };
   const log = [];
   let decision = 'approve';
   for (const rule of rules) {

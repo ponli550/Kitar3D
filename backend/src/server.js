@@ -1,11 +1,14 @@
 // HTTP layer only. Run with: node --env-file-if-exists=.env src/server.js
 import http from 'node:http';
-import { analyze, runAspect, feedback, HttpError } from './pipeline.js';
+import { analyze, runAspect, feedback, designCheck, HttpError } from './pipeline.js';
 import { llmMode } from './llm.js';
 import { listModels, getModel } from './library.js';
 import * as hi3d from './hi3d.js';
 import { fleet } from './fleet.js';
 import { startAgent, replyAgent } from './agent.js';
+import { inventoryDefaults, startUpcycle, replyUpcycle, reviseUpcycle, getUpcycle } from './upcycle.js';
+import { startConcept, reviseConcept, getConcept } from './concept.js';
+import { imageInfo } from './image.js';
 
 const PORT = Number(process.env.PORT) || 8787;
 const MAX_BODY = 12 * 1024 * 1024; // room for one phone photo as base64
@@ -41,7 +44,7 @@ export const server = http.createServer(async (req, res) => {
   const { pathname, searchParams } = new URL(req.url, 'http://localhost');
   try {
     if (req.method === 'OPTIONS') return send(res, 204, {});
-    if (req.method === 'GET' && pathname === '/api/health') return send(res, 200, { ok: true, llm: llmMode(), hi3d: hi3d.hi3dConfigured(), models: listModels() });
+    if (req.method === 'GET' && pathname === '/api/health') return send(res, 200, { ok: true, llm: llmMode(), hi3d: hi3d.hi3dConfigured(), image: imageInfo(), models: listModels() });
     if (req.method === 'GET' && pathname.startsWith('/api/models/')) {
       const m = getModel(decodeURIComponent(pathname.slice('/api/models/'.length)));
       return m ? send(res, 200, m) : send(res, 404, { error: 'No such model.' });
@@ -52,7 +55,18 @@ export const server = http.createServer(async (req, res) => {
     // Diagnosis agent loop: the model picks the next tool; every step is in the trace.
     if (req.method === 'POST' && pathname === '/api/agent/start') return send(res, 200, await startAgent(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/agent/reply') return send(res, 200, await replyAgent(await readJson(req)));
+    // Upcycle agent: inventory and preferences in, a checked design JSON out, revised on request.
+    if (req.method === 'GET' && pathname === '/api/upcycle/inventory') return send(res, 200, inventoryDefaults());
+    if (req.method === 'POST' && pathname === '/api/upcycle/start') return send(res, 200, await startUpcycle(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/upcycle/reply') return send(res, 200, await replyUpcycle(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/upcycle/revise') return send(res, 200, await reviseUpcycle(await readJson(req)));
+    if (req.method === 'GET' && pathname.startsWith('/api/upcycle/')) return send(res, 200, getUpcycle(decodeURIComponent(pathname.slice('/api/upcycle/'.length))));
+    if (req.method === 'POST' && pathname === '/api/design/check') return send(res, 200, designCheck(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/feedback') return send(res, 200, feedback(await readJson(req)));
+    // Upcycle concept image: a checked design in, a picture out; typed changes go back to the agent.
+    if (req.method === 'POST' && pathname === '/api/concept') return send(res, 200, await startConcept(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/concept/revise') return send(res, 200, await reviseConcept(await readJson(req)));
+    if (req.method === 'GET' && pathname === '/api/concept') return send(res, 200, getConcept({ concept_id: searchParams.get('concept_id'), version: searchParams.get('version') ?? undefined }));
     // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
     if (req.method === 'GET' && pathname === '/api/hi3d/usage') return send(res, 200, hi3d.usage());
     if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, await hi3d.balance());
