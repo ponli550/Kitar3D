@@ -22,7 +22,7 @@ photo / text
    -> POST /api/feedback       "not worked" hands over to the next path
 ```
 
-Path order: repair, sell, upcycle, recycle, end of life. `upcycle` is a placeholder.
+Path order: repair, sell, upcycle, recycle, end of life. For a household item, `upcycle` splits the parts and points to the upcycle agent (see "Upcycle agent" below).
 
 The AI is asked for two small things: what the item is, and which known fault fits. It never writes a step, a link or a number.
 
@@ -39,6 +39,11 @@ The AI is asked for two small things: what the item is, and which known fault fi
 | `POST /api/hi3d/split` | `mesh_url` or `mesh_base64`, `approve_credits` | same |
 | `GET /api/hi3d/task` | `kind`, `task_id` | state and download link (valid one hour) |
 | `GET /api/hi3d/balance` | | credits left |
+| `GET /api/upcycle/inventory` | | default materials and tools to tick |
+| `POST /api/upcycle/start` | `session_id` or `model_id`, `inventory: {materials, tools}`, optional `preferences: {place, holds, notes}`, `org_type` | `upcycle_id`, `status`, `questions` or `design`, `recovery`, `trace` |
+| `POST /api/upcycle/reply` | `upcycle_id`, `answers` (one string per question) | same, with the design |
+| `POST /api/upcycle/revise` | `upcycle_id`, `request` (the change in the user's words) | same, `changed`, the new revision |
+| `GET /api/upcycle/:id` | | the latest answer plus every revision in `history` |
 
 ## Files
 
@@ -52,7 +57,11 @@ The AI is asked for two small things: what the item is, and which known fault fi
 | `src/aspects/` | One function per path |
 | `src/numbers.js`, `src/links.js` | Numbers from the sourced table; links from fixed templates |
 | `src/hi3d.js` | Hi3D API client |
-| `data/library/standing-fan.parts.json` | The fan: 13 parts, 11 joints, 6 faults |
+| `src/upcycle.js` | The upcycle agent: start, reply, revise, trace |
+| `src/design.js` | Design JSON shape, `validateDesign`, the electrical/safe part split |
+| `src/design-mock.js` | Offline designer: three fixed designs, used with no key and as the fallback |
+| `data/inventory.json` | Default materials and tools |
+| `data/library/standing-fan.parts.json` | The fan: 13 parts, 11 joints, 6 faults; `electrical` and estimated `size_cm` per part |
 | `data/factors.json` | Sourced figures for burning, recycling, landfill |
 
 ## Rules
@@ -125,3 +134,45 @@ Rules added in `src/hooks.js`:
 How missing data is handled: a material with no published factor gives `null`, and its mass is reported under "not counted". When kept parts have no mass, recovery figures carry `upper_bound: true`. No price is entered without a checked source, so every `resale_rm` is `null` today.
 
 Not proven: the device masses are from products made between 2005 and 2016; the recovery credits are US figures; no person has followed the upcycling guides; a photo of a laptop has not been run through the vision model (one text description has).
+
+## Upcycle agent (added 6 Dec, issue #5)
+
+Agent 2 of the two-agent direction in `plan.txt`. For an item not worth repairing it turns the safe parts, plus what the user already owns, into a design JSON, and revises it on request.
+
+```
+POST /api/upcycle/start   split_parts      code: electrical parts -> recovery, safe parts -> the agent
+                          list_inventory   code: the user's materials and tools (hands always)
+                          ask_user         agent: at most 2 questions in total, only if place or use is unknown
+POST /api/upcycle/reply   propose_design   agent writes the design; validateDesign checks it
+                                           rejected -> errors go back to the agent, up to 3 tries
+                                           3 rejections -> offline design, marked "template_fallback"
+POST /api/upcycle/revise  revise_design    agent writes revision n+1 with "changes", checked the same way,
+                                           or answers "unchanged" with the reason (e.g. a lamp)
+```
+
+Every step is in `trace` (`tool`, `by`: code / ilmu / mock / user, `ok`, `errors`, `ms`). It is the real log of the run.
+
+Electrical parts never enter a design. A part is electrical when its model file says `"electrical": true`; files without the flag fall back to its name, route and material. Parts marked `do_not_open` or `data_bearing` are kept out too. Where they go is set by code: for a household a copper motor goes to a scrap buyer, everything else electrical to a registered e-waste centre or licensed recovery; for government and schools, everything goes to licensed recovery. A high-voltage device answers `not_offered`.
+
+### Design JSON (`kitar3d.design/1`)
+
+The agent writes only these fields; anything else it sends is dropped.
+
+| Field | Content |
+|---|---|
+| `title`, `what_it_is` | What the item is |
+| `use` | `place` (desk, shelf, wall, hanging, floor, outdoor) and what it `holds` |
+| `size_cm` | `{w, h, d}` of the finished item |
+| `pieces` | `{id, source: device_part or material, ref, role, qty, size_cm?}`: the parts, built from parts like every Kitar3D object |
+| `joints` | `{id, a, b, fastener, tool}`: which two pieces are held together and how |
+| `tools` | Tools the design uses |
+| `steps` | `{n, text, pieces, tool, warning}` |
+| `changes` | On a revision: what changed |
+
+Code adds `schema`, `id` (`<upcycle_id>:r<n>`), `revision`, `based_on`, `model_id`, `source` (ilmu, mock, template_fallback), `recovery`, `leftover` (safe parts the design did not use, with their route) and a caption.
+
+`validateDesign` rejects a design when: a field is missing or the wrong shape; a device part is electrical or not a safe part of this device; a material or tool is not in the user's inventory; a joint or step names a piece that does not exist, or a step uses a tool the design does not list; a piece is never used in a step; steps are not numbered 1..n (2 to 12 steps); or the text needs wiring or mains power (lamps, bulbs, LEDs, plugs).
+
+Not done here: whether a tool is used safely (soldering iron only to melt holes, with a ventilation warning; hot glue with a burn warning) is the design check, issue #6. The 2D concept image (issue #7) and Hi3D (issue #8) read this JSON; they are not built.
+
+Not proven: no design has been written by the real ILMU model. The stand-in test proves the reject-and-retry loop on the live code path, not that the model designs well. The offline designer knows three designs (hanging planter, desk organiser, wall memo board) and a few revision words in English and Malay. Part sizes are estimates. Upcycle sessions live in memory like the others.

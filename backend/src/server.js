@@ -5,6 +5,7 @@ import { llmMode } from './llm.js';
 import { listModels, getModel } from './library.js';
 import * as hi3d from './hi3d.js';
 import { fleet } from './fleet.js';
+import { inventoryDefaults, startUpcycle, replyUpcycle, reviseUpcycle, getUpcycle } from './upcycle.js';
 
 const PORT = Number(process.env.PORT) || 8787;
 const MAX_BODY = 12 * 1024 * 1024; // room for one phone photo as base64
@@ -48,6 +49,12 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/analyze') return send(res, 200, await analyze(await readJson(req)));
     if (req.method === 'POST' && pathname.startsWith('/api/aspect/')) return send(res, 200, await runAspect(pathname.slice('/api/aspect/'.length), await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/fleet') return send(res, 200, fleet(await readJson(req)));
+    // Upcycle agent: inventory and preferences in, a checked design JSON out, revised on request.
+    if (req.method === 'GET' && pathname === '/api/upcycle/inventory') return send(res, 200, inventoryDefaults());
+    if (req.method === 'POST' && pathname === '/api/upcycle/start') return send(res, 200, await startUpcycle(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/upcycle/reply') return send(res, 200, await replyUpcycle(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/upcycle/revise') return send(res, 200, await reviseUpcycle(await readJson(req)));
+    if (req.method === 'GET' && pathname.startsWith('/api/upcycle/')) return send(res, 200, getUpcycle(decodeURIComponent(pathname.slice('/api/upcycle/'.length))));
     if (req.method === 'POST' && pathname === '/api/feedback') return send(res, 200, feedback(await readJson(req)));
     // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
     if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, await hi3d.balance());

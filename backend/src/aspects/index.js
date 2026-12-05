@@ -6,6 +6,7 @@ import { sellLinks, recycleLinks } from '../links.js';
 import { burnVsFix } from '../numbers.js';
 import { optionNumbers } from '../simulate.js';
 import { repair } from './repair.js';
+import { splitParts } from '../design.js';
 import { sellParts, upcycle as upcycleParts, recovery, whatIf } from './total-loss.js';
 
 export const ORDER = ['repair', 'sell', 'upcycle', 'recycle'];
@@ -57,11 +58,18 @@ async function endOfLife({ model }) {
   return s;
 }
 
-async function upcycle() {
+// Upcycle (household): no AI here. It splits the parts and points to the upcycle
+// agent, which takes the user's inventory and writes the design (src/upcycle.js).
+async function upcycle({ model, org_type }) {
   const s = emptySuggestion('upcycle');
   s.source = 'code';
-  s.summary = 'Not built yet.';
-  s.not_built = true;
+  const split = splitParts(model, org_type);
+  s.safe_parts = split.safe.map(p => p.part);
+  s.recovery = split.electrical;
+  s.summary = split.safe.length
+    ? `Electrical parts never go into an upcycle: they go to recovery. The ${s.safe_parts.length} safe parts can become something new with materials and tools you already have.`
+    : `No part of this ${model.category} is safe to upcycle. Everything goes to recovery.`;
+  s.agent = split.safe.length ? { start: '/api/upcycle/start', inventory: '/api/upcycle/inventory' } : null;
   s.next_aspect = 'recycle';
   return s;
 }

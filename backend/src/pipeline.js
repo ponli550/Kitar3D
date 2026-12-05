@@ -70,6 +70,12 @@ export function feedback({ session_id, aspect, outcome, note }) {
   return { saved: true, next_aspect: next, face: face(outcome === 'worked' ? 'done' : 'next') };
 }
 
+// Read-only view of an analyze session, for agents that start from one (the upcycle agent).
+export function getSession(session_id) {
+  const s = sessions.get(session_id);
+  return s ? { item: s.item, model_id: s.model_id, org_type: s.org_type, text: s.text } : null;
+}
+
 // Test seam: point a session at a device without going through the AI.
 export function __setModelForTest(session_id, model_id, item) {
   const s = sessions.get(session_id);

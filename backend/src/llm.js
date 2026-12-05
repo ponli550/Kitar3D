@@ -1,10 +1,12 @@
 // Talks to the ILMU API (OpenAI-compatible). With no ILMU_API_KEY set, a
 // keyword-based mock answers instead so the pipeline can run offline.
 //
-// The AI is only ever asked for two small JSON objects:
+// The AI is asked for small JSON objects:
 //   perceive -> what is in the photo
 //   diagnose -> which known fault ids fit, a short summary, search words
-// It is never asked for steps, links or numbers. Code builds those.
+//   design   -> an upcycle design body (src/upcycle.js); code checks it with
+//               validateDesign before it is stored, and adds routes and links
+// It is never asked for links or numbers. Code builds those.
 
 const KEY = process.env.ILMU_API_KEY || '';
 const BASE = (process.env.ILMU_BASE_URL || 'https://api.ilmu.ai/v1').replace(/\/$/, '');
@@ -13,17 +15,20 @@ const TEXT_MODEL = process.env.ILMU_TEXT_MODEL || 'ilmu-v3.1';
 
 export const llmMode = () => (KEY ? 'ilmu' : 'mock');
 
-async function chat(model, messages) {
+async function chat(model, messages, { temperature = 0 } = {}) {
   const res = await fetch(`${BASE}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
-    body: JSON.stringify({ model, messages, temperature: 0, response_format: { type: 'json_object' } }),
+    body: JSON.stringify({ model, messages, temperature, response_format: { type: 'json_object' } }),
     signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw new Error(`ILMU ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
   return parseJson(data.choices?.[0]?.message?.content ?? '');
 }
+
+// For agents that hold their own conversation (the upcycle designer).
+export const chatJson = (messages, opts) => chat(TEXT_MODEL, messages, opts);
 
 // Models sometimes wrap JSON in a code fence even in JSON mode.
 export function parseJson(text) {
