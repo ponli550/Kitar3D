@@ -1,0 +1,15 @@
+.k-verdict { display: grid; gap: var(--k-space-3); }
+.k-verdict__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+.k-verdict__stamp { font-size: var(--k-text-lg); color: var(--k-code); }
+.k-verdict--not_worth_fixing .k-verdict__stamp { color: var(--k-danger); }
+.k-verdict--cannot_decide .k-verdict__stamp { color: var(--k-warning); }
+.k-verdict__headline { margin: 0; font-size: var(--k-text-lg); font-weight: 600; line-height: 1.25; }
+.k-verdict__meter { display: flex; align-items: baseline; gap: var(--k-space-3); padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-surface-2); }
+.k-verdict__ratio { font-family: var(--k-font-num); font-size: var(--k-text-xl); font-weight: 600; line-height: 1; }
+.k-verdict__of { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); }
+.k-verdict__sub { margin: 0 0 var(--k-space-1); font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); font-weight: 600; }
+.k-verdict__working, .k-verdict__missing ul { margin: 0; padding-left: var(--k-space-5); font-size: var(--k-text-sm); display: grid; gap: var(--k-space-1); overflow-wrap: anywhere; }
+.k-verdict__missing { padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) dashed var(--k-warning); background: var(--k-warning-bg); }
+.k-verdict__missing .k-verdict__sub { color: var(--k-warning); }
+.k-verdict__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--k-space-3); padding-top: var(--k-space-3); border-top: var(--k-rule) solid var(--k-line); }
+.k-verdict__foot .k-muted { margin: 0; }

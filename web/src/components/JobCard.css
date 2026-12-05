@@ -1,0 +1,15 @@
+.k-jobcard { display: grid; gap: var(--k-space-3); }
+.k-jobcard__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--k-space-3); padding-bottom: var(--k-space-2); border-bottom: var(--k-rule-heavy) solid var(--k-line); }
+.k-jobcard__print { font: inherit; font-size: var(--k-text-sm); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--k-text); }
+.k-jobcard__reason { margin: 0; font-weight: 600; }
+/* Form rows: label cell shaded, value cell on a ruled line. */
+.k-jobcard__facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; border: var(--k-rule) solid var(--k-line); }
+.k-jobcard__facts dt { padding: var(--k-space-1) var(--k-space-3); background: var(--k-surface-2); font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; border-bottom: var(--k-rule) solid var(--k-line-soft); border-right: var(--k-rule) solid var(--k-line); display: flex; align-items: center; }
+.k-jobcard__facts dd { margin: 0; padding: var(--k-space-1) var(--k-space-3); border-bottom: var(--k-rule) solid var(--k-line-soft); }
+.k-jobcard__facts dt:last-of-type, .k-jobcard__facts dd:last-of-type { border-bottom: 0; }
+.k-jobcard__sub { margin: 0 0 var(--k-space-1); font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); font-weight: 600; }
+.k-jobcard__qa { margin: 0; display: grid; gap: var(--k-space-2); }
+.k-jobcard__qa dt { font-size: var(--k-text-sm); color: var(--k-muted); }
+.k-jobcard__qa dd { margin: 0; font-weight: 600; }
+.k-jobcard .k-muted { margin: 0; }
+@media print { .k-jobcard__print { display: none; } }

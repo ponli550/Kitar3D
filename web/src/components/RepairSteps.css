@@ -1,0 +1,12 @@
+.k-steps { display: grid; gap: var(--k-space-3); }
+.k-steps__summary { margin: 0; }
+.k-steps__list { list-style: none; margin: 0; padding: 0; counter-reset: rstep; display: grid; gap: var(--k-space-2); }
+.k-steps__step { counter-increment: rstep; }
+.k-steps__button { width: 100%; text-align: left; font: inherit; color: var(--k-text); display: grid; gap: var(--k-space-2); padding: var(--k-space-3) var(--k-space-3) var(--k-space-3) 56px; position: relative; border: var(--k-rule) solid var(--k-line); background: var(--k-surface); cursor: pointer; border-radius: var(--k-radius); }
+/* The step number is a callout circle, as in a service manual. */
+.k-steps__button::before { content: counter(rstep); position: absolute; left: var(--k-space-3); top: var(--k-space-3); width: 30px; height: 30px; border: var(--k-rule-heavy) solid var(--k-line); border-radius: 50%; display: grid; place-items: center; font-family: var(--k-font-num); font-weight: 600; background: var(--k-surface); }
+.k-steps__step--active .k-steps__button { box-shadow: 4px 4px 0 var(--k-line); }
+.k-steps__step--active .k-steps__button::before { background: var(--k-accent); }
+.k-steps__meta { display: flex; flex-wrap: wrap; gap: var(--k-space-1); }
+.k-steps__links { display: flex; flex-wrap: wrap; gap: var(--k-space-2) var(--k-space-4); align-items: baseline; padding-top: var(--k-space-3); border-top: var(--k-rule) solid var(--k-line); }
+.k-steps__linkhead { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); flex-basis: 100%; }

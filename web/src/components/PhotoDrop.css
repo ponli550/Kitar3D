@@ -1,0 +1,13 @@
+/* The photo box of a paper form: dashed frame with a printed corner note. */
+.k-photo { position: relative; display: grid; gap: var(--k-space-2); padding: var(--k-space-5) var(--k-space-4) var(--k-space-4); border: var(--k-rule-heavy) dashed var(--k-line); background: var(--k-surface); min-height: 180px; align-content: center; }
+.k-photo--filled { border-style: solid; }
+.k-photo--over { background: var(--k-accent); }
+.k-photo__corner { position: absolute; top: 0; right: 0; padding: 0 var(--k-space-2); background: var(--k-line); color: var(--k-surface); font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; }
+.k-photo__label { font-family: var(--k-font-display); font-size: var(--k-text-lg); font-weight: 700; text-transform: uppercase; }
+.k-photo__input { font: inherit; }
+.k-photo__input::file-selector-button { font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; padding: var(--k-space-1) var(--k-space-3); margin-right: var(--k-space-3); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface-2); color: var(--k-text); cursor: pointer; }
+.k-photo__preview { margin: 0; display: grid; gap: var(--k-space-2); justify-items: start; }
+.k-photo__preview img { max-width: 100%; max-height: 260px; border: var(--k-rule) solid var(--k-line); display: block; }
+.k-photo__preview figcaption { font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); }
+.k-photo__remove { font: inherit; font-size: var(--k-text-sm); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--k-text); }
+.k-photo__problem { margin: 0; color: var(--k-danger); font-weight: 600; }

@@ -1,0 +1,20 @@
+.k-trace { display: grid; gap: var(--k-space-3); }
+.k-trace__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--k-space-3); }
+.k-trace__count { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); }
+/* A numbered log: the step number sits in a ruled margin, like a workshop time sheet. */
+.k-trace__list { list-style: none; margin: 0; padding: 0; counter-reset: step; border-top: var(--k-rule) solid var(--k-line); }
+.k-trace__step { counter-increment: step; position: relative; padding: var(--k-space-2) 0 var(--k-space-2) 44px; border-bottom: var(--k-rule) solid var(--k-line-soft); display: grid; gap: 2px; }
+.k-trace__step::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; bottom: 0; width: 34px; padding-top: var(--k-space-2); border-right: var(--k-rule) solid var(--k-line); font-family: var(--k-font-num); font-weight: 600; color: var(--k-ai); }
+.k-trace__step--user::before { color: var(--k-text); }
+.k-trace__step--running { color: var(--k-muted); font-style: italic; }
+.k-trace__step--running::before { content: "··"; }
+.k-trace__top { display: flex; flex-wrap: wrap; gap: var(--k-space-2); align-items: baseline; }
+.k-trace__tool { font-family: var(--k-font-display); font-weight: 700; font-size: var(--k-text-md); text-transform: uppercase; letter-spacing: 0.02em; }
+.k-trace__who, .k-trace__ms { font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); text-transform: uppercase; }
+.k-trace__ms { margin-left: auto; }
+.k-trace__why { margin: 0; color: var(--k-ai); font-size: var(--k-text-sm); }
+.k-trace__step--user .k-trace__why { color: var(--k-text); }
+.k-trace__result { margin: 0; font-size: var(--k-text-sm); }
+.k-trace__rule { margin: 0; font-size: var(--k-text-sm); color: var(--k-code); }
+.k-trace__rule--deny, .k-trace__rule--ask { color: var(--k-danger); }
+.k-trace__decision { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; font-weight: 600; }

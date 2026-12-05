@@ -1,0 +1,8 @@
+.k-question { display: grid; gap: var(--k-space-3); border-left: var(--k-space-2) solid var(--k-ai); }
+.k-question__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); }
+.k-question__step { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); }
+.k-question__text { font-size: var(--k-text-lg); font-weight: 600; line-height: 1.25; }
+.k-question__input { font: inherit; padding: var(--k-space-2); border: 0; border-bottom: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface); color: var(--k-text); border-radius: var(--k-radius); }
+.k-question__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+.k-question__skip { font: inherit; font-size: var(--k-text-sm); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--k-text); }
+.k-question__skip:disabled { color: var(--k-muted); cursor: not-allowed; }

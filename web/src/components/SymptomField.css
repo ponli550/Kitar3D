@@ -1,0 +1,6 @@
+.k-symptom { display: grid; gap: var(--k-space-1); }
+.k-symptom__label { font-family: var(--k-font-display); font-size: var(--k-text-lg); font-weight: 700; text-transform: uppercase; }
+.k-symptom .k-muted { margin: 0; }
+/* Ruled writing lines, like the remarks box of a job card. */
+.k-symptom__input { font: inherit; line-height: 28px; padding: 0 var(--k-space-2); border: var(--k-rule) solid var(--k-line); border-radius: var(--k-radius); color: var(--k-text); resize: vertical; background: repeating-linear-gradient(var(--k-surface) 0 27px, var(--k-line-soft) 27px 28px); background-attachment: local; }
+.k-symptom__count { justify-self: end; font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); }
