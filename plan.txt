@@ -122,7 +122,7 @@ User flow:
 4. Diagnose: the AI ranks the likely parts and writes the result into the JSON (e.g. capacitor status "suspect", highlight true). (~5 s)
 5. See inside: an exploded 3D view rendered from the JSON, with the suspect part glowing. (~20 s)
 6. Teardown: step-by-step instructions. Step 0 is always "unplug". Each step is a joint change in the JSON (guard clip rotates, blade nut slides out), with tools and screw count shown. (2-5 min)
-7. Verify: the user photographs the real part, and the AI confirms or re-ranks. (~15 s)
+7. Verify: the user photographs the real part, and the AI confirms or re-ranks. Hi3D also turns that photo into a 3D model of the user's broken part, shown next to the healthy library part (see "Broken-part 3D" in the current-state section). (~15 s, plus Hi3D generation time)
 8. Decide: fix (part name, rough price, where to buy), print (Hi3D printable model for plastic parts like clips and knobs), repair hub (nearest one), or recycle (proper e-waste drop-off).
 
 Who uses it:
@@ -435,9 +435,9 @@ Waste-to-energy is not a project on its own (see the reasons below). It is the l
 
 01 / WHAT THE USER SEES ON THE DECISION SCREEN
 a) Burn vs fix comparison, calculated for their appliance from the JSON:
-   - "Burning this fan's plastic: about 3-4 kWh, enough to run the fan for about 60-70 hours (2-3 days)."
+   - "Burning this fan's plastic: about 3-4 kWh, enough to run the fan for about 60-70 hours (about a week at 8-10 hours a day; 2-3 days only if it runs non-stop)."
    - "Fixing the capacitor (about RM5-15): years more use."
-   - Headline: "Burning it gives you 3 days of breeze. Fixing it gives you 3 years."
+   - Headline: "Burning it gives you about 65 hours of breeze. Fixing it gives you years." ("3 days" assumed the fan runs non-stop, so don't use it.)
    - Always labelled as an estimate.
 b) Where each part goes, listed part by part:
    | Part type                                          | Suggestion shown to the user                                   |
@@ -570,6 +570,13 @@ This section sums up the decisions spread across the sections above. Where they 
 Snap a photo of a broken appliance and get suggestions on every path: repair it, sell or give it away, make something new from its parts, recycle it, or see what happens if it is burned or dumped. Repair is shown as a 3D teardown built from Hi3D parts and driven by a JSON file. Everything else is text cards, links and one 2D diagram.
 - Track: 03 Climate Resilience & Circular Cities, plus the Hi3D special track.
 - Demo appliance: a standing fan with a failed capacitor.
+- Broken-part 3D (Hi3D, added 05 Dec): the user photographs the actual broken part (capacitor, cracked blade, snapped knob or clip), and Hi3D turns the photo into a 3D model. The model is:
+  - shown next to the healthy library part, with the difference highlighted; the AI uses the same photo to confirm or correct the diagnosis;
+  - placed in its slot in the exploded 3D view of the appliance;
+  - offered as a printable replacement, for non-electrical plastic parts only (knobs, clips, blade hubs);
+  - tagged with its material and marking (">ABS<", ">ABS-FR<") and sent to its bin from the routing table;
+  - added to the shared library after a technician approves it.
+  An agent submits the photo to Hi3D through MCP, tracks the job, fetches the GLB and writes it into the JSON. Use flash mode (15 points) live and quality mode (45) for pre-generated demo parts. Fine damage such as burn marks may not show in 3D, so call it a visual model and keep the photo as the evidence.
 
 02 / MUST-HAVE LIST (final numbering)
 - M1  Both official submissions.
@@ -587,6 +594,7 @@ Snap a photo of a broken appliance and get suggestions on every path: repair it,
 - M13 Burn-vs-fix comparison and part-by-part routing on the decision screen.
 - M14 A sell card with links built from code templates.
 - M15 A 2D "what happens if" path explorer using sourced numbers.
+- G15 (new, Good): broken-part 3D through Hi3D (see 01). Pre-generate the demo part. In the cut order it goes just before G1, so it is cut after every other G item.
 
 03 / EVIDENCE PICTURES
 - The evidence/ folder holds 21 screenshots of the source articles: 10 of headlines, and 11 of the paragraph that contains each fact, with the sentence highlighted. Topics: e-waste ranking, recycling rate, import ban, repair economics, collection target, units discarded, licensed facilities, repair cafes, waste-to-energy, FixBot, Jom Repair.
@@ -601,4 +609,5 @@ Snap a photo of a broken appliance and get suggestions on every path: repair it,
 - Not done: the repair-cafe contact (M12), the student tests (M8), getting the fan (M3), and the Hi3D split test (20 points).
 - No Malaysian survey exists on people discarding small appliances; our tests have to cover it.
 - Unchecked: whether the name Kitar3D is taken, and whether the sell links open correctly on a real phone.
+- Not tested: how well Hi3D rebuilds a small broken part (capacitor, knob) from one phone photo. Test it together with the split test.
 - Unanswered organiser questions: one project winning both a main award and the Hi3D award; rules on pre-built code and assets; final criteria and prizes.
