@@ -92,13 +92,13 @@ This is research and decisions only. It is not a build plan or timeline.
 - Judges have not been identified yet. Luma hosts: SoulRich, Tan Yin Yi, Charles CHEN, Yue Zhang.
 
 02 / IDEA SHORTLIST (ranked against the criteria)
-1. Repair Twin (Track 03 Climate Resilience & Circular Cities). This is the chosen direction; see sections 03-07.
+1. Kitar3D (Track 03 Climate Resilience & Circular Cities). This is the chosen direction; see sections 03-07.
 2. BIM Signing Hands (Track 01). Pursue only if a deaf tester can be reached by 6 Dec. Evidence: about 60 BIM interpreters for 44k-54k deaf Malaysians.
 3. Flood Street Twin (Track 03). It is the obvious idea, the hydrology would be faked, and APU has had many flood projects. Evidence: KL flash floods in Apr, May, Jul and Sep 2026. The figure "25 dead, RM3.1B" for the Dec 2025 floods has an unclear source and needs verifying.
 4. TVET Assembly Tutor (Track 05). Evidence: 36% job mismatch, 31.9% underemployment, more than 100k unfilled jobs.
 - Rejected: SME product configurator, elderly exercise coach, scam rehearsal (scam losses are RM6.95B since 2023, but the space is crowded).
 
-03 / REPAIR TWIN - PROBLEM STATEMENT
+03 / KITAR3D - PROBLEM STATEMENT
 - Problem: Malaysians throw away broken appliances that could be fixed, because they can't see inside them or tell which part failed.
 - How might we: let anyone see inside their broken appliance and know which part to fix, before it goes in the bin?
 - Local evidence:
@@ -112,7 +112,7 @@ This is research and decisions only. It is not a build plan or timeline.
   - The blocker is knowing "which part" failed, not the cost of the part.
   - People will trust an AI diagnosis.
 
-04 / REPAIR TWIN - HOW PEOPLE USE IT
+04 / KITAR3D - HOW PEOPLE USE IT
 Users only photograph the outside of the appliance. A shared library supplies the inside: each model is photographed part by part once (by a contributor), and everyone with the same model benefits. Otherwise users would have to open the appliance first, which defeats the point.
 
 User flow:
@@ -139,7 +139,7 @@ Demo mapping:
 
 Unproven: whether users will follow a 2-5 minute teardown. Time 3-5 testers. If most quit partway, cut the teardown down to "see inside, then go to a repair hub".
 
-05 / REPAIR TWIN - JSON MODEL (fits my two rules above)
+05 / KITAR3D - JSON MODEL (fits my two rules above)
 - Every object is built from parts, never generated as one mesh. A URDF/MJCF-style JSON is the single source of truth:
   - links: one rigid part each (mesh file, mass, status, highlight)
   - joints: parent, child, axis, origin, type (revolute / prismatic / fixed), limits (lower, upper, effort, velocity)
@@ -149,7 +149,7 @@ Unproven: whether users will follow a 2-5 minute teardown. Time 3-5 testers. If 
     "joints": [ { "name": "guard_clip", "parent": "rear_guard", "child": "front_guard", "type": "revolute",
                   "axis": [0,0,1], "limits": { "lower": 0, "upper": 1.57 }, "value": 0 } ] }
 
-06 / REPAIR TWIN - MUST / GOOD / NICE TO HAVE
+06 / KITAR3D - MUST / GOOD / NICE TO HAVE
 Must have (never cut):
 - M1  Complete both official submissions.
 - M2  Hi3D used in a core stage, with proof (model link, screenshots or workflow description).
@@ -233,7 +233,7 @@ Neither is a confirmed winner; both appear to be entries from other hackathons.
 
 ==================================================================
 DIRECTION CHANGE (05 Dec 2026): "PASANG" - AI ASSEMBLY GUIDES FOR MUAR FLAT-PACK FURNITURE
-Pasang is now the chosen direction. Repair Twin (sections 03-06 above) is the fallback.
+Pasang is now the chosen direction. Kitar3D (sections 03-06 above) is the fallback.
 Why we switched:
 - The obvious Muar idea (a 3D/AR showroom) is the default idea at a Hi3D event, so it will be crowded.
 - Pasang uses the AI to drive the joints, which no other team will do.
@@ -287,7 +287,7 @@ The AI writes this JSON. The guide, the animation, the PDF and the photo check a
 - Validate today: ask one Muar factory or the MFA whether they ship knock-down products, what manuals they ship now, and what new-market buyers have asked for.
 
 06 / PASANG - MUST / GOOD / NICE TO HAVE
-This list replaces the Repair Twin list while Pasang is the direction.
+This list replaces the Kitar3D list while Pasang is the direction.
 Must have (never cut):
 - M1  Complete both official submissions.
 - M2  Hi3D used in a core stage, with proof.
@@ -337,9 +337,9 @@ Cut order: N* first, then G7, G6, G5, G4, G3, G2, G1. Never cut an M item.
 
 
 ==================================================================
-FINAL DIRECTION (05 Dec 2026): REPAIR TWIN (E-WASTE) - "ONE WE GO"
-Repair Twin is the project. Pasang (above) and SeatCheck (a child car-seat check, discussed but not written up) are parked.
-The Repair Twin sections above (03 problem, 04 user flow, 05 JSON, 06 Must/Good/Nice) still apply, with the changes below.
+FINAL DIRECTION (05 Dec 2026): KITAR3D (E-WASTE) - "ONE WE GO"
+Kitar3D is the project. Pasang (above) and SeatCheck (a child car-seat check, discussed but not written up) are parked.
+The Kitar3D sections above (03 problem, 04 user flow, 05 JSON, 06 Must/Good/Nice) still apply, with the changes below.
 ==================================================================
 
 01 / LOCAL NEED - VERIFIED NUMBERS (use these on the slide)
@@ -429,7 +429,7 @@ How might we: let anyone see inside a broken appliance, find the failed part and
 
 ==================================================================
 ADDITION (05 Dec 2026): END-OF-LIFE SUGGESTIONS SHOWN TO THE USER
-Waste-to-energy is not a project on its own (see the reasons below). It is the last step of Repair Twin's decision screen, and the user sees these suggestions in the app.
+Waste-to-energy is not a project on its own (see the reasons below). It is the last step of Kitar3D's decision screen, and the user sees these suggestions in the app.
 ==================================================================
 
 01 / WHAT THE USER SEES ON THE DECISION SCREEN
@@ -554,7 +554,48 @@ Each path leads to the next state, and the user taps a path to see its outcome. 
 ==================================================================
 PROJECT NAME (05 Dec 2026): KITAR3D
 ==================================================================
-- The project is called Kitar3D. It replaces the working title "Repair Twin" used in the sections above.
+- The project is called Kitar3D. Its working title was "Repair Twin"; the sections above have been renamed to Kitar3D.
 - "Kitar" means "cycle" in Malay, as in "kitar semula" (recycle). It covers every path in the app: repair, sell, upcycle and recycle. "3D" names the core feature and suits the Hi3D track.
 - Tagline: "Snap. Kitar. Jangan buang." (Snap. Cycle. Don't throw away.)
 - Not checked yet: whether the name is already used by another app or company. Search before it goes on the slides.
+
+
+==================================================================
+KITAR3D - CURRENT STATE IN ONE PLACE (05 Dec 2026)
+This section sums up the decisions spread across the sections above. Where they differ, this section is the current one.
+==================================================================
+
+01 / WHAT KITAR3D IS
+Snap a photo of a broken appliance and get suggestions on every path: repair it, sell or give it away, make something new from its parts, recycle it, or see what happens if it is burned or dumped. Repair is shown as a 3D teardown built from Hi3D parts and driven by a JSON file. Everything else is text cards, links and one 2D diagram.
+- Track: 03 Climate Resilience & Circular Cities, plus the Hi3D special track.
+- Demo appliance: a standing fan with a failed capacitor.
+
+02 / MUST-HAVE LIST (final numbering)
+- M1  Both official submissions.
+- M2  Hi3D used in a core stage, with proof.
+- M3  A real broken fan as the prop.
+- M4  A library of one model (the demo fan) built from parts through Hi3D.
+- M5  JSON as the single source of truth (parts, joints, materials, routes).
+- M6  One vision AI call on the photo returns suggestions for all paths as JSON.
+- M7  A JSON-driven 3D teardown; the demo fault is the capacitor, with a discharge step.
+- M8  Testing with 3-5 APU students, with evidence.
+- M9  A local-need slide using the verified numbers.
+- M10 Pre-generated assets and a 60-90 s backup video.
+- M11 An unplug safety gate; high-voltage appliances excluded.
+- M12 One repair-cafe volunteer consulted.
+- M13 Burn-vs-fix comparison and part-by-part routing on the decision screen.
+- M14 A sell card with links built from code templates.
+- M15 A 2D "what happens if" path explorer using sourced numbers.
+
+03 / EVIDENCE PICTURES
+- The evidence/ folder holds 10 screenshots of the source articles (e-waste ranking, recycling rate, import ban, repair economics, collection target, disposal habits, repair cafes, waste-to-energy, FixBot, Jom Repair).
+- evidence/README.md lists each file with its headline, date, the fact it supports and the link.
+- On slides, state the number in our own text and cite the source next to the screenshot, because several headlines do not contain the number.
+- The screenshots are third-party content. Whether they are committed to the public repo is still undecided.
+
+04 / STILL OPEN
+- Nothing is built yet.
+- Not done: the repair-cafe contact (M12), the student tests (M8), getting the fan (M3), and the Hi3D split test (20 points).
+- No Malaysian survey exists on people discarding small appliances; our tests have to cover it.
+- Unchecked: whether the name Kitar3D is taken, and whether the sell links open correctly on a real phone.
+- Unanswered organiser questions: one project winning both a main award and the Hi3D award; rules on pre-built code and assets; final criteria and prizes.
