@@ -44,6 +44,8 @@ Numbers shown to the user, such as energy and emissions, come from a fixed table
 
 ## Repository contents
 
+- `docs/`: how the software works and what is designed next. Start at [docs/README.md](docs/README.md).
+- `backend/`: the backend service.
 - `plan.txt`: the hackathon briefing, idea research, the chosen direction, the feature tiers and sources. The last section sums up the current state.
 - `evidence/`: screenshots of the source articles behind the problem research, with an index in `evidence/README.md`.
 
