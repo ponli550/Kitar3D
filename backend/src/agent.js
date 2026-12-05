@@ -13,6 +13,7 @@ import { addRepairPlan, repair } from './aspects/repair.js';
 import { runHooks, applyPatch } from './hooks.js';
 import { openSession } from './pipeline.js';
 import { HttpError } from './errors.js';
+import { handoverFor } from './worth.js';
 
 export const MAX_STEPS = 8;
 const MIN_ITEM_CONFIDENCE = 0.6;
@@ -90,8 +91,9 @@ export const TOOLS = [
       s.patch.push(...r.patch); // what the part checks found
       r.proposed = s;
       const out = finalize(r);
-      return { end: 'done', result: { decision: out.decision, fault_id, tier: out.suggestion.worth?.tier ?? null,
-        ratio_pct: out.suggestion.worth?.ratio_pct ?? null, needs_confirm: out.suggestion.needs_confirm || [] },
+      const w = out.suggestion.worth;
+      return { end: 'done', result: { decision: out.decision, fault_id, tier: w?.tier ?? null,
+        ratio_pct: w?.ratio_pct ?? null, headline: w?.headline ?? null, missing: w?.missing ?? [], needs_confirm: out.suggestion.needs_confirm || [] },
       model_change: out.suggestion.patch, rule_decisions: notable(out.log) };
     },
   },
@@ -318,6 +320,8 @@ function view(r) {
     part: r.status === 'waiting_user' ? (r.pending.part ?? null) : null,
     item: r.item, model_id: r.model_id, trace: r.trace,
     decision: f?.decision ?? null, suggestion: f?.suggestion ?? null, hook_log: f?.hook_log ?? null, model: f?.model ?? null,
+    // The found fault goes through the 50% rule; "not worth fixing" hands over to the upcycle agent.
+    worth: f?.suggestion.worth ?? null, handover: handoverFor(f?.suggestion.worth, r.session_id),
     job_card: r.status === 'handoff' ? r.job_card : null,
     face: { mood: f?.decision === 'deny' ? 'warning' : MOOD[r.status] || 'idle' },
   };

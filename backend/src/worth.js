@@ -27,9 +27,10 @@ export function repairWorth(model, fault) {
     labour_rm: isPrice(labour) ? { value: labour, source: model.labour_source } : null,
     diy_ok: diyOk,
   };
-  const result = (tier, cost, ratio) => ({
+  const result = (tier, cost, ratio, atLeast = false) => ({
     tier, fault_id: fault?.id ?? null, threshold: THRESHOLD,
     repair_cost_rm: cost ?? null, ratio: ratio ?? null, ratio_pct: ratio == null ? null : pct(ratio),
+    headline: headline(tier, ratio, model?.category || 'unit', missing, atLeast),
     working, missing, inputs,
   });
 
@@ -57,7 +58,7 @@ export function repairWorth(model, fault) {
   const partOnly = partCost / newPrice;
   if (partOnly >= THRESHOLD) {
     working.push(`The part alone is RM${partCost} / RM${newPrice} = ${pct(partOnly)}% of a new unit. Labour only adds to that, so it is not worth fixing.`);
-    return result('not_worth_fixing', partCost, partOnly);
+    return result('not_worth_fixing', partCost, partOnly, true);
   }
   if (!isPrice(labour)) {
     missing.push('labour_rm');
@@ -69,6 +70,25 @@ export function repairWorth(model, fault) {
   working.push(`Shop labour: RM${labour} (${model.labour_source}).`);
   working.push(`(RM${partCost} + RM${labour}) / RM${newPrice} = ${pct(ratio)}% of a new unit, ${ratio < THRESHOLD ? 'under' : 'not under'} the ${THRESHOLD * 100}% line.`);
   return result(ratio < THRESHOLD ? 'shop_repair' : 'not_worth_fixing', cost, ratio);
+}
+
+const MISSING_LABEL = { new_price_rm: 'the price of a new unit', part_cost_rm: 'the part cost', labour_rm: 'a shop labour cost', fault: 'a confirmed fault' };
+
+// One sentence the page can show as it is, e.g. "Fixing it costs 12% of a new standing fan."
+// Written by code from the ratio, never by the AI.
+function headline(tier, ratio, category, missing, atLeast) {
+  const n = ratio == null ? null : Math.round(pct(ratio)); // from the shown ratio_pct, so the two never disagree
+  if (tier === 'cannot_decide') return `Cannot say yet whether fixing is worth it: ${missing.map(m => MISSING_LABEL[m] || m).join(' and ')} is missing.`;
+  if (tier === 'diy_repair') return `Fixing it yourself costs ${n}% of a new ${category}.`;
+  if (tier === 'shop_repair') return `A shop repair costs ${n}% of a new ${category}.`;
+  return `Fixing it costs ${atLeast ? 'at least ' : ''}${n}% of a new ${category}, over half the price of a new one. Not worth fixing.`;
+}
+
+// Where an item goes when it is not worth fixing: Agent 2, the upcycle agent.
+// The session id lets the page call /api/aspect/upcycle on the same item.
+export function handoverFor(worth, session_id) {
+  if (worth?.tier !== 'not_worth_fixing') return null;
+  return { to: 'upcycle', session_id: session_id ?? null, fault_id: worth.fault_id, tier: worth.tier, ratio_pct: worth.ratio_pct, reason: worth.headline };
 }
 
 // The ratio as a number for the page, with every input's source.

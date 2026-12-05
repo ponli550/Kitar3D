@@ -9,6 +9,7 @@ import { matchModel, getModel, categories, DATA_DIR } from './library.js';
 import { aspects, nextAspect, pathsFor, WHAT_IF } from './aspects/index.js';
 import { assess } from './aspects/total-loss.js';
 import { runHooks, applyPatch } from './hooks.js';
+import { handoverFor } from './worth.js';
 import { HttpError } from './errors.js';
 
 const sessions = new Map();
@@ -56,7 +57,9 @@ export async function runAspect(name, { session_id, text, confirm }) {
   const { decision, suggestion, log } = runHooks({ suggestion: proposed, item: session.item, model, confirm: confirm || {} });
   session.history.push({ aspect: name, decision });
   const overview = model.kind === 'total_loss' ? assess(model, { withhold: suggestion.withheld_parts || [], usedParts: suggestion.recipes ? [...new Set(suggestion.recipes.flatMap(r => r.uses))] : undefined }) : undefined;
-  return { overview, session_id, aspect: name, decision, suggestion, hook_log: log, model: applyPatch(model, suggestion.patch), face: face(decision) };
+  // Repair only: the 50% rule's result, and the hand-over to the upcycle agent when it is not worth fixing.
+  const worth = suggestion.worth ?? null;
+  return { overview, session_id, aspect: name, decision, suggestion, worth, handover: handoverFor(worth, session_id), hook_log: log, model: applyPatch(model, suggestion.patch), face: face(decision) };
 }
 
 const OUTCOMES = ['worked', 'not_worked', 'skipped'];

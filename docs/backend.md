@@ -71,7 +71,7 @@ Every suggestion passes all nine. Each writes a line to `hook_log`.
 | Sourced numbers only | Numbers without a source, and prices in the AI's text, are removed |
 | Allowed model changes only | The AI may change `status`, `highlight` and a joint's `value` within limits |
 | No burning flame-retardant plastic | Such parts are taken out of the burning route |
-| Repair worth it | The 50% rule in `src/worth.js` (repair cost over the price of a new unit, upper part cost). DIY-safe part under 50%: approve. Not DIY-safe and part + labour under 50%: teardown steps removed, job card added. Otherwise: deny, hand over to `upcycle`. A missing price gives `cannot_decide` naming the figure, never a guess. The working and sources are in `suggestion.worth`; the ratio is in `numbers` |
+| Repair worth it | The 50% rule in `src/worth.js` (repair cost over the price of a new unit, upper part cost). DIY-safe part under 50%: approve. Not DIY-safe and part + labour under 50%: teardown steps removed, job card added. Otherwise: deny, hand over to `upcycle`. A missing price gives `cannot_decide` naming the figure, never a guess. The working and sources are in `suggestion.worth`, also returned as top-level `worth` with a `headline` sentence the page can show as it is; the ratio is in `numbers`. When not worth fixing, top-level `handover` names `upcycle` and the session. The fan's `labour_rm` is empty until someone gets a quote from a kedai elektrik; fill in `labour_rm` and `labour_source` (shop name and date) and the shop tier starts working |
 
 ## Keys
 

@@ -17,6 +17,7 @@ Status: built 6 Dec (issue #3), for Agent 1 in the "two agents" direction in `pl
 - Every response has `status` (`waiting_user`, `done`, `handoff`), `waiting_for` (`answer`, `part_photo`, `unplugged`), `question`, `trace`, `mode`, and once done the checked `suggestion`, `hook_log` and patched `model`. `session_id` works with `/api/aspect/*`, so "not worth fixing" can go straight to `upcycle`.
 - `mode` is `agent` (ILMU picks the tools), `single_call` (fallback, labelled), or `mock` (no key: a fixed offline policy so the page can run; never present it as the agent).
 - Only the first tool call in a turn is run; the others get an error back.
+- The found fault goes through the repair-worth rule (#4). The response carries `worth` (tier, `ratio_pct`, `headline` such as "Fixing it yourself costs 12% of a new standing fan.", working, sources, missing figures). When the tier is `not_worth_fixing`, `handover` is `{to: "upcycle", session_id, fault_id, ratio_pct, reason}`: the page calls `/api/aspect/upcycle` with that session. The upcycle agent itself is issue #5.
 - Outcome ranking (G16) is not built.
 
 This replaces the three-role, fourteen-tool outline in `plan.txt` ("AGENTIC AI UPGRADE") with a smaller version that fits the time left and reuses the backend that exists. Read [backend.md](backend.md) first.

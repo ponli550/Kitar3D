@@ -68,6 +68,8 @@ test('agent: a fan photo and a symptom give a trace of steps and a fault', async
   assert.equal(v.decision, 'approve');
   assert.equal(v.suggestion.suspects[0].fault_id, 'capacitor_failed');
   assert.equal(v.suggestion.worth.tier, 'diy_repair');
+  assert.equal(v.worth.headline, 'Fixing it yourself costs 12% of a new standing fan.');
+  assert.equal(v.handover, null);
   assert.ok(v.suggestion.steps.length > 0);
   assert.equal(v.model.links.find(l => l.name === 'capacitor').status, 'faulty', 'the part check marked the twin');
 
@@ -109,6 +111,13 @@ test('agent: an unclear symptom produces a question to the user', async () => {
   assert.equal(v.status, 'done');
   assert.equal(v.decision, 'deny', 'not worth fixing');
   assert.equal(v.suggestion.next_aspect, 'upcycle');
+  // The found fault went through the repair-worth rule, and the agent hands over to the upcycle agent.
+  assert.equal(v.trace.at(-1).result.tier, 'not_worth_fixing');
+  assert.match(v.trace.at(-1).result.headline, /Not worth fixing/);
+  assert.equal(v.handover.to, 'upcycle');
+  assert.equal(v.handover.session_id, v.session_id);
+  const up = await runAspect('upcycle', { session_id: v.handover.session_id });
+  assert.equal(up.aspect, 'upcycle');
   assert.equal(toolRequests.at(-1).messages.filter(m => m.role === 'tool').at(-1).content, JSON.stringify({ answer: 'Ada bau hangus dan asap.' }));
 });
 

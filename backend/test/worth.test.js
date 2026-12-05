@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 delete process.env.ILMU_API_KEY;
-const { repairWorth } = await import('../src/worth.js');
+const { repairWorth, handoverFor } = await import('../src/worth.js');
 const { runHooks } = await import('../src/hooks.js');
 const { getModel, DATA_DIR } = await import('../src/library.js');
 const { emptySuggestion } = await import('../src/contracts.js');
@@ -31,6 +31,7 @@ test('worth: DIY repair when the part is safe to replace and costs under 50% of 
   assert.equal(w.ratio_pct, 11.6); // 15 / 129
   assert.deepEqual(w.missing, []);
   assert.ok(w.working.some(l => l.includes('RM15 / RM129 = 11.6%')));
+  assert.equal(w.headline, 'Fixing it yourself costs 12% of a new standing fan.', 'a sentence the page can show as it is');
   assert.ok(w.inputs.new_price_rm.source && w.inputs.part_cost_rm.source);
 
   const out = checked(m, 'capacitor_failed');
@@ -47,6 +48,7 @@ test('worth: shop repair when the part is not DIY-safe and part + labour is unde
   assert.equal(w.tier, 'shop_repair');
   assert.equal(w.repair_cost_rm, 38); // 8 + 30
   assert.equal(w.ratio_pct, 29.5); // 38 / 129
+  assert.equal(w.headline, 'A shop repair costs 30% of a new standing fan.');
   assert.ok(w.working.some(l => l.includes('(RM8 + RM30) / RM129')));
 
   const out = checked(m, 'thermal_fuse_blown');
@@ -64,6 +66,9 @@ test('worth: not worth fixing in every way the line can be crossed', () => {
   assert.equal(motor.tier, 'not_worth_fixing');
   assert.deepEqual(motor.missing, []);
   assert.ok(motor.ratio > 2);
+  assert.match(motor.headline, /at least 233% of a new standing fan.*Not worth fixing/);
+  assert.deepEqual(handoverFor(motor, 'sid-1'), { to: 'upcycle', session_id: 'sid-1', fault_id: 'motor_coil_burnt', tier: 'not_worth_fixing', ratio_pct: motor.ratio_pct, reason: motor.headline });
+  assert.equal(handoverFor(repairWorth(m, fault(m, 'capacitor_failed')), 'sid-1'), null);
   // Shop part + labour over the line.
   const sw = repairWorth(withLabour(50), fault(m, 'switch_faulty'));
   assert.equal(sw.tier, 'not_worth_fixing');
@@ -91,6 +96,7 @@ test('worth: a missing price returns cannot_decide, names the figure, and does n
   const sw = repairWorth(f, fault(f, 'switch_faulty'));
   assert.equal(sw.tier, 'cannot_decide');
   assert.deepEqual(sw.missing, ['labour_rm']);
+  assert.equal(sw.headline, 'Cannot say yet whether fixing is worth it: a shop labour cost is missing.');
   const out = checked(f, 'switch_faulty');
   assert.match(worthLog(out).reason, /missing labour_rm/);
   assert.equal(out.suggestion.steps.length, 0, 'not DIY-safe: no teardown even when the tier is unknown');
