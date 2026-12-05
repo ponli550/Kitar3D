@@ -1,0 +1,65 @@
+// HTTP layer only. Run with: node --env-file-if-exists=.env src/server.js
+import http from 'node:http';
+import { analyze, runAspect, feedback, HttpError } from './pipeline.js';
+import { llmMode } from './llm.js';
+import { listModels, getModel } from './library.js';
+import * as hi3d from './hi3d.js';
+
+const PORT = Number(process.env.PORT) || 8787;
+const MAX_BODY = 12 * 1024 * 1024; // room for one phone photo as base64
+
+function readJson(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', c => {
+      size += c.length;
+      if (size > MAX_BODY) { reject(new HttpError(413, 'Body too large.')); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => {
+      if (!chunks.length) return resolve({});
+      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
+      catch { reject(new HttpError(400, 'Body is not valid JSON.')); }
+    });
+    req.on('error', reject);
+  });
+}
+
+function send(res, status, body) {
+  res.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'access-control-allow-origin': process.env.CORS_ORIGIN || '*',
+    'access-control-allow-headers': 'content-type',
+    'access-control-allow-methods': 'GET,POST,OPTIONS',
+  });
+  res.end(JSON.stringify(body));
+}
+
+export const server = http.createServer(async (req, res) => {
+  const { pathname, searchParams } = new URL(req.url, 'http://localhost');
+  try {
+    if (req.method === 'OPTIONS') return send(res, 204, {});
+    if (req.method === 'GET' && pathname === '/api/health') return send(res, 200, { ok: true, llm: llmMode(), hi3d: hi3d.hi3dConfigured(), models: listModels() });
+    if (req.method === 'GET' && pathname.startsWith('/api/models/')) {
+      const m = getModel(decodeURIComponent(pathname.slice('/api/models/'.length)));
+      return m ? send(res, 200, m) : send(res, 404, { error: 'No such model.' });
+    }
+    if (req.method === 'POST' && pathname === '/api/analyze') return send(res, 200, await analyze(await readJson(req)));
+    if (req.method === 'POST' && pathname.startsWith('/api/aspect/')) return send(res, 200, await runAspect(pathname.slice('/api/aspect/'.length), await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/feedback') return send(res, 200, feedback(await readJson(req)));
+    // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
+    if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, await hi3d.balance());
+    if (req.method === 'GET' && pathname === '/api/hi3d/task') return send(res, 200, await hi3d.task(Object.fromEntries(searchParams)));
+    if (req.method === 'POST' && pathname === '/api/hi3d/generate') return send(res, 200, await hi3d.generate(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/hi3d/split') return send(res, 200, await hi3d.split(await readJson(req)));
+    send(res, 404, { error: 'Not found.' });
+  } catch (e) {
+    if (e instanceof HttpError) return send(res, e.status, { error: e.message });
+    console.error(e);
+    send(res, 502, { error: 'An outside service failed. Try again.' });
+  }
+});
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+  server.listen(PORT, () => console.log(`Kitar3D backend on http://localhost:${PORT} (AI: ${llmMode()})`));
+}

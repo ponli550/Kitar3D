@@ -1,0 +1,54 @@
+{
+  "id": "standing-fan",
+  "category": "standing fan",
+  "aliases": ["stand fan", "pedestal fan", "kipas berdiri"],
+  "is_category_template": true,
+  "rated_power_w": 55,
+  "high_voltage": false,
+  "notes": "Hand-written template for a generic standing fan. Masses are estimates until the real demo fan is weighed. Mesh files do not exist yet; Hi3D will generate them.",
+  "links": [
+    { "name": "base", "mesh": "base.glb", "material": "PP", "marking": ">PP<", "mass_kg": 0.9, "mass_estimated": true, "route": "plastic", "status": "ok", "highlight": false },
+    { "name": "stand_pole", "mesh": "stand_pole.glb", "material": "steel", "marking": "", "mass_kg": 0.8, "mass_estimated": true, "route": "metal", "status": "ok", "highlight": false },
+    { "name": "switch_panel", "mesh": "switch_panel.glb", "material": "ABS", "marking": ">ABS<", "mass_kg": 0.15, "mass_estimated": true, "route": "plastic", "status": "ok", "highlight": false },
+    { "name": "motor_housing", "mesh": "motor_housing.glb", "material": "ABS", "marking": ">ABS<", "mass_kg": 0.25, "mass_estimated": true, "route": "plastic", "status": "ok", "highlight": false },
+    { "name": "motor", "mesh": "motor.glb", "material": "copper+steel", "marking": "", "mass_kg": 1.4, "mass_estimated": true, "route": "metal", "status": "ok", "highlight": false },
+    { "name": "capacitor", "mesh": "capacitor.glb", "material": "mixed", "marking": "", "mass_kg": 0.03, "mass_estimated": true, "route": "hazardous", "status": "ok", "highlight": false },
+    { "name": "thermal_fuse", "mesh": "thermal_fuse.glb", "material": "mixed", "marking": "", "mass_kg": 0.005, "mass_estimated": true, "route": "hazardous", "status": "ok", "highlight": false },
+    { "name": "oscillation_gearbox", "mesh": "oscillation_gearbox.glb", "material": "ABS", "marking": ">ABS<", "mass_kg": 0.08, "mass_estimated": true, "route": "plastic", "status": "ok", "highlight": false },
+    { "name": "rear_guard", "mesh": "rear_guard.glb", "material": "steel", "marking": "", "mass_kg": 0.3, "mass_estimated": true, "route": "metal", "status": "ok", "highlight": false },
+    { "name": "front_guard", "mesh": "front_guard.glb", "material": "steel", "marking": "", "mass_kg": 0.3, "mass_estimated": true, "route": "metal", "status": "ok", "highlight": false },
+    { "name": "blade", "mesh": "blade.glb", "material": "PP", "marking": ">PP<", "mass_kg": 0.2, "mass_estimated": true, "route": "plastic", "status": "ok", "highlight": false },
+    { "name": "blade_nut", "mesh": "blade_nut.glb", "material": "PP", "marking": ">PP<", "mass_kg": 0.02, "mass_estimated": true, "route": "plastic", "status": "ok", "highlight": false },
+    { "name": "power_cord", "mesh": "power_cord.glb", "material": "copper+PVC", "marking": "", "mass_kg": 0.15, "mass_estimated": true, "route": "metal", "status": "ok", "highlight": false }
+  ],
+  "joints": [
+    { "name": "guard_clip", "parent": "rear_guard", "child": "front_guard", "type": "revolute", "axis": [0, 0, 1], "limits": { "lower": 0, "upper": 1.57 }, "value": 0, "fastener": "clip", "tool": "hands", "action": "Open the clips around the guard rim and lift off the front guard." },
+    { "name": "blade_nut_thread", "parent": "blade", "child": "blade_nut", "type": "prismatic", "axis": [0, 0, 1], "limits": { "lower": 0, "upper": 0.04 }, "value": 0, "fastener": "threaded cap (reverse thread)", "tool": "hands", "action": "Unscrew the blade cap. It loosens clockwise." },
+    { "name": "blade_shaft", "parent": "motor", "child": "blade", "type": "prismatic", "axis": [0, 0, 1], "limits": { "lower": 0, "upper": 0.08 }, "value": 0, "fastener": "push fit", "tool": "hands", "action": "Slide the blade off the motor shaft." },
+    { "name": "rear_guard_nut", "parent": "motor_housing", "child": "rear_guard", "type": "prismatic", "axis": [0, 0, 1], "limits": { "lower": 0, "upper": 0.05 }, "value": 0, "fastener": "plastic ring nut", "tool": "hands", "action": "Unscrew the ring nut and remove the rear guard." },
+    { "name": "housing_screws", "parent": "motor", "child": "motor_housing", "type": "prismatic", "axis": [0, 0, -1], "limits": { "lower": 0, "upper": 0.12 }, "value": 0, "fastener": "4 screws", "tool": "Phillips screwdriver PH2", "action": "Remove the 4 screws at the back and slide the motor housing off." },
+    { "name": "capacitor_mount", "parent": "motor", "child": "capacitor", "type": "fixed", "axis": [0, 0, 0], "limits": { "lower": 0, "upper": 0 }, "value": 0, "fastener": "2 wires and a cable tie", "tool": "insulated screwdriver, pliers", "action": "Discharge the capacitor by bridging its two terminals with an insulated screwdriver, then note the wire colours and disconnect it." },
+    { "name": "fuse_mount", "parent": "motor", "child": "thermal_fuse", "type": "fixed", "axis": [0, 0, 0], "limits": { "lower": 0, "upper": 0 }, "value": 0, "fastener": "crimped in the winding", "tool": "multimeter", "action": "Find the thermal fuse taped to the motor winding and test it for continuity." },
+    { "name": "gearbox_screws", "parent": "motor", "child": "oscillation_gearbox", "type": "prismatic", "axis": [0, 1, 0], "limits": { "lower": 0, "upper": 0.04 }, "value": 0, "fastener": "2 screws", "tool": "Phillips screwdriver PH2", "action": "Remove the 2 screws and lift off the oscillation gearbox." },
+    { "name": "pole_clamp", "parent": "base", "child": "stand_pole", "type": "prismatic", "axis": [0, 1, 0], "limits": { "lower": 0, "upper": 0.3 }, "value": 0, "fastener": "bolt under the base", "tool": "spanner", "action": "Undo the bolt under the base and pull out the pole." },
+    { "name": "switch_panel_screws", "parent": "stand_pole", "child": "switch_panel", "type": "prismatic", "axis": [0, 0, 1], "limits": { "lower": 0, "upper": 0.03 }, "value": 0, "fastener": "2 screws", "tool": "Phillips screwdriver PH2", "action": "Remove the 2 screws and open the switch panel." },
+    { "name": "cord_entry", "parent": "switch_panel", "child": "power_cord", "type": "fixed", "axis": [0, 0, 0], "limits": { "lower": 0, "upper": 0 }, "value": 0, "fastener": "strain relief", "tool": "multimeter", "action": "Check the cord for cuts and test it for continuity." }
+  ],
+  "access": {
+    "capacitor": ["housing_screws", "capacitor_mount"],
+    "thermal_fuse": ["housing_screws", "fuse_mount"],
+    "motor": ["guard_clip", "blade_nut_thread", "blade_shaft", "rear_guard_nut", "housing_screws"],
+    "oscillation_gearbox": ["housing_screws", "gearbox_screws"],
+    "blade": ["guard_clip", "blade_nut_thread", "blade_shaft"],
+    "switch_panel": ["switch_panel_screws"],
+    "power_cord": ["switch_panel_screws", "cord_entry"]
+  },
+  "faults": [
+    { "id": "capacitor_failed", "part": "capacitor", "description": "Motor hums but the blade does not spin, or it only starts with a push.", "keywords": ["hum", "dengung", "tak berpusing", "won't spin", "not spinning", "push", "tolak", "slow start", "perlahan"], "part_cost_rm": [5, 15], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
+    { "id": "thermal_fuse_blown", "part": "thermal_fuse", "description": "Completely dead: no hum, no light, no movement.", "keywords": ["dead", "mati", "no power", "tak hidup", "nothing", "langsung"], "part_cost_rm": [2, 8], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
+    { "id": "switch_faulty", "part": "switch_panel", "description": "Some speeds work and others do not, or buttons do not stay down.", "keywords": ["speed", "kelajuan", "button", "butang", "switch", "suis"], "part_cost_rm": [8, 25], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
+    { "id": "gearbox_worn", "part": "oscillation_gearbox", "description": "Fan spins but does not swing left and right, or clicks while swinging.", "keywords": ["oscillat", "swing", "pusing kiri kanan", "click", "tik", "geleng"], "part_cost_rm": [10, 30], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" },
+    { "id": "motor_coil_burnt", "part": "motor", "description": "Burning smell, motor very hot, or the fuse blows again after replacement.", "keywords": ["burn", "hangus", "smell", "bau", "smoke", "asap", "hot", "panas"], "part_cost_rm": [150, 300], "cost_estimated": false, "cost_source": "SAYS: burnt motor coils may cost RM150 to RM300 to replace", "verdict": "recycle" },
+    { "id": "blade_damaged", "part": "blade", "description": "Shaking, wobbling or a rattling noise.", "keywords": ["wobble", "shake", "bergegar", "rattle", "bising", "noise", "noisy"], "part_cost_rm": [10, 25], "cost_estimated": true, "cost_source": "Own estimate; check at an electrical shop", "verdict": "repair" }
+  ]
+}

@@ -1,0 +1,101 @@
+// Talks to the ILMU API (OpenAI-compatible). With no ILMU_API_KEY set, a
+// keyword-based mock answers instead so the pipeline can run offline.
+//
+// The AI is only ever asked for two small JSON objects:
+//   perceive -> what is in the photo
+//   diagnose -> which known fault ids fit, a short summary, search words
+// It is never asked for steps, links or numbers. Code builds those.
+
+const KEY = process.env.ILMU_API_KEY || '';
+const BASE = (process.env.ILMU_BASE_URL || 'https://api.ilmu.ai/v1').replace(/\/$/, '');
+const VISION_MODEL = process.env.ILMU_VISION_MODEL || 'ilmu-vision-v1.3';
+const TEXT_MODEL = process.env.ILMU_TEXT_MODEL || 'ilmu-v3.1';
+
+export const llmMode = () => (KEY ? 'ilmu' : 'mock');
+
+async function chat(model, messages) {
+  const res = await fetch(`${BASE}/chat/completions`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
+    body: JSON.stringify({ model, messages, temperature: 0, response_format: { type: 'json_object' } }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!res.ok) throw new Error(`ILMU ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const data = await res.json();
+  return parseJson(data.choices?.[0]?.message?.content ?? '');
+}
+
+// Models sometimes wrap JSON in a code fence even in JSON mode.
+export function parseJson(text) {
+  const start = text.indexOf('{'), end = text.lastIndexOf('}');
+  if (start < 0 || end <= start) throw new Error('AI did not return JSON');
+  return JSON.parse(text.slice(start, end + 1));
+}
+
+const perceivePrompt = known => `You identify a household electrical item from a photo.
+Reply with JSON only:
+{"category": string (exactly one of ${JSON.stringify(known)} if it is one of those, else a generic English name, or "unknown"), "brand": string|null, "model": string|null,
+ "confidence": number 0..1, "visible_damage": string[], "notes": string}
+If you are unsure, lower the confidence. Do not guess a brand or model you cannot read.`;
+
+export async function perceive({ imageBase64, mime = 'image/jpeg', text = '', known = [] }) {
+  if (!KEY) return mockPerceive(text, !!imageBase64);
+  const content = [{ type: 'text', text: text ? `The owner says: ${text}` : 'Identify this item.' }];
+  if (imageBase64) content.push({ type: 'image_url', image_url: { url: `data:${mime};base64,${imageBase64}` } });
+  const out = await chat(VISION_MODEL, [{ role: 'system', content: perceivePrompt(known) }, { role: 'user', content }]);
+  return { category: String(out.category || 'unknown').toLowerCase(), brand: out.brand ?? null, model: out.model ?? null,
+    confidence: Number(out.confidence) || 0, visible_damage: Array.isArray(out.visible_damage) ? out.visible_damage.map(String) : [],
+    notes: String(out.notes || ''), source: 'ilmu' };
+}
+
+export async function diagnose({ item, model, text }) {
+  if (!KEY) return mockDiagnose(model, text);
+  const faults = model.faults.map(f => ({ id: f.id, part: f.part, description: f.description }));
+  const prompt = `You match a symptom to known faults of a ${model.category}.
+Known faults: ${JSON.stringify(faults)}
+Reply with JSON only:
+{"suspects": [{"fault_id": one of the ids above, "confidence": number 0..1}] (best first, at most 3),
+ "summary": string (one or two plain sentences, no prices, no numbers with units, no links),
+ "questions": string[] (ask at most 2 if the symptom is unclear, else empty)}
+Never invent a fault id. Never give repair steps, prices or links.`;
+  const out = await chat(TEXT_MODEL, [{ role: 'system', content: prompt },
+    { role: 'user', content: `Item: ${JSON.stringify({ category: item.category, visible_damage: item.visible_damage })}\nSymptom: ${text || '(none given)'}` }]);
+  return { suspects: Array.isArray(out.suspects) ? out.suspects : [], summary: String(out.summary || ''),
+    questions: Array.isArray(out.questions) ? out.questions.map(String) : [], patch: Array.isArray(out.patch) ? out.patch : [],
+    links: Array.isArray(out.links) ? out.links : [], source: 'ilmu' };
+}
+
+// ---- mock ----
+
+// Keyword at the start of a word, so "tik" does not match "elektrik".
+const has = (t, k) => new RegExp(`(^|[^a-z])${k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(t);
+
+const CATEGORY_WORDS = [['standing fan', ['fan', 'kipas']]];
+
+function mockPerceive(text, hasImage) {
+  const t = text.toLowerCase();
+  for (const [category, words] of CATEGORY_WORDS) {
+    if (words.some(w => has(t, w))) {
+      return { category, brand: null, model: null, confidence: 0.9, visible_damage: [], notes: 'Mock: recognised from the text, the photo was not read.', source: 'mock' };
+    }
+  }
+  return { category: 'unknown', brand: null, model: null, confidence: hasImage ? 0.3 : 0.1, visible_damage: [],
+    notes: 'Mock: no vision model is connected, so the photo was not read.', source: 'mock' };
+}
+
+function mockDiagnose(model, text = '') {
+  const t = text.toLowerCase();
+  const scored = model.faults
+    .map(f => ({ f, hits: f.keywords.filter(k => has(t, k)).length }))
+    .filter(x => x.hits > 0)
+    .sort((a, b) => b.hits - a.hits)
+    .slice(0, 3);
+  if (!scored.length) {
+    return { suspects: [], summary: '', questions: ['What happens when you switch it on? For example: no sound at all, a hum, a smell, or shaking.'], patch: [], links: [], source: 'mock' };
+  }
+  const top = scored[0].hits;
+  return {
+    suspects: scored.map(x => ({ fault_id: x.f.id, confidence: Math.min(0.9, 0.5 + 0.2 * x.hits) * (x.hits === top ? 1 : 0.7) })),
+    summary: scored[0].f.description, questions: [], patch: [], links: [], source: 'mock',
+  };
+}
