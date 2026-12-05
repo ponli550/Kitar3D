@@ -1,8 +1,9 @@
-.k-figure { padding: var(--k-space-3); border: 1px solid var(--k-line); border-radius: var(--k-radius-sm); background: var(--k-surface); }
-.k-figure--missing { border-style: dashed; }
-.k-figure__label { color: var(--k-muted); font-size: var(--k-text-sm); }
+/* A field on a form: label above, entry on a ruled line. */
+.k-figure { padding: var(--k-space-2) var(--k-space-3) var(--k-space-3); border: var(--k-rule) solid var(--k-line-soft); border-bottom: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface); }
+.k-figure--missing { border-bottom-style: dashed; background: repeating-linear-gradient(135deg, var(--k-surface) 0 8px, var(--k-surface-2) 8px 9px); }
+.k-figure__label { color: var(--k-muted); font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; letter-spacing: 0.03em; }
 .k-figure__value { font-family: var(--k-font-num); font-size: var(--k-text-xl); font-weight: 700; overflow-wrap: anywhere; }
-.k-figure--missing .k-figure__value { font-family: var(--k-font); font-size: var(--k-text-lg); color: var(--k-muted); }
+.k-figure--missing .k-figure__value { font-family: var(--k-font-display); font-size: var(--k-text-lg); text-transform: uppercase; color: var(--k-text); }
 .k-figure__unit, .k-figure__bound { font-size: var(--k-text-sm); font-weight: 400; color: var(--k-muted); }
 .k-figure__tags { display: flex; gap: var(--k-space-2); min-height: var(--k-space-1); }
 .k-figure__note { margin: var(--k-space-2) 0 0; font-size: var(--k-text-sm); color: var(--k-warning); }

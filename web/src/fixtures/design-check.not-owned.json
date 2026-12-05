@@ -1,0 +1,43 @@
+{
+  "ok": false,
+  "reasons": [
+    {
+      "rule": "owned_items_only",
+      "item": "plastic jar",
+      "reason": "The material \"plastic jar\" (piece pot) is not in the user's inventory."
+    },
+    {
+      "rule": "owned_items_only",
+      "item": "string",
+      "reason": "The material \"string\" (piece hanger) is not in the user's inventory."
+    },
+    {
+      "rule": "owned_items_only",
+      "item": "scissors",
+      "reason": "The tool \"scissors\" (design) is not in the user's inventory."
+    }
+  ],
+  "warnings": [],
+  "log": [
+    {
+      "rule": "valid_design",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "owned_items_only",
+      "decision": "reject",
+      "reason": "The material \"plastic jar\" (piece pot) is not in the user's inventory. The material \"string\" (piece hanger) is not in the user's inventory. The tool \"scissors\" (design) is not in the user's inventory."
+    },
+    {
+      "rule": "no_electrical_parts",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "no_opening_sealed_parts",
+      "decision": "approve",
+      "reason": "ok"
+    }
+  ]
+}

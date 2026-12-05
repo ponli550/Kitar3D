@@ -1,0 +1,10 @@
+{
+  "status": "needs_approval",
+  "quote": {
+    "model": "hi3dv3.0",
+    "resolution": "2048quality",
+    "textured": true,
+    "credits": 45
+  },
+  "message": "This costs 45 Hi3D credits. Send approve_credits: 45 to go ahead."
+}

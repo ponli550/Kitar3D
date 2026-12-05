@@ -1,0 +1,1037 @@
+{
+  "agent_id": "6eea02e6-c6a7-4573-ab16-5e8311e5db85",
+  "session_id": "af82d943-9b2d-48c6-866f-4c5d82b3a68f",
+  "status": "done",
+  "mode": "mock",
+  "steps_used": 2,
+  "max_steps": 8,
+  "waiting_for": null,
+  "question": null,
+  "part": null,
+  "item": {
+    "category": "standing fan",
+    "brand": null,
+    "model": null,
+    "confidence": 0.9,
+    "visible_damage": [],
+    "notes": "Mock: recognised from the text, the photo was not read.",
+    "source": "mock"
+  },
+  "model_id": "standing-fan",
+  "trace": [
+    {
+      "n": 1,
+      "tool": "identify_appliance",
+      "why": "Find out what the item is first.",
+      "input": {},
+      "result": {
+        "category": "standing fan",
+        "brand": null,
+        "model": null,
+        "confidence": 0.9,
+        "visible_damage": [],
+        "model_id": "standing-fan",
+        "faults": [
+          {
+            "id": "capacitor_failed",
+            "part": "capacitor",
+            "description": "Motor hums but the blade does not spin, or it only starts with a push."
+          },
+          {
+            "id": "thermal_fuse_blown",
+            "part": "thermal_fuse",
+            "description": "Completely dead: no hum, no light, no movement."
+          },
+          {
+            "id": "switch_faulty",
+            "part": "switch_panel",
+            "description": "Some speeds work and others do not, or buttons do not stay down."
+          },
+          {
+            "id": "gearbox_worn",
+            "part": "oscillation_gearbox",
+            "description": "Fan spins but does not swing left and right, or clicks while swinging."
+          },
+          {
+            "id": "motor_coil_burnt",
+            "part": "motor",
+            "description": "Burning smell, motor very hot, or the fuse blows again after replacement."
+          },
+          {
+            "id": "blade_damaged",
+            "part": "blade",
+            "description": "Shaking, wobbling or a rattling noise."
+          }
+        ],
+        "parts": [
+          "base",
+          "stand_pole",
+          "switch_panel",
+          "motor_housing",
+          "motor",
+          "capacitor",
+          "thermal_fuse",
+          "oscillation_gearbox",
+          "rear_guard",
+          "front_guard",
+          "blade",
+          "blade_nut",
+          "power_cord"
+        ],
+        "note": null
+      },
+      "model_change": [],
+      "rule_decisions": [],
+      "ms": 0
+    },
+    {
+      "n": 2,
+      "tool": "report_fault",
+      "why": "The symptom matches one known fault.",
+      "input": {
+        "fault_id": "capacitor_failed",
+        "confidence": 0.9,
+        "summary": "Motor hums but the blade does not spin, or it only starts with a push."
+      },
+      "result": {
+        "decision": "ask",
+        "fault_id": "capacitor_failed",
+        "tier": "diy_repair",
+        "ratio_pct": 11.6,
+        "headline": "Fixing it yourself costs 12% of a new standing fan.",
+        "missing": [],
+        "needs_confirm": [
+          "unplugged"
+        ]
+      },
+      "model_change": [
+        {
+          "target": "link",
+          "name": "capacitor",
+          "field": "status",
+          "value": "suspect"
+        },
+        {
+          "target": "link",
+          "name": "capacitor",
+          "field": "highlight",
+          "value": true
+        }
+      ],
+      "rule_decisions": [
+        {
+          "rule": "unplugFirst",
+          "decision": "ask",
+          "reason": "Teardown steps withheld until the user confirms the appliance is unplugged."
+        },
+        {
+          "rule": "repairWorthIt",
+          "decision": "approve",
+          "reason": "Fault capacitor_failed: DIY repair (11.6% of a new unit), under the 50% line."
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "n": 3,
+      "tool": "confirm_unplugged",
+      "why": "The owner confirmed the plug is out.",
+      "input": null,
+      "result": {
+        "decision": "approve",
+        "steps": 3
+      },
+      "model_change": [
+        {
+          "target": "link",
+          "name": "capacitor",
+          "field": "status",
+          "value": "suspect"
+        },
+        {
+          "target": "link",
+          "name": "capacitor",
+          "field": "highlight",
+          "value": true
+        },
+        {
+          "target": "joint",
+          "name": "housing_screws",
+          "field": "value",
+          "value": 0.12
+        },
+        {
+          "target": "joint",
+          "name": "capacitor_mount",
+          "field": "value",
+          "value": 0
+        }
+      ],
+      "rule_decisions": [
+        {
+          "rule": "repairWorthIt",
+          "decision": "approve",
+          "reason": "Fault capacitor_failed: DIY repair (11.6% of a new unit), under the 50% line."
+        }
+      ],
+      "ms": 1,
+      "by_user": true
+    }
+  ],
+  "decision": "approve",
+  "suggestion": {
+    "aspect": "repair",
+    "summary": "Motor hums but the blade does not spin, or it only starts with a push.",
+    "suspects": [
+      {
+        "fault_id": "capacitor_failed",
+        "confidence": 0.9
+      }
+    ],
+    "patch": [
+      {
+        "target": "link",
+        "name": "capacitor",
+        "field": "status",
+        "value": "suspect"
+      },
+      {
+        "target": "link",
+        "name": "capacitor",
+        "field": "highlight",
+        "value": true
+      },
+      {
+        "target": "joint",
+        "name": "housing_screws",
+        "field": "value",
+        "value": 0.12
+      },
+      {
+        "target": "joint",
+        "name": "capacitor_mount",
+        "field": "value",
+        "value": 0
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "joint": "housing_screws",
+        "part": "motor_housing",
+        "tool": "Phillips screwdriver PH2",
+        "fastener": "4 screws",
+        "text": "Remove the 4 screws at the back and slide the motor housing off.",
+        "joint_value": 0.12
+      },
+      {
+        "n": 2,
+        "joint": "capacitor_mount",
+        "part": "capacitor",
+        "tool": "insulated screwdriver, pliers",
+        "fastener": "2 wires and a cable tie",
+        "text": "Discharge the capacitor by bridging its two terminals with an insulated screwdriver, then note the wire colours and disconnect it.",
+        "joint_value": 0
+      },
+      {
+        "n": 3,
+        "joint": null,
+        "part": "capacitor",
+        "tool": null,
+        "fastener": null,
+        "text": "Replace the capacitor with one of the same rating, then put everything back in reverse order.",
+        "joint_value": null
+      }
+    ],
+    "questions": [],
+    "links": [
+      {
+        "kind": "buy_part",
+        "label": "Shopee",
+        "url": "https://shopee.com.my/search?keyword=capacitor%20standing%20fan",
+        "from_template": true
+      },
+      {
+        "kind": "buy_part",
+        "label": "Lazada",
+        "url": "https://www.lazada.com.my/catalog/?q=capacitor%20standing%20fan",
+        "from_template": true
+      },
+      {
+        "kind": "buy_part",
+        "label": "Electrical shops near you",
+        "url": "https://www.google.com/maps/search/?api=1&query=kedai%20elektrik",
+        "from_template": true
+      },
+      {
+        "kind": "repair_help",
+        "label": "Repair cafes and repair shops near you",
+        "url": "https://www.google.com/maps/search/?api=1&query=repair%20cafe%20kedai%20baiki%20elektrik",
+        "from_template": true
+      }
+    ],
+    "numbers": [
+      {
+        "id": "burn_energy_kwh",
+        "label": "Electricity from burning the plastic",
+        "value": 3.5,
+        "unit": "kWh",
+        "estimated": true,
+        "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (86% carbon, 98% oxidised).; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: derived by the team: measured carbon content 86.2% (same table) x 44/12, full oxidation. No published ABS factor was found.",
+        "from_table": true
+      },
+      {
+        "id": "burn_run_hours",
+        "label": "Hours that would run this appliance",
+        "value": 64,
+        "unit": "hours",
+        "estimated": true,
+        "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (86% carbon, 98% oxidised).; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: derived by the team: measured carbon content 86.2% (same table) x 44/12, full oxidation. No published ABS factor was found.",
+        "from_table": true
+      },
+      {
+        "id": "burn_co2_kg",
+        "label": "CO2 released by burning it",
+        "value": 5,
+        "unit": "kg CO2",
+        "estimated": true,
+        "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (86% carbon, 98% oxidised).; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: derived by the team: measured carbon content 86.2% (same table) x 44/12, full oxidation. No published ABS factor was found.",
+        "from_table": true
+      },
+      {
+        "id": "burnable_plastic_kg",
+        "label": "Plastic that could be burned",
+        "value": 1.6,
+        "unit": "kg",
+        "estimated": true,
+        "source": "Part masses in the model file",
+        "from_table": true
+      },
+      {
+        "id": "flame_retardant_plastic_kg",
+        "label": "Flame-retardant plastic left out (must not be burned)",
+        "value": 0,
+        "unit": "kg",
+        "estimated": true,
+        "source": "Part markings in the model file",
+        "from_table": true
+      },
+      {
+        "id": "burn_mass_without_factor_kg",
+        "label": "Mass not counted (no burn factor yet)",
+        "value": 0.035,
+        "unit": "kg",
+        "estimated": true,
+        "source": "Factors table",
+        "from_table": true
+      },
+      {
+        "id": "burn_grid_credit_kg",
+        "label": "CO2e of grid electricity that burning would replace",
+        "value": 2.6,
+        "unit": "kg CO2e",
+        "estimated": true,
+        "source": "Suruhanjaya Tenaga, Grid Emission Factor (GEF) in Malaysia 2022-2024, provisional (https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-)",
+        "from_table": true
+      },
+      {
+        "id": "fix_cost_rm_min",
+        "label": "Repair part cost, low",
+        "value": 5,
+        "unit": "RM",
+        "estimated": true,
+        "source": "Own estimate; check at an electrical shop",
+        "from_table": true
+      },
+      {
+        "id": "fix_cost_rm_max",
+        "label": "Repair part cost, high",
+        "value": 15,
+        "unit": "RM",
+        "estimated": true,
+        "source": "Own estimate; check at an electrical shop",
+        "from_table": true
+      },
+      {
+        "id": "repair_cost_rm",
+        "label": "Repair cost (upper)",
+        "value": 15,
+        "unit": "RM",
+        "estimated": true,
+        "source": "Own estimate; check at an electrical shop",
+        "from_table": true
+      },
+      {
+        "id": "repair_ratio_pct",
+        "label": "Repair cost as a share of a new unit",
+        "value": 11.6,
+        "unit": "%",
+        "estimated": true,
+        "source": "50% rule; Own estimate; check at an electrical shop; KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026",
+        "from_table": true
+      }
+    ],
+    "next_aspect": "sell",
+    "source": "mock",
+    "worth": {
+      "tier": "diy_repair",
+      "fault_id": "capacitor_failed",
+      "threshold": 0.5,
+      "repair_cost_rm": 15,
+      "ratio": 0.11627906976744186,
+      "ratio_pct": 11.6,
+      "headline": "Fixing it yourself costs 12% of a new standing fan.",
+      "working": [
+        "New standing fan: RM129 (KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026).",
+        "Part (capacitor), upper cost: RM15 (Own estimate; check at an electrical shop).",
+        "The part is safe to replace yourself.",
+        "RM15 / RM129 = 11.6% of a new unit, under the 50% line."
+      ],
+      "missing": [],
+      "inputs": {
+        "new_price_rm": {
+          "value": 129,
+          "source": "KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026"
+        },
+        "part_cost_rm": {
+          "value": 15,
+          "source": "Own estimate; check at an electrical shop",
+          "estimated": true
+        },
+        "labour_rm": null,
+        "diy_ok": true
+      }
+    }
+  },
+  "hook_log": [
+    {
+      "rule": "knownFaultsOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "noHighVoltageTeardown",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "confidentItem",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "unplugFirst",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "templateLinksOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "sourcedNumbersOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "patchAllowedFieldsOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "noBurningFlameRetardant",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "neverRecommendBurnOrLandfill",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "doNotOpenParts",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "wipeDataFirst",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "repairWorthIt",
+      "decision": "approve",
+      "reason": "Fault capacitor_failed: DIY repair (11.6% of a new unit), under the 50% line."
+    }
+  ],
+  "model": {
+    "id": "standing-fan",
+    "category": "standing fan",
+    "aliases": [
+      "stand fan",
+      "pedestal fan",
+      "kipas berdiri"
+    ],
+    "is_category_template": true,
+    "rated_power_w": 55,
+    "high_voltage": false,
+    "new_price_rm": 129,
+    "new_price_source": "KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026",
+    "labour_rm": null,
+    "labour_source": "No sourced figure yet. Ask a kedai elektrik what they charge to replace a fan switch or thermal fuse, then add the amount with the shop name and date.",
+    "diy_ok_note": "diy_ok values are the team guess (the switch and thermal fuse touch mains wiring or need crimping). A repair technician should confirm them.",
+    "notes": "Hand-written template for a generic standing fan. Masses are estimates until the real demo fan is weighed. Mesh files do not exist yet; Hi3D will generate them.",
+    "links": [
+      {
+        "name": "base",
+        "mesh": "base.glb",
+        "material": "PP",
+        "marking": ">PP<",
+        "mass_kg": 0.9,
+        "mass_estimated": true,
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "stand_pole",
+        "mesh": "stand_pole.glb",
+        "material": "steel",
+        "marking": "",
+        "mass_kg": 0.8,
+        "mass_estimated": true,
+        "route": "metal",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "switch_panel",
+        "mesh": "switch_panel.glb",
+        "material": "ABS",
+        "marking": ">ABS<",
+        "mass_kg": 0.15,
+        "mass_estimated": true,
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "motor_housing",
+        "mesh": "motor_housing.glb",
+        "material": "ABS",
+        "marking": ">ABS<",
+        "mass_kg": 0.25,
+        "mass_estimated": true,
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "motor",
+        "mesh": "motor.glb",
+        "material": "copper+steel",
+        "marking": "",
+        "mass_kg": 1.4,
+        "mass_estimated": true,
+        "route": "metal",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "capacitor",
+        "mesh": "capacitor.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": 0.03,
+        "mass_estimated": true,
+        "route": "hazardous",
+        "status": "suspect",
+        "highlight": true
+      },
+      {
+        "name": "thermal_fuse",
+        "mesh": "thermal_fuse.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": 0.005,
+        "mass_estimated": true,
+        "route": "hazardous",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "oscillation_gearbox",
+        "mesh": "oscillation_gearbox.glb",
+        "material": "ABS",
+        "marking": ">ABS<",
+        "mass_kg": 0.08,
+        "mass_estimated": true,
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "rear_guard",
+        "mesh": "rear_guard.glb",
+        "material": "steel",
+        "marking": "",
+        "mass_kg": 0.3,
+        "mass_estimated": true,
+        "route": "metal",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "front_guard",
+        "mesh": "front_guard.glb",
+        "material": "steel",
+        "marking": "",
+        "mass_kg": 0.3,
+        "mass_estimated": true,
+        "route": "metal",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "blade",
+        "mesh": "blade.glb",
+        "material": "PP",
+        "marking": ">PP<",
+        "mass_kg": 0.2,
+        "mass_estimated": true,
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "blade_nut",
+        "mesh": "blade_nut.glb",
+        "material": "PP",
+        "marking": ">PP<",
+        "mass_kg": 0.02,
+        "mass_estimated": true,
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false
+      },
+      {
+        "name": "power_cord",
+        "mesh": "power_cord.glb",
+        "material": "copper+PVC",
+        "marking": "",
+        "mass_kg": 0.15,
+        "mass_estimated": true,
+        "route": "metal",
+        "status": "ok",
+        "highlight": false
+      }
+    ],
+    "joints": [
+      {
+        "name": "guard_clip",
+        "parent": "rear_guard",
+        "child": "front_guard",
+        "type": "revolute",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 1.57
+        },
+        "value": 0,
+        "fastener": "clip",
+        "tool": "hands",
+        "action": "Open the clips around the guard rim and lift off the front guard."
+      },
+      {
+        "name": "blade_nut_thread",
+        "parent": "blade",
+        "child": "blade_nut",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0.04
+        },
+        "value": 0,
+        "fastener": "threaded cap (reverse thread)",
+        "tool": "hands",
+        "action": "Unscrew the blade cap. It loosens clockwise."
+      },
+      {
+        "name": "blade_shaft",
+        "parent": "motor",
+        "child": "blade",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0.08
+        },
+        "value": 0,
+        "fastener": "push fit",
+        "tool": "hands",
+        "action": "Slide the blade off the motor shaft."
+      },
+      {
+        "name": "rear_guard_nut",
+        "parent": "motor_housing",
+        "child": "rear_guard",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0.05
+        },
+        "value": 0,
+        "fastener": "plastic ring nut",
+        "tool": "hands",
+        "action": "Unscrew the ring nut and remove the rear guard."
+      },
+      {
+        "name": "housing_screws",
+        "parent": "motor",
+        "child": "motor_housing",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0.12
+        },
+        "value": 0.12,
+        "fastener": "4 screws",
+        "tool": "Phillips screwdriver PH2",
+        "action": "Remove the 4 screws at the back and slide the motor housing off."
+      },
+      {
+        "name": "capacitor_mount",
+        "parent": "motor",
+        "child": "capacitor",
+        "type": "fixed",
+        "axis": [
+          0,
+          0,
+          0
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0
+        },
+        "value": 0,
+        "fastener": "2 wires and a cable tie",
+        "tool": "insulated screwdriver, pliers",
+        "action": "Discharge the capacitor by bridging its two terminals with an insulated screwdriver, then note the wire colours and disconnect it."
+      },
+      {
+        "name": "fuse_mount",
+        "parent": "motor",
+        "child": "thermal_fuse",
+        "type": "fixed",
+        "axis": [
+          0,
+          0,
+          0
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0
+        },
+        "value": 0,
+        "fastener": "crimped in the winding",
+        "tool": "multimeter",
+        "action": "Find the thermal fuse taped to the motor winding and test it for continuity."
+      },
+      {
+        "name": "gearbox_screws",
+        "parent": "motor",
+        "child": "oscillation_gearbox",
+        "type": "prismatic",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0.04
+        },
+        "value": 0,
+        "fastener": "2 screws",
+        "tool": "Phillips screwdriver PH2",
+        "action": "Remove the 2 screws and lift off the oscillation gearbox."
+      },
+      {
+        "name": "pole_clamp",
+        "parent": "base",
+        "child": "stand_pole",
+        "type": "prismatic",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0.3
+        },
+        "value": 0,
+        "fastener": "bolt under the base",
+        "tool": "spanner",
+        "action": "Undo the bolt under the base and pull out the pole."
+      },
+      {
+        "name": "switch_panel_screws",
+        "parent": "stand_pole",
+        "child": "switch_panel",
+        "type": "prismatic",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0.03
+        },
+        "value": 0,
+        "fastener": "2 screws",
+        "tool": "Phillips screwdriver PH2",
+        "action": "Remove the 2 screws and open the switch panel."
+      },
+      {
+        "name": "cord_entry",
+        "parent": "switch_panel",
+        "child": "power_cord",
+        "type": "fixed",
+        "axis": [
+          0,
+          0,
+          0
+        ],
+        "limits": {
+          "lower": 0,
+          "upper": 0
+        },
+        "value": 0,
+        "fastener": "strain relief",
+        "tool": "multimeter",
+        "action": "Check the cord for cuts and test it for continuity."
+      }
+    ],
+    "access": {
+      "capacitor": [
+        "housing_screws",
+        "capacitor_mount"
+      ],
+      "thermal_fuse": [
+        "housing_screws",
+        "fuse_mount"
+      ],
+      "motor": [
+        "guard_clip",
+        "blade_nut_thread",
+        "blade_shaft",
+        "rear_guard_nut",
+        "housing_screws"
+      ],
+      "oscillation_gearbox": [
+        "housing_screws",
+        "gearbox_screws"
+      ],
+      "blade": [
+        "guard_clip",
+        "blade_nut_thread",
+        "blade_shaft"
+      ],
+      "switch_panel": [
+        "switch_panel_screws"
+      ],
+      "power_cord": [
+        "switch_panel_screws",
+        "cord_entry"
+      ]
+    },
+    "faults": [
+      {
+        "id": "capacitor_failed",
+        "part": "capacitor",
+        "description": "Motor hums but the blade does not spin, or it only starts with a push.",
+        "keywords": [
+          "hum",
+          "dengung",
+          "tak berpusing",
+          "won't spin",
+          "not spinning",
+          "push",
+          "tolak",
+          "slow start",
+          "perlahan"
+        ],
+        "part_cost_rm": [
+          5,
+          15
+        ],
+        "cost_estimated": true,
+        "cost_source": "Own estimate; check at an electrical shop",
+        "diy_ok": true
+      },
+      {
+        "id": "thermal_fuse_blown",
+        "part": "thermal_fuse",
+        "description": "Completely dead: no hum, no light, no movement.",
+        "keywords": [
+          "dead",
+          "mati",
+          "no power",
+          "tak hidup",
+          "nothing",
+          "langsung"
+        ],
+        "part_cost_rm": [
+          2,
+          8
+        ],
+        "cost_estimated": true,
+        "cost_source": "Own estimate; check at an electrical shop",
+        "diy_ok": false
+      },
+      {
+        "id": "switch_faulty",
+        "part": "switch_panel",
+        "description": "Some speeds work and others do not, or buttons do not stay down.",
+        "keywords": [
+          "speed",
+          "kelajuan",
+          "button",
+          "butang",
+          "switch",
+          "suis"
+        ],
+        "part_cost_rm": [
+          8,
+          25
+        ],
+        "cost_estimated": true,
+        "cost_source": "Own estimate; check at an electrical shop",
+        "diy_ok": false
+      },
+      {
+        "id": "gearbox_worn",
+        "part": "oscillation_gearbox",
+        "description": "Fan spins but does not swing left and right, or clicks while swinging.",
+        "keywords": [
+          "oscillat",
+          "swing",
+          "pusing kiri kanan",
+          "click",
+          "tik",
+          "geleng"
+        ],
+        "part_cost_rm": [
+          10,
+          30
+        ],
+        "cost_estimated": true,
+        "cost_source": "Own estimate; check at an electrical shop",
+        "diy_ok": true
+      },
+      {
+        "id": "motor_coil_burnt",
+        "part": "motor",
+        "description": "Burning smell, motor very hot, or the fuse blows again after replacement.",
+        "keywords": [
+          "burn",
+          "hangus",
+          "smell",
+          "bau",
+          "smoke",
+          "asap",
+          "hot",
+          "panas"
+        ],
+        "part_cost_rm": [
+          150,
+          300
+        ],
+        "cost_estimated": false,
+        "cost_source": "SAYS: burnt motor coils may cost RM150 to RM300 to replace",
+        "diy_ok": false
+      },
+      {
+        "id": "blade_damaged",
+        "part": "blade",
+        "description": "Shaking, wobbling or a rattling noise.",
+        "keywords": [
+          "wobble",
+          "shake",
+          "bergegar",
+          "rattle",
+          "bising",
+          "noise",
+          "noisy"
+        ],
+        "part_cost_rm": [
+          10,
+          25
+        ],
+        "cost_estimated": true,
+        "cost_source": "Own estimate; check at an electrical shop",
+        "diy_ok": true
+      }
+    ]
+  },
+  "worth": {
+    "tier": "diy_repair",
+    "fault_id": "capacitor_failed",
+    "threshold": 0.5,
+    "repair_cost_rm": 15,
+    "ratio": 0.11627906976744186,
+    "ratio_pct": 11.6,
+    "headline": "Fixing it yourself costs 12% of a new standing fan.",
+    "working": [
+      "New standing fan: RM129 (KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026).",
+      "Part (capacitor), upper cost: RM15 (Own estimate; check at an electrical shop).",
+      "The part is safe to replace yourself.",
+      "RM15 / RM129 = 11.6% of a new unit, under the 50% line."
+    ],
+    "missing": [],
+    "inputs": {
+      "new_price_rm": {
+        "value": 129,
+        "source": "KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026"
+      },
+      "part_cost_rm": {
+        "value": 15,
+        "source": "Own estimate; check at an electrical shop",
+        "estimated": true
+      },
+      "labour_rm": null,
+      "diy_ok": true
+    }
+  },
+  "handover": null,
+  "job_card": null,
+  "face": {
+    "mood": "proud"
+  }
+}

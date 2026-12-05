@@ -1,0 +1,288 @@
+{
+  "concept_id": "527cc042-de2e-402e-bb15-b5c465eee2b0",
+  "upcycle_id": "ffd5de1d-1adc-400d-8f0b-411ccc49f829",
+  "model_id": "standing-fan",
+  "version": 1,
+  "design": {
+    "schema": "kitar3d.design/1",
+    "id": "ffd5de1d-1adc-400d-8f0b-411ccc49f829:r1",
+    "upcycle_id": "ffd5de1d-1adc-400d-8f0b-411ccc49f829",
+    "revision": 1,
+    "based_on": "ffd5de1d-1adc-400d-8f0b-411ccc49f829:r0",
+    "model_id": "standing-fan",
+    "category": "standing fan",
+    "source": "mock",
+    "title": "Double hanging planter",
+    "what_it_is": "A hanging planter: the fan guard becomes a wire cradle that holds two plastic jars as pots.",
+    "use": {
+      "place": "hanging",
+      "holds": "two small plants"
+    },
+    "size_cm": {
+      "w": 42,
+      "h": 88,
+      "d": 42
+    },
+    "pieces": [
+      {
+        "id": "guard",
+        "source": "device_part",
+        "ref": "front_guard",
+        "role": "wire cradle that holds the pots",
+        "qty": 1,
+        "size_cm": {
+          "w": 42,
+          "h": 42,
+          "d": 8
+        }
+      },
+      {
+        "id": "pot",
+        "source": "material",
+        "ref": "plastic jar",
+        "role": "plant pot",
+        "qty": 2
+      },
+      {
+        "id": "hanger",
+        "source": "material",
+        "ref": "string",
+        "role": "hanging cords and ties",
+        "qty": 5
+      }
+    ],
+    "joints": [
+      {
+        "id": "pot_to_guard",
+        "a": "pot",
+        "b": "guard",
+        "fastener": "string tied through the guard wires",
+        "tool": "hands"
+      },
+      {
+        "id": "hanger_to_guard",
+        "a": "hanger",
+        "b": "guard",
+        "fastener": "knots at 3 points on the rim",
+        "tool": "hands"
+      }
+    ],
+    "tools": [
+      "scissors"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "text": "Wash the front guard and the plastic jars and let them dry.",
+        "pieces": [
+          "guard",
+          "pot"
+        ],
+        "tool": "hands",
+        "warning": null
+      },
+      {
+        "n": 2,
+        "text": "Make 3 small drainage holes in the bottom of each plastic jar with the tip of the scissors.",
+        "pieces": [
+          "pot"
+        ],
+        "tool": "scissors",
+        "warning": "Press down onto a folded cloth or board, never towards your hand."
+      },
+      {
+        "n": 3,
+        "text": "Cut 3 lengths of string, each about 80 cm, plus one short piece for each pot.",
+        "pieces": [
+          "hanger"
+        ],
+        "tool": "scissors",
+        "warning": null
+      },
+      {
+        "n": 4,
+        "text": "Lay the guard dome-side down like a bowl. Set the plastic jars inside and tie each rim to the guard wires with a short piece of string.",
+        "pieces": [
+          "pot",
+          "guard"
+        ],
+        "tool": "hands",
+        "warning": null
+      },
+      {
+        "n": 5,
+        "text": "Tie the 3 long strings to the guard rim at equal spaces, gather them above the centre and knot them together into a hanging loop.",
+        "pieces": [
+          "hanger",
+          "guard"
+        ],
+        "tool": "hands",
+        "warning": "Hang it from a hook that can hold at least 3 kg with wet soil."
+      }
+    ],
+    "changes": [
+      "Added one more container.",
+      "Hanging strings are now about 80 cm."
+    ],
+    "recovery": [
+      {
+        "part": "switch_panel",
+        "route": "licensed_recovery",
+        "where": "registered e-waste collection centre or licensed recovery facility",
+        "link": {
+          "kind": "recycle",
+          "label": "E-waste collection centres near you",
+          "url": "https://www.google.com/maps/search/?api=1&query=e-waste%20collection%20centre",
+          "from_template": true
+        }
+      },
+      {
+        "part": "motor",
+        "route": "metal",
+        "where": "scrap metal buyer (kedai besi buruk)",
+        "link": {
+          "kind": "recycle",
+          "label": "Scrap metal buyers near you",
+          "url": "https://www.google.com/maps/search/?api=1&query=kedai%20besi%20buruk",
+          "from_template": true
+        }
+      },
+      {
+        "part": "capacitor",
+        "route": "licensed_recovery",
+        "where": "registered e-waste collection centre or licensed recovery facility",
+        "link": {
+          "kind": "recycle",
+          "label": "E-waste collection centres near you",
+          "url": "https://www.google.com/maps/search/?api=1&query=e-waste%20collection%20centre",
+          "from_template": true
+        }
+      },
+      {
+        "part": "thermal_fuse",
+        "route": "licensed_recovery",
+        "where": "registered e-waste collection centre or licensed recovery facility",
+        "link": {
+          "kind": "recycle",
+          "label": "E-waste collection centres near you",
+          "url": "https://www.google.com/maps/search/?api=1&query=e-waste%20collection%20centre",
+          "from_template": true
+        }
+      },
+      {
+        "part": "power_cord",
+        "route": "licensed_recovery",
+        "where": "registered e-waste collection centre or licensed recovery facility",
+        "link": {
+          "kind": "recycle",
+          "label": "E-waste collection centres near you",
+          "url": "https://www.google.com/maps/search/?api=1&query=e-waste%20collection%20centre",
+          "from_template": true
+        }
+      }
+    ],
+    "leftover": [
+      {
+        "part": "base",
+        "route": "plastic",
+        "where": "plastic recycler"
+      },
+      {
+        "part": "stand_pole",
+        "route": "metal",
+        "where": "scrap metal buyer (kedai besi buruk)"
+      },
+      {
+        "part": "motor_housing",
+        "route": "plastic",
+        "where": "plastic recycler"
+      },
+      {
+        "part": "oscillation_gearbox",
+        "route": "plastic",
+        "where": "plastic recycler"
+      },
+      {
+        "part": "rear_guard",
+        "route": "metal",
+        "where": "scrap metal buyer (kedai besi buruk)"
+      },
+      {
+        "part": "blade",
+        "route": "plastic",
+        "where": "plastic recycler"
+      },
+      {
+        "part": "blade_nut",
+        "route": "plastic",
+        "where": "plastic recycler"
+      }
+    ],
+    "safety_warnings": [],
+    "caption": "Guidance only. Your result will look rougher than any picture of it."
+  },
+  "inventory": {
+    "materials": [
+      "plastic bottle",
+      "plastic jar",
+      "cardboard",
+      "tin can",
+      "glass jar",
+      "old cloth",
+      "string",
+      "ice-cream sticks or chopsticks",
+      "newspaper"
+    ],
+    "tools": [
+      "scissors",
+      "cutter",
+      "hot glue gun",
+      "screwdriver",
+      "sandpaper",
+      "marker",
+      "soldering iron"
+    ]
+  },
+  "image": {
+    "state": "unavailable",
+    "message": "No image service is set up (IMAGE_MODEL is empty). The design is still saved.",
+    "prompt": "One handmade upcycled object: a double hanging planter, hanging from a hook. Its use: holds two small plants.\nMade only from: the front guard of an old standing fan (metal), about 42 cm wide, 42 cm tall, 8 cm deep; 2 x plastic jar; 5 x string.\nPut together like this: plastic jar joined to front guard with string tied through the guard wires; string joined to front guard with knots at 3 points on the rim.\nStyle: realistic photo of a home-made object, rough handmade finish with visible cuts and knots, true to the sizes given, plain light background, soft daylight, the whole object in view.\nDo not show: motors, power cords, plugs, electrical wiring, switches, circuit boards, lamps or bulbs, text, logos, people or hands.",
+    "attempts": 1
+  },
+  "revision": null,
+  "sketch_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 294\" font-family=\"sans-serif\" fill=\"currentColor\"><text x=\"20\" y=\"20\" font-size=\"14\">Double hanging planter (sketch drawn from the design, not to scale)</text><rect x=\"20\" y=\"64\" width=\"126\" height=\"126\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"20\" y=\"210\" font-size=\"12\">guard</text><text x=\"20\" y=\"225\" font-size=\"10\" opacity=\"0.7\">front guard</text><rect x=\"170\" y=\"160\" width=\"30\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"170\" y=\"210\" font-size=\"12\">pot</text><text x=\"170\" y=\"225\" font-size=\"10\" opacity=\"0.7\">plastic jar</text><rect x=\"224\" y=\"160\" width=\"30\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"224\" y=\"210\" font-size=\"12\">hanger</text><text x=\"224\" y=\"225\" font-size=\"10\" opacity=\"0.7\">string</text><text x=\"20\" y=\"250\" font-size=\"11\">pot joined to guard (string tied through the guard wires)</text><text x=\"20\" y=\"266\" font-size=\"11\">hanger joined to guard (knots at 3 points on the rim)</text></svg>",
+  "history": [
+    {
+      "version": 1,
+      "change": null,
+      "summary": null,
+      "image_state": "unavailable",
+      "has_image": false
+    }
+  ],
+  "revisions_left": 8,
+  "services": {
+    "image": false,
+    "ai": "mock"
+  },
+  "trace": [
+    {
+      "n": 1,
+      "tool": "check_design",
+      "result": "passed (checked by the upcycle agent when stored)",
+      "ms": 0
+    },
+    {
+      "n": 2,
+      "tool": "build_prompt",
+      "result": "built from the checked design JSON",
+      "ms": 0
+    },
+    {
+      "n": 3,
+      "tool": "make_image",
+      "result": "unavailable: No image service is set up (IMAGE_MODEL is empty). The design is still saved.",
+      "ms": 0
+    }
+  ]
+}

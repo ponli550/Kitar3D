@@ -1,18 +1,30 @@
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/600.css";
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--k-bg); color: var(--k-text); font-family: var(--k-font); font-size: var(--k-text-md); line-height: 1.5; }
-a { color: var(--k-accent); }
-:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+body { margin: 0; background: var(--k-bg); color: var(--k-text); font-family: var(--k-font); font-size: var(--k-text-md); line-height: 1.45; }
+a { color: var(--k-text); text-decoration-thickness: var(--k-rule-heavy); text-decoration-color: var(--k-accent); text-underline-offset: 3px; }
+:focus-visible { outline: var(--k-rule-heavy) solid var(--k-text); outline-offset: 2px; box-shadow: 0 0 0 6px var(--k-accent); }
 
-.k-card { background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-radius); padding: var(--k-space-4); }
-.k-title { margin: 0; font-size: var(--k-text-lg); font-weight: 700; }
+/* A form sheet: ink border, no shadow, no rounding. */
+.k-card { background: var(--k-surface); border: var(--k-rule) solid var(--k-line); padding: var(--k-space-4); }
+/* Headings read like the title bar of a printed form. */
+.k-title { margin: 0; font-family: var(--k-font-display); font-size: var(--k-text-lg); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; }
 .k-muted { color: var(--k-muted); font-size: var(--k-text-sm); }
-.k-tag { display: inline-block; padding: 0 var(--k-space-2); border: 1px solid var(--k-line); border-radius: 999px; font-size: var(--k-text-xs); color: var(--k-muted); }
-.k-tag--warning { border-color: var(--k-warning); color: var(--k-warning); }
-.k-tag--danger { border-color: var(--k-danger); color: var(--k-danger); }
-.k-button { font: inherit; font-weight: 600; padding: var(--k-space-2) var(--k-space-4); border-radius: var(--k-radius-sm); border: 1px solid var(--k-accent); background: var(--k-accent); color: var(--k-accent-ink); cursor: pointer; transition: opacity var(--k-fast) var(--k-ease); }
-.k-button:disabled { opacity: 0.45; cursor: not-allowed; }
+/* A tag is a small printed label, not a pill. */
+.k-tag { display: inline-block; padding: 0 var(--k-space-1); border: var(--k-rule) solid var(--k-line-soft); font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); }
+.k-tag--warning { border-color: var(--k-warning); color: var(--k-warning); background: var(--k-warning-bg); }
+.k-tag--danger { border-color: var(--k-danger); color: var(--k-danger); background: var(--k-danger-bg); }
+.k-button { font-family: var(--k-font-display); font-size: var(--k-text-md); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: var(--k-space-2) var(--k-space-5); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-accent); color: var(--k-accent-ink); cursor: pointer; box-shadow: 3px 3px 0 var(--k-line); transition: transform var(--k-fast) var(--k-ease), box-shadow var(--k-fast) var(--k-ease); }
+.k-button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+.k-button:disabled { background: var(--k-surface-2); color: var(--k-muted); border-color: var(--k-line-soft); box-shadow: none; cursor: not-allowed; }
+/* A rubber stamp: used for the simulation banner and other verdicts that must not be missed. */
+.k-stamp { display: inline-block; padding: var(--k-space-1) var(--k-space-3); border: 3px double currentColor; font-family: var(--k-font-display); font-weight: 700; font-size: var(--k-text-md); text-transform: uppercase; letter-spacing: 0.08em; transform: rotate(-1.5deg); }
 .k-stack { display: grid; gap: var(--k-space-3); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

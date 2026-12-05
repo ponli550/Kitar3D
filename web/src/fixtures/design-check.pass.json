@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "reasons": [],
+  "warnings": [],
+  "log": [
+    {
+      "rule": "valid_design",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "owned_items_only",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "no_electrical_parts",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "no_opening_sealed_parts",
+      "decision": "approve",
+      "reason": "ok"
+    }
+  ]
+}

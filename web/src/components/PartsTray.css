@@ -1,6 +1,8 @@
 .k-tray { display: grid; gap: var(--k-space-3); }
-.k-tray__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--k-space-2); }
-.k-tray__part { display: grid; gap: var(--k-space-1); padding: var(--k-space-3); background: var(--k-surface-2); border: 1px solid var(--k-line); border-radius: var(--k-radius-sm); }
-.k-tray__name { font-weight: 600; text-transform: capitalize; }
-.k-tray__meta { font-size: var(--k-text-sm); color: var(--k-muted); }
+/* Parts are numbered like the callouts of an exploded diagram in a service manual. */
+.k-tray__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); counter-reset: part; border-top: var(--k-rule) solid var(--k-line); border-left: var(--k-rule) solid var(--k-line); }
+.k-tray__part { counter-increment: part; position: relative; display: grid; gap: var(--k-space-1); align-content: start; padding: var(--k-space-3) var(--k-space-3) var(--k-space-3) calc(var(--k-space-6) + var(--k-space-4)); border-right: var(--k-rule) solid var(--k-line); border-bottom: var(--k-rule) solid var(--k-line); }
+.k-tray__part::before { content: counter(part, decimal-leading-zero); position: absolute; left: var(--k-space-3); top: var(--k-space-3); width: var(--k-space-6); height: var(--k-space-6); display: grid; place-items: center; border: var(--k-rule) solid var(--k-line); border-radius: 50%; font-family: var(--k-font-num); font-size: var(--k-text-xs); font-weight: 600; background: var(--k-surface); }
+.k-tray__name { font-family: var(--k-font-display); font-size: var(--k-text-lg); font-weight: 600; text-transform: uppercase; line-height: 1.1; }
+.k-tray__meta { font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); }
 .k-tray__flags { display: flex; flex-wrap: wrap; gap: var(--k-space-1); }

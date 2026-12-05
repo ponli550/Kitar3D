@@ -1,0 +1,32 @@
+[
+  {
+    "id": "desktop-pc",
+    "category": "desktop pc",
+    "is_category_template": true
+  },
+  {
+    "id": "laptop",
+    "category": "laptop",
+    "is_category_template": true
+  },
+  {
+    "id": "microwave-oven",
+    "category": "microwave oven",
+    "is_category_template": true
+  },
+  {
+    "id": "office-printer",
+    "category": "printer",
+    "is_category_template": true
+  },
+  {
+    "id": "smartphone",
+    "category": "smartphone",
+    "is_category_template": true
+  },
+  {
+    "id": "standing-fan",
+    "category": "standing fan",
+    "is_category_template": true
+  }
+]

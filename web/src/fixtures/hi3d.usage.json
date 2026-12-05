@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "at": "2026-12-05T21:57:41.824Z",
+      "via": "connector",
+      "kind": "image",
+      "task_id": "c3a0d6e4eb6e4605b236004ca22e8338",
+      "credits": 4,
+      "model": "Nano-Banana 2",
+      "input": "Picture prompt built by code from the checked design of the hanging planter (upcycle agent, revision 0)",
+      "output": "web/public/hi3d/planter-concept.png",
+      "approved_by": "project owner",
+      "product": "hanging-planter"
+    },
+    {
+      "at": "2026-12-05T22:22:15.110Z",
+      "via": "connector",
+      "kind": "generate",
+      "task_id": "284aa4cacd524f3998f6880df477c647",
+      "credits": 45,
+      "model": "v3.0 quality, texture, PBR, GLB",
+      "input": "Concept picture from job c3a0d6e4eb6e4605b236004ca22e8338",
+      "output": "web/public/hi3d/planter.glb (copy for the web: 150,000 of 1,988,330 triangles, textures 2048 and 1024 px, 4.7 MB; full 48 MB GLB not stored)",
+      "model_page": "https://www.hi3d.ai/3d-model/284aa4cacd524f3998f6880df477c647",
+      "approved_by": "project owner",
+      "product": "hanging-planter"
+    }
+  ],
+  "totals": {
+    "jobs": 2,
+    "credits": 49
+  }
+}

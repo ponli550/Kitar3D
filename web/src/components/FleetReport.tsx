@@ -33,7 +33,7 @@ export function FleetReport({ report }: { report: FleetData }) {
         <div className="k-card"><h3 className="k-fleet__h">Licensed recovery</h3><p className="k-fleet__big">{n(t.recovery.co2e_avoided_min_kg)}–{n(t.recovery.co2e_avoided_max_kg)} kg CO2e</p><p className="k-muted">avoided if everything is recovered. {n(t.recovery.mass_without_factor_kg)} kg not counted.</p></div>
       </div>
       <div className="k-fleet__whatif">
-        <p className="k-fleet__banner">Simulation · not recommended</p>
+        <p className="k-fleet__banner k-stamp">Simulation · not recommended</p>
         <p>Burned in a plant: {n(t.what_if_burn.co2_kg)} kg CO2 released, {n(t.what_if_burn.energy_kwh)} kWh made, replacing {n(t.what_if_burn.grid_credit_kg)} kg CO2e of grid electricity. Circuit boards burned in the open: {n(t.what_if_burn.open_burn_dioxin_ng_teq)} ng TEQ of dioxins. {n(t.what_if_burn.mass_without_factor_kg)} kg not counted.</p>
       </div>
       <table className="k-fleet__table">

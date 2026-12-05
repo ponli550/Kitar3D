@@ -8,6 +8,8 @@ import { playwright } from '@vitest/browser-playwright';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // The backend runs on its own port; the page calls /api and Vite passes it on.
+  server: { proxy: { '/api': process.env.KITAR3D_API ?? 'http://localhost:8787' } },
   test: {
     projects: [
       {

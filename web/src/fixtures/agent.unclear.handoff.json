@@ -1,0 +1,166 @@
+{
+  "agent_id": "f61b4a48-e142-4343-9c2e-77c17b220727",
+  "session_id": "739b8ef6-436c-4b1e-a74e-b3840a2dd31b",
+  "status": "handoff",
+  "mode": "mock",
+  "steps_used": 3,
+  "max_steps": 8,
+  "waiting_for": null,
+  "question": null,
+  "part": null,
+  "item": {
+    "category": "standing fan",
+    "brand": null,
+    "model": null,
+    "confidence": 0.9,
+    "visible_damage": [],
+    "notes": "Mock: recognised from the text, the photo was not read.",
+    "source": "mock"
+  },
+  "model_id": "standing-fan",
+  "trace": [
+    {
+      "n": 1,
+      "tool": "identify_appliance",
+      "why": "Find out what the item is first.",
+      "input": {},
+      "result": {
+        "category": "standing fan",
+        "brand": null,
+        "model": null,
+        "confidence": 0.9,
+        "visible_damage": [],
+        "model_id": "standing-fan",
+        "faults": [
+          {
+            "id": "capacitor_failed",
+            "part": "capacitor",
+            "description": "Motor hums but the blade does not spin, or it only starts with a push."
+          },
+          {
+            "id": "thermal_fuse_blown",
+            "part": "thermal_fuse",
+            "description": "Completely dead: no hum, no light, no movement."
+          },
+          {
+            "id": "switch_faulty",
+            "part": "switch_panel",
+            "description": "Some speeds work and others do not, or buttons do not stay down."
+          },
+          {
+            "id": "gearbox_worn",
+            "part": "oscillation_gearbox",
+            "description": "Fan spins but does not swing left and right, or clicks while swinging."
+          },
+          {
+            "id": "motor_coil_burnt",
+            "part": "motor",
+            "description": "Burning smell, motor very hot, or the fuse blows again after replacement."
+          },
+          {
+            "id": "blade_damaged",
+            "part": "blade",
+            "description": "Shaking, wobbling or a rattling noise."
+          }
+        ],
+        "parts": [
+          "base",
+          "stand_pole",
+          "switch_panel",
+          "motor_housing",
+          "motor",
+          "capacitor",
+          "thermal_fuse",
+          "oscillation_gearbox",
+          "rear_guard",
+          "front_guard",
+          "blade",
+          "blade_nut",
+          "power_cord"
+        ],
+        "note": null
+      },
+      "model_change": [],
+      "rule_decisions": [],
+      "ms": 0
+    },
+    {
+      "n": 2,
+      "tool": "ask_user",
+      "why": "The symptom does not match a known fault yet.",
+      "input": {
+        "question": "What happens when you switch it on? For example: no sound at all, a hum, a smell, or shaking."
+      },
+      "result": {
+        "answer": "tak tahu"
+      },
+      "model_change": [],
+      "rule_decisions": [],
+      "ms": 0
+    },
+    {
+      "n": 3,
+      "tool": "handoff",
+      "why": "The answers did not match a known fault.",
+      "input": {
+        "reason": "The symptom did not match a known fault."
+      },
+      "result": {
+        "job_card": {
+          "category": "standing fan",
+          "brand": null,
+          "model": null,
+          "model_id": "standing-fan",
+          "symptom": "kipas berdiri rosak",
+          "answers": [
+            {
+              "question": "What happens when you switch it on? For example: no sound at all, a hum, a smell, or shaking.",
+              "answer": "tak tahu"
+            }
+          ],
+          "part_checks": [],
+          "tools_used": [
+            "identify_appliance",
+            "ask_user",
+            "handoff"
+          ],
+          "steps_used": 3,
+          "reason": "The symptom did not match a known fault."
+        }
+      },
+      "model_change": [],
+      "rule_decisions": [],
+      "ms": 0
+    }
+  ],
+  "decision": null,
+  "suggestion": null,
+  "hook_log": null,
+  "model": null,
+  "worth": null,
+  "handover": null,
+  "job_card": {
+    "category": "standing fan",
+    "brand": null,
+    "model": null,
+    "model_id": "standing-fan",
+    "symptom": "kipas berdiri rosak",
+    "answers": [
+      {
+        "question": "What happens when you switch it on? For example: no sound at all, a hum, a smell, or shaking.",
+        "answer": "tak tahu"
+      }
+    ],
+    "part_checks": [],
+    "tools_used": [
+      "identify_appliance",
+      "ask_user",
+      "handoff"
+    ],
+    "steps_used": 3,
+    "reason": "The symptom did not match a known fault."
+  },
+  "face": {
+    "mood": "thinking"
+  }
+}

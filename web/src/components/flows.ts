@@ -37,3 +37,51 @@ export const upcycleFlow: FlowNode[][] = [
 /** Marks nodes by id; everything not named keeps its state. */
 export const withStates = (rows: FlowNode[][], states: Record<string, FlowState>, results: Record<string, string> = {}): FlowNode[][] =>
   rows.map(r => r.map(n => ({ ...n, state: states[n.id] ?? n.state, result: results[n.id] ?? n.result })));
+
+type RunLike = { status: string; waiting_for: string | null; decision: string | null; item: { category: string | null } | null;
+  worth: { tier: string; headline: string } | null; handover: unknown; job_card: unknown };
+
+/** Marks the diagnosis diagram from one agent response. Every state is read from the response; nothing is assumed. */
+export function diagnosisRows(run: RunLike | null, busy = false): FlowNode[][] {
+  if (!run) return withStates(diagnosisFlow, busy ? { input: 'done', diagnosis: 'running' } : {});
+  const s: Record<string, FlowState> = { input: 'done' };
+  const r: Record<string, string> = {};
+  if (run.item?.category) r.input = `Item: ${run.item.category}`;
+  const asking = run.status === 'waiting_user' && run.waiting_for !== 'unplugged';
+  s.diagnosis = busy || asking ? 'running' : 'done';
+  if (run.job_card) Object.assign(s, { rules: 'skipped', diy: 'skipped', shop: 'skipped', 'not-worth': 'skipped', teardown: 'skipped', 'job-card': 'done', upcycle: 'skipped' });
+  if (run.worth) {
+    s.rules = 'done'; r.rules = run.worth.headline;
+    const tier = run.worth.tier;
+    s.diy = tier === 'diy_repair' ? 'done' : 'skipped';
+    s.shop = tier === 'shop_repair' ? 'done' : 'skipped';
+    s['not-worth'] = tier === 'not_worth_fixing' ? 'done' : 'skipped';
+    s.teardown = tier !== 'diy_repair' ? 'skipped' : run.decision === 'approve' ? 'done' : 'running';
+    if (s.teardown === 'done') r.teardown = 'Steps are shown as text with a parts schematic. No 3D model exists yet.';
+    s['job-card'] = tier === 'shop_repair' ? 'done' : 'skipped';
+    s.upcycle = run.handover ? 'running' : 'skipped';
+  }
+  return withStates(diagnosisFlow, s, r);
+}
+
+export type UpcycleStage = 'inventory' | 'questions' | 'design' | 'refused' | 'concept' | 'approved';
+const BEFORE: Record<string, FlowState> = { 'not-worth': 'done', electrical: 'done', safe: 'done' };
+/** Marks the upcycling diagram. The check and the picture are marked done only when the backend said so. */
+export function upcycleRows(stage: UpcycleStage, facts: { checked?: boolean; imageState?: string; imageMessage?: string; hi3d?: 'none' | 'running' | 'done' | 'failed' } = {}): FlowNode[][] {
+  const s: Record<string, FlowState> = { ...BEFORE, inventory: stage === 'inventory' ? 'running' : 'done' };
+  const r: Record<string, string> = {};
+  if (stage === 'questions') s.agent = 'running';
+  if (['design', 'refused', 'concept', 'approved'].includes(stage)) { s.agent = 'done'; s.check = stage === 'refused' ? 'denied' : facts.checked ? 'done' : 'running'; }
+  if (stage === 'refused') Object.assign(s, { concept: 'skipped', review: 'skipped', hi3d: 'skipped', steps: 'skipped' });
+  if (stage === 'concept' || stage === 'approved') {
+    s.concept = facts.imageState === 'ready' ? 'done' : 'denied';
+    if (facts.imageState !== 'ready' && facts.imageMessage) r.concept = facts.imageMessage;
+    s.review = stage === 'approved' ? 'done' : 'running';
+  }
+  if (stage === 'approved') {
+    s.steps = 'done';
+    s.hi3d = facts.hi3d === 'done' ? 'done' : facts.hi3d === 'running' ? 'running' : facts.hi3d === 'failed' ? 'denied' : 'idle';
+    if (s.hi3d === 'idle') r.hi3d = 'Waiting for your decision. No Hi3D job has been run.';
+  }
+  return withStates(upcycleFlow, s, r);
+}

@@ -1,0 +1,33 @@
+{
+  "ok": false,
+  "reasons": [
+    {
+      "rule": "no_electrical_parts",
+      "item": "motor",
+      "reason": "\"motor\" (piece spin) is an electrical part. Electrical parts are never upcycled; they go to a scrap buyer or an e-waste collection centre."
+    }
+  ],
+  "warnings": [],
+  "log": [
+    {
+      "rule": "valid_design",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "owned_items_only",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "no_electrical_parts",
+      "decision": "reject",
+      "reason": "\"motor\" (piece spin) is an electrical part. Electrical parts are never upcycled; they go to a scrap buyer or an e-waste collection centre."
+    },
+    {
+      "rule": "no_opening_sealed_parts",
+      "decision": "approve",
+      "reason": "ok"
+    }
+  ]
+}

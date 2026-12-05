@@ -34,3 +34,20 @@ pnpm fixtures                       # refresh src/fixtures from the backend
 ## Not built
 
 Photo upload, the agent's questions, the verdict by repair cost against new price, the upcycling design, the concept image, the Hi3D approval and the 3D view. The backend does not produce data for most of these yet, so they have no stories.
+
+## Running the page
+
+```sh
+node ../backend/src/server.js   # backend on :8787 (stand-in AI without ILMU_API_KEY)
+pnpm dev                        # the page; /api is passed on to the backend
+```
+
+Set `KITAR3D_API` to point the page at a backend on another port.
+
+- `src/api.ts` is the only file that calls the backend. `src/App.tsx` holds all state.
+- `src/pages/*` are props-only views, each with stories built from captured responses.
+- The "One item" page needs `/api/agent/*` (branch `feat/agent-loop-and-repair-worth`); the upcycle studio
+  needs `/api/upcycle/*`, `/api/design/check` and `/api/concept` (branch `upcycle-agents`). On a backend
+  without them the page says which part is missing instead of failing silently.
+- Fixtures from those branches: `BACKEND_DIR=<checkout>/backend pnpm fixtures` captures only what that
+  checkout adds.

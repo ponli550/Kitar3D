@@ -1,7 +1,8 @@
-.k-whatif { display: grid; gap: var(--k-space-3); padding: var(--k-space-4); border: 1px dashed var(--k-danger); border-radius: var(--k-radius); background: var(--k-surface); }
-.k-whatif__banner { margin: 0; justify-self: start; padding: var(--k-space-1) var(--k-space-3); border-radius: var(--k-radius-sm); background: var(--k-danger-bg); color: var(--k-danger); font-size: var(--k-text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+/* Set apart from every recommended option: dashed red border and a stamp. */
+.k-whatif { display: grid; gap: var(--k-space-3); padding: var(--k-space-4); border: var(--k-rule-heavy) dashed var(--k-danger); background: var(--k-surface); }
+.k-whatif__banner { margin: 0; justify-self: start; color: var(--k-danger); background: var(--k-danger-bg); }
 .k-whatif__figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--k-space-2); }
-.k-whatif__sub { margin: 0; font-size: var(--k-text-md); }
+.k-whatif__sub { margin: 0; font-family: var(--k-font-display); font-size: var(--k-text-lg); text-transform: uppercase; }
 .k-whatif__hazards { margin: 0; padding-left: var(--k-space-4); display: grid; gap: var(--k-space-2); font-size: var(--k-text-sm); }
 .k-whatif__hazards strong { text-transform: capitalize; color: var(--k-warning); }
 .k-whatif__note { margin: 0; font-size: var(--k-text-sm); }

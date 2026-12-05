@@ -1,0 +1,23 @@
+{
+  "materials": [
+    "plastic bottle",
+    "plastic jar",
+    "cardboard",
+    "tin can",
+    "glass jar",
+    "old cloth",
+    "string",
+    "ice-cream sticks or chopsticks",
+    "newspaper"
+  ],
+  "tools": [
+    "scissors",
+    "cutter",
+    "hot glue gun",
+    "screwdriver",
+    "sandpaper",
+    "marker",
+    "soldering iron"
+  ],
+  "note": "Tick what you have and add your own. Hands are always available."
+}
