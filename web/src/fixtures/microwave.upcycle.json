@@ -1,0 +1,928 @@
+{
+  "overview": {
+    "total_mass_kg": 10.599,
+    "parts_without_mass": [
+      "high_voltage_capacitor",
+      "magnetron",
+      "transformer"
+    ],
+    "mass_source": [
+      "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)"
+    ],
+    "mass_check": "Steel, copper, aluminium and ferrite rows re-read by the team; the other rows were read by a research agent only.",
+    "options": [
+      {
+        "option": "sell_parts",
+        "label": "Sell the parts",
+        "allocation": [
+          {
+            "part": "high_voltage_capacitor",
+            "material": "mixed",
+            "mass_kg": 0,
+            "weighed": false,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "magnetron",
+            "material": "mixed",
+            "mass_kg": 0,
+            "weighed": false,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "transformer",
+            "material": "mixed",
+            "mass_kg": 0,
+            "weighed": false,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "steel",
+            "material": "steel",
+            "mass_kg": 7.04,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "metal"
+          },
+          {
+            "part": "copper",
+            "material": "copper",
+            "mass_kg": 0.645,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "metal"
+          },
+          {
+            "part": "aluminium",
+            "material": "aluminium",
+            "mass_kg": 0.618,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "metal"
+          },
+          {
+            "part": "ferrite_magnets",
+            "material": "mixed",
+            "mass_kg": 0.28,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "brass_and_other_metals",
+            "material": "mixed",
+            "mass_kg": 0.024,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "plastic_abs",
+            "material": "ABS",
+            "mass_kg": 0.241,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_pbt",
+            "material": "PBT",
+            "mass_kg": 0.167,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_pvc",
+            "material": "PVC",
+            "mass_kg": 0.162,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_pp",
+            "material": "PP",
+            "mass_kg": 0.141,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_other",
+            "material": "plastic",
+            "mass_kg": 0.075,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "glass",
+            "material": "glass",
+            "mass_kg": 1.139,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "glass"
+          },
+          {
+            "part": "ceramics",
+            "material": "mixed",
+            "mass_kg": 0.067,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          }
+        ],
+        "numbers": [
+          {
+            "id": "kept_in_use_kg",
+            "label": "Kept in use",
+            "value": 0,
+            "unit": "kg",
+            "estimated": true,
+            "source": "Part masses in the device file"
+          },
+          {
+            "id": "to_recovery_kg",
+            "label": "Sent to licensed recovery",
+            "value": 10.599,
+            "unit": "kg",
+            "estimated": true,
+            "source": "Part masses in the device file"
+          },
+          {
+            "id": "resale_rm_min",
+            "label": "Money back from parts, low",
+            "value": null,
+            "unit": "RM",
+            "estimated": true,
+            "source": "No sourced figure entered yet"
+          },
+          {
+            "id": "resale_rm_max",
+            "label": "Money back from parts, high",
+            "value": null,
+            "unit": "RM",
+            "estimated": true,
+            "source": "No sourced figure entered yet"
+          },
+          {
+            "id": "parts_without_price",
+            "label": "Sellable parts with no price found",
+            "value": 0,
+            "unit": "parts",
+            "estimated": false,
+            "source": "Device file"
+          },
+          {
+            "id": "recovery_co2e_avoided_min",
+            "label": "CO2e avoided by recovering materials, low",
+            "value": 19.5,
+            "unit": "kg CO2e",
+            "estimated": true,
+            "source": "Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, aluminium ingot 7.20. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 1-4, glass 0.28. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Container glass; display panels are a separate row with no figure."
+          },
+          {
+            "id": "recovery_co2e_avoided_max",
+            "label": "CO2e avoided by recovering materials, high",
+            "value": 23.4,
+            "unit": "kg CO2e",
+            "estimated": true,
+            "source": "Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, aluminium ingot 7.20. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 1-4, glass 0.28. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Container glass; display panels are a separate row with no figure."
+          },
+          {
+            "id": "recovery_mass_without_factor_kg",
+            "label": "Recovered mass not counted (no factor yet)",
+            "value": 0.533,
+            "unit": "kg",
+            "estimated": true,
+            "source": "Factors table"
+          }
+        ]
+      },
+      {
+        "option": "upcycle",
+        "label": "Upcycle",
+        "recipes": [],
+        "allocation": [
+          {
+            "part": "high_voltage_capacitor",
+            "material": "mixed",
+            "mass_kg": 0,
+            "weighed": false,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "magnetron",
+            "material": "mixed",
+            "mass_kg": 0,
+            "weighed": false,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "transformer",
+            "material": "mixed",
+            "mass_kg": 0,
+            "weighed": false,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "steel",
+            "material": "steel",
+            "mass_kg": 7.04,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "metal"
+          },
+          {
+            "part": "copper",
+            "material": "copper",
+            "mass_kg": 0.645,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "metal"
+          },
+          {
+            "part": "aluminium",
+            "material": "aluminium",
+            "mass_kg": 0.618,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "metal"
+          },
+          {
+            "part": "ferrite_magnets",
+            "material": "mixed",
+            "mass_kg": 0.28,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "brass_and_other_metals",
+            "material": "mixed",
+            "mass_kg": 0.024,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          },
+          {
+            "part": "plastic_abs",
+            "material": "ABS",
+            "mass_kg": 0.241,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_pbt",
+            "material": "PBT",
+            "mass_kg": 0.167,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_pvc",
+            "material": "PVC",
+            "mass_kg": 0.162,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_pp",
+            "material": "PP",
+            "mass_kg": 0.141,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "plastic_other",
+            "material": "plastic",
+            "mass_kg": 0.075,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "plastic"
+          },
+          {
+            "part": "glass",
+            "material": "glass",
+            "mass_kg": 1.139,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "glass"
+          },
+          {
+            "part": "ceramics",
+            "material": "mixed",
+            "mass_kg": 0.067,
+            "weighed": true,
+            "destination": "licensed_recovery",
+            "stream": "mixed"
+          }
+        ],
+        "numbers": [
+          {
+            "id": "kept_in_use_kg",
+            "label": "Kept in use",
+            "value": 0,
+            "unit": "kg",
+            "estimated": true,
+            "source": "Part masses in the device file"
+          },
+          {
+            "id": "to_recovery_kg",
+            "label": "Sent to licensed recovery",
+            "value": 10.599,
+            "unit": "kg",
+            "estimated": true,
+            "source": "Part masses in the device file"
+          },
+          {
+            "id": "recovery_co2e_avoided_min",
+            "label": "CO2e avoided by recovering materials, low",
+            "value": 19.5,
+            "unit": "kg CO2e",
+            "estimated": true,
+            "source": "Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, aluminium ingot 7.20. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 1-4, glass 0.28. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Container glass; display panels are a separate row with no figure."
+          },
+          {
+            "id": "recovery_co2e_avoided_max",
+            "label": "CO2e avoided by recovering materials, high",
+            "value": 23.4,
+            "unit": "kg CO2e",
+            "estimated": true,
+            "source": "Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, aluminium ingot 7.20. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 1-4, glass 0.28. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Container glass; display panels are a separate row with no figure."
+          },
+          {
+            "id": "recovery_mass_without_factor_kg",
+            "label": "Recovered mass not counted (no factor yet)",
+            "value": 0.533,
+            "unit": "kg",
+            "estimated": true,
+            "source": "Factors table"
+          }
+        ]
+      }
+    ],
+    "comparison_note": "Do not rank the options by CO2e. A part kept in use has no carbon figure here: no published per-kg figure for reused parts was found, so only material recovery is credited.",
+    "leftover_route": "licensed_recovery",
+    "what_if": {
+      "simulation_only": true,
+      "recommended": false,
+      "burn": [
+        {
+          "id": "burn_energy_kwh",
+          "label": "Electricity from burning the plastic",
+          "value": 1.4,
+          "unit": "kWh",
+          "estimated": true,
+          "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: derived by the team: measured carbon content 86.2% (same table) x 44/12, full oxidation. No published ABS factor was found.; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (ABS value used as a stand-in for unspecified device plastics). Stack CO2: IPCC 2006 Guidelines Vol. 5, Table 2.4: plastics 75% carbon, 100% fossil (https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf) x 44/12.; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (PVC granulate). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (38% carbon).; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (86% carbon, 98% oxidised)."
+        },
+        {
+          "id": "burn_run_hours",
+          "label": "Hours that would run this appliance",
+          "value": null,
+          "unit": "hours",
+          "estimated": true,
+          "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: derived by the team: measured carbon content 86.2% (same table) x 44/12, full oxidation. No published ABS factor was found.; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (ABS value used as a stand-in for unspecified device plastics). Stack CO2: IPCC 2006 Guidelines Vol. 5, Table 2.4: plastics 75% carbon, 100% fossil (https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf) x 44/12.; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (PVC granulate). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (38% carbon).; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (86% carbon, 98% oxidised)."
+        },
+        {
+          "id": "burn_co2_kg",
+          "label": "CO2 released by burning it",
+          "value": 2.1,
+          "unit": "kg CO2",
+          "estimated": true,
+          "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: derived by the team: measured carbon content 86.2% (same table) x 44/12, full oxidation. No published ABS factor was found.; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (ABS value used as a stand-in for unspecified device plastics). Stack CO2: IPCC 2006 Guidelines Vol. 5, Table 2.4: plastics 75% carbon, 100% fossil (https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf) x 44/12.; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (PVC granulate). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (38% carbon).; Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186). Stack CO2: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-17 (86% carbon, 98% oxidised)."
+        },
+        {
+          "id": "burnable_plastic_kg",
+          "label": "Plastic that could be burned",
+          "value": 0.79,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Part masses in the model file"
+        },
+        {
+          "id": "flame_retardant_plastic_kg",
+          "label": "Flame-retardant plastic left out (must not be burned)",
+          "value": 0,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Part markings in the model file"
+        },
+        {
+          "id": "burn_mass_without_factor_kg",
+          "label": "Mass not counted (no burn factor yet)",
+          "value": 0.371,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Factors table"
+        },
+        {
+          "id": "burn_grid_credit_kg",
+          "label": "CO2e of grid electricity that burning would replace",
+          "value": 1,
+          "unit": "kg CO2e",
+          "estimated": true,
+          "source": "Suruhanjaya Tenaga, Grid Emission Factor (GEF) in Malaysia 2022-2024, provisional (https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-)"
+        }
+      ],
+      "hazards": [
+        {
+          "hazard": "high_voltage",
+          "parts": [
+            "high_voltage_capacitor",
+            "transformer"
+          ],
+          "text": "Holds a dangerous charge after unplugging. Do not open."
+        },
+        {
+          "hazard": "beryllium",
+          "parts": [
+            "magnetron"
+          ],
+          "text": "Beryllium oxide ceramic: toxic dust if broken."
+        }
+      ],
+      "legal": {
+        "landfill": "E-waste is a scheduled waste (code SW110) in Malaysia. It may not be put in a landfill; it must go to a registered collection centre or a licensed recovery facility.",
+        "burn": "Burning e-waste is not a disposal method this tool recommends. Shown as a simulation only.",
+        "source": "Environmental Quality (Scheduled Wastes) Regulations 2005; Department of Environment guidance",
+        "verified": "SW110 classification read in a municipal council leaflet (MBSP, Feb 2024), not a DOE page. Open-burning penalty not confirmed.",
+        "government": {
+          "document": "Tatacara Pengurusan Aset Alih Kerajaan: Pelupusan (AM 2.7), Perbendaharaan Malaysia",
+          "url": "https://ppp.treasury.gov.my/loadpdf/pindaan/0e561b3c-b974-4f31-8fb4-14552ff91072",
+          "read": "Text extracted from the official PDF by the team on 2026-12-05. The PDF prints no date and is not consolidated with the amendment letter of 15 May 2025.",
+          "e_waste": {
+            "para": "13.1",
+            "text": "Aset Alih yang dikategorikan sebagai e-waste di bawah Jadual Pertama, Peraturan-Peraturan Kualiti Alam Sekeliling (Buangan Terjadual) 2005, hendaklah dikendalikan dan dilupuskan mengikut Peraturan-Peraturan ... yang berkuat kuasa."
+          },
+          "scrap_sale": {
+            "para": "14.1",
+            "text": "Kaedah pelupusan secara jualan sisa dilaksanakan bagi Aset Alih selain daripada Buangan Terjadual dan Sisa Pepejal."
+          },
+          "spare_parts": {
+            "para": "20.2.3",
+            "text": "Bahan-bahan yang boleh digunakan sebagai alat ganti hendaklah ditanggalkan atau dikeluarkan terlebih dahulu untuk kegunaan akan datang"
+          },
+          "gift": {
+            "para": "18.1",
+            "text": "Aset Alih tidak ekonomi diperbaiki tetapi boleh diguna sebagai bahan latihan dan pameran."
+          },
+          "destroy": {
+            "para": "20.1",
+            "text": "Kaedah pemusnahan hendaklah menjadi pilihan terakhir ... dengan cara berikut:- 20.1.1 Ditanam 20.1.2 Dibakar 20.1.3 Dibuang 20.1.4 Ditenggelam 20.1.5 Diletup/ diledak/ dilebur"
+          },
+          "deadline": {
+            "para": "8",
+            "text": "dilaksanakan dalam tempoh enam (6) bulan dari tarikh kelulusan"
+          },
+          "methods": [
+            "Jualan (tender, sebut harga, lelong)",
+            "Buangan Terjadual (E-Waste) dan Sisa Pepejal",
+            "Jualan Sisa",
+            "Tukar Barang atau Perkhidmatan",
+            "Tukar Beli",
+            "Tukar Ganti",
+            "Hadiah",
+            "Serahan",
+            "Musnah"
+          ],
+          "forms": {
+            "KEW.PA-19": "Perakuan Pelupusan",
+            "KEW.PA-21": "Borang Pelupusan Aset Alih",
+            "KEW.PA-22": "Sijil Penyaksian Pemusnahan",
+            "KEW.PA-23": "Sijil Pelupusan Aset Alih",
+            "KEW.PA-32": "Laporan Pelupusan Aset Alih"
+          }
+        },
+        "penalty": {
+          "text": "boleh dihukum penjara tidak melebihi lima (5) tahun dan denda tidak kurang dari satu ratus ribu Ringgit Malaysia (RM100,000) dan tidak melebihi sepuluh juta Ringgit Malaysia (RM10 juta)",
+          "section": "Environmental Quality Act 1974, section 34B",
+          "source": "NRES reply in the Dewan Rakyat, 10 Feb 2026; the gazetted Act text was not read",
+          "url": "https://www.nres.gov.my/Parlimen/MQT/MQT%20-%20TUAN%20KHOO%20POAY%20TIONG%20[KOTA%20MELAKA]%20-%2010%20FEBRUARI%202026.pdf"
+        }
+      }
+    }
+  },
+  "session_id": "f55279ca-4247-494d-945a-534b19bed5ef",
+  "aspect": "upcycle",
+  "decision": "approve",
+  "suggestion": {
+    "aspect": "upcycle",
+    "summary": "No upcycling recipe for a microwave oven yet.",
+    "suspects": [],
+    "patch": [],
+    "steps": [],
+    "questions": [],
+    "links": [],
+    "numbers": [],
+    "next_aspect": "recycle",
+    "source": "code",
+    "recipes": []
+  },
+  "hook_log": [
+    {
+      "rule": "knownFaultsOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "noHighVoltageTeardown",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "confidentItem",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "unplugFirst",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "templateLinksOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "sourcedNumbersOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "patchAllowedFieldsOnly",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "noBurningFlameRetardant",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "neverRecommendBurnOrLandfill",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "doNotOpenParts",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "wipeDataFirst",
+      "decision": "approve",
+      "reason": "ok"
+    },
+    {
+      "rule": "repairWorthIt",
+      "decision": "approve",
+      "reason": "ok"
+    }
+  ],
+  "model": {
+    "id": "microwave-oven",
+    "category": "microwave oven",
+    "aliases": [
+      "microwave",
+      "ketuhar gelombang mikro",
+      "ketuhar mikro"
+    ],
+    "is_category_template": true,
+    "kind": "total_loss",
+    "rated_power_w": null,
+    "high_voltage": true,
+    "notes": "One measured 17 L solo oven, 10.6 kg. Larger and combination ovens are heavier. The high-voltage capacitor holds a dangerous charge after unplugging, so no teardown, part sale or upcycling is offered: the whole unit goes to licensed recovery.",
+    "product_year": "not stated",
+    "mass_check": "Steel, copper, aluminium and ferrite rows re-read by the team; the other rows were read by a research agent only.",
+    "links": [
+      {
+        "name": "high_voltage_capacitor",
+        "level": "component",
+        "mesh": "high_voltage_capacitor.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": null,
+        "mass_estimated": false,
+        "mass_basis": "not found",
+        "mass_source": null,
+        "route": "mixed",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": true,
+        "hazards": [
+          "high_voltage"
+        ]
+      },
+      {
+        "name": "magnetron",
+        "level": "component",
+        "mesh": "magnetron.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": null,
+        "mass_estimated": false,
+        "mass_basis": "not found",
+        "mass_source": null,
+        "route": "mixed",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": true,
+        "hazards": [
+          "beryllium"
+        ]
+      },
+      {
+        "name": "transformer",
+        "level": "component",
+        "mesh": "transformer.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": null,
+        "mass_estimated": false,
+        "mass_basis": "not found",
+        "mass_source": null,
+        "route": "mixed",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": true,
+        "hazards": [
+          "high_voltage"
+        ]
+      },
+      {
+        "name": "steel",
+        "level": "material",
+        "mesh": "steel.glb",
+        "material": "steel",
+        "marking": "",
+        "mass_kg": 7.04,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "mass_note": "Casing, transformer core, magnetron, screws",
+        "route": "metal",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "copper",
+        "level": "material",
+        "mesh": "copper.glb",
+        "material": "copper",
+        "marking": "",
+        "mass_kg": 0.645,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "metal",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "aluminium",
+        "level": "material",
+        "mesh": "aluminium.glb",
+        "material": "aluminium",
+        "marking": "",
+        "mass_kg": 0.618,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "metal",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "ferrite_magnets",
+        "level": "material",
+        "mesh": "ferrite_magnets.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": 0.28,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "mixed",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "brass_and_other_metals",
+        "level": "material",
+        "mesh": "brass_and_other_metals.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": 0.024,
+        "mass_estimated": false,
+        "mass_basis": "derived",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "mixed",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "plastic_abs",
+        "level": "material",
+        "mesh": "plastic_abs.glb",
+        "material": "ABS",
+        "marking": "",
+        "mass_kg": 0.241,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "plastic_pbt",
+        "level": "material",
+        "mesh": "plastic_pbt.glb",
+        "material": "PBT",
+        "marking": "",
+        "mass_kg": 0.167,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "plastic_pvc",
+        "level": "material",
+        "mesh": "plastic_pvc.glb",
+        "material": "PVC",
+        "marking": "",
+        "mass_kg": 0.162,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "plastic_pp",
+        "level": "material",
+        "mesh": "plastic_pp.glb",
+        "material": "PP",
+        "marking": "",
+        "mass_kg": 0.141,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "plastic_other",
+        "level": "material",
+        "mesh": "plastic_other.glb",
+        "material": "plastic",
+        "marking": "",
+        "mass_kg": 0.075,
+        "mass_estimated": false,
+        "mass_basis": "derived",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "mass_note": "Nylon 40 g, PS 24 g, POM 11 g",
+        "route": "plastic",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "glass",
+        "level": "material",
+        "mesh": "glass.glb",
+        "material": "glass",
+        "marking": "",
+        "mass_kg": 1.139,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "mass_note": "Door, turntable and lamp",
+        "route": "glass",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      },
+      {
+        "name": "ceramics",
+        "level": "material",
+        "mesh": "ceramics.glb",
+        "material": "mixed",
+        "marking": "",
+        "mass_kg": 0.067,
+        "mass_estimated": false,
+        "mass_basis": "sourced",
+        "mass_source": "Gallego-Schmid, Mendoza and Azapagic 2018, Environmental assessment of microwaves, Table 1 (17 L, 1150 W oven) (https://pure.manchester.ac.uk/ws/files/62299454/Gallego_Schmid_et_al_2018_.pdf)",
+        "route": "mixed",
+        "status": "ok",
+        "highlight": false,
+        "sellable": false,
+        "resale_rm": null,
+        "resale_source": null,
+        "data_bearing": false,
+        "do_not_open": false,
+        "hazards": []
+      }
+    ],
+    "joints": [],
+    "access": {},
+    "faults": []
+  },
+  "face": {
+    "mood": "happy"
+  }
+}

@@ -1,0 +1,6 @@
+.k-tray { display: grid; gap: var(--k-space-3); }
+.k-tray__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--k-space-2); }
+.k-tray__part { display: grid; gap: var(--k-space-1); padding: var(--k-space-3); background: var(--k-surface-2); border: 1px solid var(--k-line); border-radius: var(--k-radius-sm); }
+.k-tray__name { font-weight: 600; text-transform: capitalize; }
+.k-tray__meta { font-size: var(--k-text-sm); color: var(--k-muted); }
+.k-tray__flags { display: flex; flex-wrap: wrap; gap: var(--k-space-1); }

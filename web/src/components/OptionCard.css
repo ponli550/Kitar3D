@@ -1,0 +1,4 @@
+.k-option { display: grid; gap: var(--k-space-3); }
+.k-option__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+.k-option__figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--k-space-2); }
+.k-option__note { margin: 0; font-size: var(--k-text-sm); color: var(--k-muted); border-top: 1px solid var(--k-line); padding-top: var(--k-space-3); }

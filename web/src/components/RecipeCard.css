@@ -1,0 +1,9 @@
+.k-recipe { display: grid; gap: var(--k-space-3); }
+.k-recipe--refused { border-color: var(--k-danger); }
+.k-recipe__head { display: flex; justify-content: space-between; gap: var(--k-space-3); align-items: start; }
+.k-recipe__facts { margin: 0; display: grid; grid-template-columns: 8rem 1fr; gap: var(--k-space-1) var(--k-space-3); font-size: var(--k-text-sm); }
+.k-recipe__facts dt { color: var(--k-muted); }
+.k-recipe__facts dd { margin: 0; }
+.k-recipe__refused { margin: 0; color: var(--k-danger); }
+.k-recipe__foot { display: flex; flex-wrap: wrap; gap: var(--k-space-3); align-items: center; font-size: var(--k-text-sm); }
+@media (max-width: 420px) { .k-recipe__facts { grid-template-columns: 1fr; } }

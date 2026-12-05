@@ -1,0 +1,914 @@
+{
+  "model_id": "laptop",
+  "category": "laptop",
+  "notes": "Generic office laptop. Masses are the sub-totals of one published bill of materials; they add up to its stated total of 2777.9 g including the charger. A current laptop is lighter and has no optical drive. The storage drive is not a row in the source, so it has no mass.",
+  "product_year": "about 2007 (optical drive, PCMCIA port)",
+  "parts": [
+    {
+      "name": "display_panel",
+      "level": "component",
+      "mesh": "display_panel.glb",
+      "material": "display",
+      "marking": "",
+      "mass_kg": 0.553,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Display sub-total: LCD module 540 g + backplate tape 13 g",
+      "route": "hazardous",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": [
+        "mercury"
+      ]
+    },
+    {
+      "name": "battery",
+      "level": "component",
+      "mesh": "battery.glb",
+      "material": "li-ion",
+      "marking": "",
+      "mass_kg": 0.244,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "14.4 V, 32 Wh",
+      "route": "hazardous",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": true,
+      "hazards": [
+        "lithium"
+      ]
+    },
+    {
+      "name": "ram",
+      "level": "component",
+      "mesh": "ram.glb",
+      "material": "pcb",
+      "marking": "",
+      "mass_kg": 0.0089,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "2 modules",
+      "route": "hazardous",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "storage_drive",
+      "level": "component",
+      "mesh": "storage_drive.glb",
+      "material": "mixed",
+      "marking": "",
+      "mass_kg": null,
+      "mass_estimated": false,
+      "mass_basis": "not found",
+      "mass_source": null,
+      "route": "mixed",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": true,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "mainboard",
+      "level": "component",
+      "mesh": "mainboard.glb",
+      "material": "pcb",
+      "marking": "",
+      "mass_kg": 0.2233,
+      "mass_estimated": false,
+      "mass_basis": "derived",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Mainboard sub-total 260.3 g minus the three heatsink rows (37 g)",
+      "route": "hazardous",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": [
+        "lead",
+        "bfr_possible"
+      ]
+    },
+    {
+      "name": "daughter_boards",
+      "level": "component",
+      "mesh": "daughter_boards.glb",
+      "material": "pcb",
+      "marking": "",
+      "mass_kg": 0.0381,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Wireless board, antennas, small boards",
+      "route": "hazardous",
+      "status": "ok",
+      "highlight": false,
+      "sellable": false,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "keyboard",
+      "level": "component",
+      "mesh": "keyboard.glb",
+      "material": "mixed",
+      "marking": "",
+      "mass_kg": 0.114,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Keyboard and trackpad: plastic keys 25 g, metal backplate 45 g, rest mixed",
+      "route": "mixed",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "casing",
+      "level": "component",
+      "mesh": "casing.glb",
+      "material": "PC+ABS",
+      "marking": "",
+      "mass_kg": 0.8232,
+      "mass_estimated": false,
+      "mass_basis": "derived",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "The eight plastic rows of the casing sub-total (PC+ABS, 3.2 g ABS)",
+      "route": "plastic",
+      "status": "ok",
+      "highlight": false,
+      "sellable": false,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": [
+        "bfr_possible"
+      ]
+    },
+    {
+      "name": "casing_steel_parts",
+      "level": "component",
+      "mesh": "casing_steel_parts.glb",
+      "material": "steel",
+      "marking": "",
+      "mass_kg": 0.0684,
+      "mass_estimated": false,
+      "mass_basis": "derived",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Display frame clamps 60 g and screws 8.4 g, from the casing sub-total",
+      "route": "metal",
+      "status": "ok",
+      "highlight": false,
+      "sellable": false,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "hinge_brackets",
+      "level": "component",
+      "mesh": "hinge_brackets.glb",
+      "material": "mixed",
+      "marking": "",
+      "mass_kg": 0.013,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Magnesium alloy",
+      "route": "mixed",
+      "status": "ok",
+      "highlight": false,
+      "sellable": false,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "heat_pipe",
+      "level": "component",
+      "mesh": "heat_pipe.glb",
+      "material": "copper",
+      "marking": "",
+      "mass_kg": 0.017,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Heatsink copper bar",
+      "route": "metal",
+      "status": "ok",
+      "highlight": false,
+      "sellable": false,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "heatsink_fins",
+      "level": "component",
+      "mesh": "heatsink_fins.glb",
+      "material": "mixed",
+      "marking": "",
+      "mass_kg": 0.02,
+      "mass_estimated": false,
+      "mass_basis": "derived",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Fins 4 g + heat spreader 16 g: \"non-magnetic\" metal, not stated as copper or aluminium",
+      "route": "mixed",
+      "status": "ok",
+      "highlight": false,
+      "sellable": false,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "optical_drive",
+      "level": "component",
+      "mesh": "optical_drive.glb",
+      "material": "mixed",
+      "marking": "",
+      "mass_kg": 0.18,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "route": "mixed",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "interior_parts",
+      "level": "component",
+      "mesh": "interior_parts.glb",
+      "material": "mixed",
+      "marking": "",
+      "mass_kg": 0.043,
+      "mass_estimated": false,
+      "mass_basis": "derived",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Drive carriage 34 g, speakers 3 g, card tray 6 g",
+      "route": "mixed",
+      "status": "ok",
+      "highlight": false,
+      "sellable": false,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": false,
+      "hazards": []
+    },
+    {
+      "name": "charger",
+      "level": "component",
+      "mesh": "charger.glb",
+      "material": "mixed",
+      "marking": "",
+      "mass_kg": 0.432,
+      "mass_estimated": false,
+      "mass_basis": "sourced",
+      "mass_source": "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)",
+      "mass_note": "Power supply with cables",
+      "route": "hazardous",
+      "status": "ok",
+      "highlight": false,
+      "sellable": true,
+      "resale_rm": null,
+      "resale_source": null,
+      "data_bearing": false,
+      "do_not_open": true,
+      "hazards": [
+        "high_voltage"
+      ]
+    }
+  ],
+  "total_mass_kg": 2.778,
+  "parts_without_mass": [
+    "storage_drive"
+  ],
+  "mass_source": [
+    "EU Ecolabel for computers, criteria technical document, Annex 2: indicative notebook bill of materials (JRC, 2014) (https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581682454/141016%20EU%20Ecolabel%20computers_Revision%20v3_Criteria%20technical%20document_Annex%202.pdf)"
+  ],
+  "mass_check": "Every row and sub-total re-read in the source table by the team on 2026-12-05.",
+  "options": [
+    {
+      "option": "sell_parts",
+      "label": "Sell the parts",
+      "allocation": [
+        {
+          "part": "display_panel",
+          "material": "display",
+          "mass_kg": 0.553,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "hazardous"
+        },
+        {
+          "part": "battery",
+          "material": "li-ion",
+          "mass_kg": 0.244,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "hazardous"
+        },
+        {
+          "part": "ram",
+          "material": "pcb",
+          "mass_kg": 0.0089,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "hazardous"
+        },
+        {
+          "part": "storage_drive",
+          "material": "mixed",
+          "mass_kg": 0,
+          "weighed": false,
+          "destination": "kept_in_use",
+          "stream": "mixed"
+        },
+        {
+          "part": "mainboard",
+          "material": "pcb",
+          "mass_kg": 0.2233,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "hazardous"
+        },
+        {
+          "part": "daughter_boards",
+          "material": "pcb",
+          "mass_kg": 0.0381,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "hazardous"
+        },
+        {
+          "part": "keyboard",
+          "material": "mixed",
+          "mass_kg": 0.114,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "mixed"
+        },
+        {
+          "part": "casing",
+          "material": "PC+ABS",
+          "mass_kg": 0.8232,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "plastic"
+        },
+        {
+          "part": "casing_steel_parts",
+          "material": "steel",
+          "mass_kg": 0.0684,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "metal"
+        },
+        {
+          "part": "hinge_brackets",
+          "material": "mixed",
+          "mass_kg": 0.013,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "mixed"
+        },
+        {
+          "part": "heat_pipe",
+          "material": "copper",
+          "mass_kg": 0.017,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "metal"
+        },
+        {
+          "part": "heatsink_fins",
+          "material": "mixed",
+          "mass_kg": 0.02,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "mixed"
+        },
+        {
+          "part": "optical_drive",
+          "material": "mixed",
+          "mass_kg": 0.18,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "mixed"
+        },
+        {
+          "part": "interior_parts",
+          "material": "mixed",
+          "mass_kg": 0.043,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "mixed"
+        },
+        {
+          "part": "charger",
+          "material": "mixed",
+          "mass_kg": 0.432,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "hazardous"
+        }
+      ],
+      "numbers": [
+        {
+          "id": "kept_in_use_kg",
+          "label": "Kept in use",
+          "value": 1.755,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Part masses in the device file"
+        },
+        {
+          "id": "to_recovery_kg",
+          "label": "Sent to licensed recovery",
+          "value": 1.023,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Part masses in the device file",
+          "upper_bound": true,
+          "note": "Upper bound: parts kept in use have no sourced mass, so their materials are still counted here."
+        },
+        {
+          "id": "kept_parts_without_mass",
+          "label": "Parts kept in use whose mass is not in the source",
+          "value": 1,
+          "unit": "parts",
+          "estimated": false,
+          "source": "Device file"
+        },
+        {
+          "id": "resale_rm_min",
+          "label": "Money back from parts, low",
+          "value": null,
+          "unit": "RM",
+          "estimated": true,
+          "source": "No sourced figure entered yet"
+        },
+        {
+          "id": "resale_rm_max",
+          "label": "Money back from parts, high",
+          "value": null,
+          "unit": "RM",
+          "estimated": true,
+          "source": "No sourced figure entered yet"
+        },
+        {
+          "id": "parts_without_price",
+          "label": "Sellable parts with no price found",
+          "value": 8,
+          "unit": "parts",
+          "estimated": false,
+          "source": "Device file"
+        },
+        {
+          "id": "recovery_co2e_avoided_min",
+          "label": "CO2e avoided by recovering materials, low",
+          "value": 0.9,
+          "unit": "kg CO2e",
+          "estimated": true,
+          "source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.; Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).",
+          "upper_bound": true,
+          "note": "Upper bound: parts kept in use have no sourced mass, so their materials are still counted here."
+        },
+        {
+          "id": "recovery_co2e_avoided_max",
+          "label": "CO2e avoided by recovering materials, high",
+          "value": 1.2,
+          "unit": "kg CO2e",
+          "estimated": true,
+          "source": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 5-3. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023). Packaging resins, not flame-retarded device plastics.; Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).",
+          "upper_bound": true,
+          "note": "Upper bound: parts kept in use have no sourced mass, so their materials are still counted here."
+        },
+        {
+          "id": "recovery_mass_without_factor_kg",
+          "label": "Recovered mass not counted (no factor yet)",
+          "value": 0.114,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Factors table"
+        }
+      ]
+    },
+    {
+      "option": "upcycle",
+      "label": "Upcycle",
+      "recipes": [
+        "panel-to-monitor",
+        "drive-to-external",
+        "casing-to-stand",
+        "drive-magnets",
+        "optical-drive-plotter"
+      ],
+      "allocation": [
+        {
+          "part": "display_panel",
+          "material": "display",
+          "mass_kg": 0.553,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "hazardous"
+        },
+        {
+          "part": "battery",
+          "material": "li-ion",
+          "mass_kg": 0.244,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "hazardous"
+        },
+        {
+          "part": "ram",
+          "material": "pcb",
+          "mass_kg": 0.0089,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "hazardous"
+        },
+        {
+          "part": "storage_drive",
+          "material": "mixed",
+          "mass_kg": 0,
+          "weighed": false,
+          "destination": "kept_in_use",
+          "stream": "mixed"
+        },
+        {
+          "part": "mainboard",
+          "material": "pcb",
+          "mass_kg": 0.2233,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "hazardous"
+        },
+        {
+          "part": "daughter_boards",
+          "material": "pcb",
+          "mass_kg": 0.0381,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "hazardous"
+        },
+        {
+          "part": "keyboard",
+          "material": "mixed",
+          "mass_kg": 0.114,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "mixed"
+        },
+        {
+          "part": "casing",
+          "material": "PC+ABS",
+          "mass_kg": 0.8232,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "plastic"
+        },
+        {
+          "part": "casing_steel_parts",
+          "material": "steel",
+          "mass_kg": 0.0684,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "metal"
+        },
+        {
+          "part": "hinge_brackets",
+          "material": "mixed",
+          "mass_kg": 0.013,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "mixed"
+        },
+        {
+          "part": "heat_pipe",
+          "material": "copper",
+          "mass_kg": 0.017,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "metal"
+        },
+        {
+          "part": "heatsink_fins",
+          "material": "mixed",
+          "mass_kg": 0.02,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "mixed"
+        },
+        {
+          "part": "optical_drive",
+          "material": "mixed",
+          "mass_kg": 0.18,
+          "weighed": true,
+          "destination": "kept_in_use",
+          "stream": "mixed"
+        },
+        {
+          "part": "interior_parts",
+          "material": "mixed",
+          "mass_kg": 0.043,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "mixed"
+        },
+        {
+          "part": "charger",
+          "material": "mixed",
+          "mass_kg": 0.432,
+          "weighed": true,
+          "destination": "licensed_recovery",
+          "stream": "hazardous"
+        }
+      ],
+      "numbers": [
+        {
+          "id": "kept_in_use_kg",
+          "label": "Kept in use",
+          "value": 1.556,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Part masses in the device file"
+        },
+        {
+          "id": "to_recovery_kg",
+          "label": "Sent to licensed recovery",
+          "value": 1.222,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Part masses in the device file",
+          "upper_bound": true,
+          "note": "Upper bound: parts kept in use have no sourced mass, so their materials are still counted here."
+        },
+        {
+          "id": "kept_parts_without_mass",
+          "label": "Parts kept in use whose mass is not in the source",
+          "value": 1,
+          "unit": "parts",
+          "estimated": false,
+          "source": "Device file"
+        },
+        {
+          "id": "recovery_co2e_avoided_min",
+          "label": "CO2e avoided by recovering materials, low",
+          "value": 0.2,
+          "unit": "kg CO2e",
+          "estimated": true,
+          "source": "Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).",
+          "upper_bound": true,
+          "note": "Upper bound: parts kept in use have no sourced mass, so their materials are still counted here."
+        },
+        {
+          "id": "recovery_co2e_avoided_max",
+          "label": "CO2e avoided by recovering materials, high",
+          "value": 0.2,
+          "unit": "kg CO2e",
+          "estimated": true,
+          "source": "Low: worldsteel fact sheet 'Scrap use in the steel industry' 2021, 1.5 t CO2 avoided per tonne of scrap (https://www.saisi.org/wp-content/uploads/2024/02/Scrap-Fact-Sheet.pdf). High: US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, steel cans 1.83. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).; US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf), Exhibit 2-7, copper wire 4.49. US conditions, per kg of scrap collected; converted from MTCO2E per short ton (x1.1023).",
+          "upper_bound": true,
+          "note": "Upper bound: parts kept in use have no sourced mass, so their materials are still counted here."
+        },
+        {
+          "id": "recovery_mass_without_factor_kg",
+          "label": "Recovered mass not counted (no factor yet)",
+          "value": 1.136,
+          "unit": "kg",
+          "estimated": true,
+          "source": "Factors table"
+        }
+      ]
+    }
+  ],
+  "comparison_note": "Do not rank the options by CO2e. A part kept in use has no carbon figure here: no published per-kg figure for reused parts was found, so only material recovery is credited.",
+  "leftover_route": "licensed_recovery",
+  "what_if": {
+    "simulation_only": true,
+    "recommended": false,
+    "burn": [
+      {
+        "id": "burn_energy_kwh",
+        "label": "Electricity from burning the plastic",
+        "value": 1.6,
+        "unit": "kWh",
+        "estimated": true,
+        "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (ABS value used as a stand-in for unspecified device plastics). Stack CO2: IPCC 2006 Guidelines Vol. 5, Table 2.4: plastics 75% carbon, 100% fossil (https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf) x 44/12."
+      },
+      {
+        "id": "burn_run_hours",
+        "label": "Hours that would run this appliance",
+        "value": null,
+        "unit": "hours",
+        "estimated": true,
+        "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (ABS value used as a stand-in for unspecified device plastics). Stack CO2: IPCC 2006 Guidelines Vol. 5, Table 2.4: plastics 75% carbon, 100% fossil (https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf) x 44/12."
+      },
+      {
+        "id": "burn_co2_kg",
+        "label": "CO2 released by burning it",
+        "value": 2.3,
+        "unit": "kg CO2",
+        "estimated": true,
+        "source": "Heating value: Netsch et al. 2024, ACS Sustainable Resource Management, Table 2 (https://publikationen.bibliothek.kit.edu/1000172682/154025186) (ABS value used as a stand-in for unspecified device plastics). Stack CO2: IPCC 2006 Guidelines Vol. 5, Table 2.4: plastics 75% carbon, 100% fossil (https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf) x 44/12."
+      },
+      {
+        "id": "burnable_plastic_kg",
+        "label": "Plastic that could be burned",
+        "value": 0.82,
+        "unit": "kg",
+        "estimated": true,
+        "source": "Part masses in the model file"
+      },
+      {
+        "id": "flame_retardant_plastic_kg",
+        "label": "Flame-retardant plastic left out (must not be burned)",
+        "value": 0,
+        "unit": "kg",
+        "estimated": true,
+        "source": "Part markings in the model file"
+      },
+      {
+        "id": "burn_mass_without_factor_kg",
+        "label": "Mass not counted (no burn factor yet)",
+        "value": 1.869,
+        "unit": "kg",
+        "estimated": true,
+        "source": "Factors table"
+      },
+      {
+        "id": "open_burn_dioxin_ng_teq",
+        "label": "Dioxins to air if the circuit boards are burned in the open",
+        "value": 27,
+        "unit": "ng TEQ",
+        "estimated": true,
+        "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.2.14 class 2 (https://toolkit.pops.int/Publish/Main/II_02_Metals.html)"
+      },
+      {
+        "id": "controlled_burn_dioxin_ng_teq",
+        "label": "Dioxins to air for the same mass in a modern incinerator",
+        "value": 0.14,
+        "unit": "ng TEQ",
+        "estimated": true,
+        "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.1.3 class 4: municipal waste incinerator with sophisticated flue-gas cleaning (https://toolkit.pops.int/Publish/Main/II_01_Waste.html). Per kg of municipal waste, not of e-waste."
+      },
+      {
+        "id": "burn_grid_credit_kg",
+        "label": "CO2e of grid electricity that burning would replace",
+        "value": 1.2,
+        "unit": "kg CO2e",
+        "estimated": true,
+        "source": "Suruhanjaya Tenaga, Grid Emission Factor (GEF) in Malaysia 2022-2024, provisional (https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-)"
+      }
+    ],
+    "hazards": [
+      {
+        "hazard": "mercury",
+        "parts": [
+          "display_panel"
+        ],
+        "text": "Mercury in older backlight lamps: released when broken or burned."
+      },
+      {
+        "hazard": "lithium",
+        "parts": [
+          "battery"
+        ],
+        "text": "Lithium cells: fire and explosion risk when crushed, heated or burned."
+      },
+      {
+        "hazard": "lead",
+        "parts": [
+          "mainboard"
+        ],
+        "text": "Lead in solder: stays in ash and leaches from landfill."
+      },
+      {
+        "hazard": "bfr_possible",
+        "parts": [
+          "mainboard",
+          "casing"
+        ],
+        "text": "Housing or board plastic may contain brominated flame retardants; not confirmed for this device. If present, burning releases dioxins and furans."
+      },
+      {
+        "hazard": "high_voltage",
+        "parts": [
+          "charger"
+        ],
+        "text": "Holds a dangerous charge after unplugging. Do not open."
+      }
+    ],
+    "legal": {
+      "landfill": "E-waste is a scheduled waste (code SW110) in Malaysia. It may not be put in a landfill; it must go to a registered collection centre or a licensed recovery facility.",
+      "burn": "Burning e-waste is not a disposal method this tool recommends. Shown as a simulation only.",
+      "source": "Environmental Quality (Scheduled Wastes) Regulations 2005; Department of Environment guidance",
+      "verified": "SW110 classification read in a municipal council leaflet (MBSP, Feb 2024), not a DOE page. Open-burning penalty not confirmed.",
+      "government": {
+        "document": "Tatacara Pengurusan Aset Alih Kerajaan: Pelupusan (AM 2.7), Perbendaharaan Malaysia",
+        "url": "https://ppp.treasury.gov.my/loadpdf/pindaan/0e561b3c-b974-4f31-8fb4-14552ff91072",
+        "read": "Text extracted from the official PDF by the team on 2026-12-05. The PDF prints no date and is not consolidated with the amendment letter of 15 May 2025.",
+        "e_waste": {
+          "para": "13.1",
+          "text": "Aset Alih yang dikategorikan sebagai e-waste di bawah Jadual Pertama, Peraturan-Peraturan Kualiti Alam Sekeliling (Buangan Terjadual) 2005, hendaklah dikendalikan dan dilupuskan mengikut Peraturan-Peraturan ... yang berkuat kuasa."
+        },
+        "scrap_sale": {
+          "para": "14.1",
+          "text": "Kaedah pelupusan secara jualan sisa dilaksanakan bagi Aset Alih selain daripada Buangan Terjadual dan Sisa Pepejal."
+        },
+        "spare_parts": {
+          "para": "20.2.3",
+          "text": "Bahan-bahan yang boleh digunakan sebagai alat ganti hendaklah ditanggalkan atau dikeluarkan terlebih dahulu untuk kegunaan akan datang"
+        },
+        "gift": {
+          "para": "18.1",
+          "text": "Aset Alih tidak ekonomi diperbaiki tetapi boleh diguna sebagai bahan latihan dan pameran."
+        },
+        "destroy": {
+          "para": "20.1",
+          "text": "Kaedah pemusnahan hendaklah menjadi pilihan terakhir ... dengan cara berikut:- 20.1.1 Ditanam 20.1.2 Dibakar 20.1.3 Dibuang 20.1.4 Ditenggelam 20.1.5 Diletup/ diledak/ dilebur"
+        },
+        "deadline": {
+          "para": "8",
+          "text": "dilaksanakan dalam tempoh enam (6) bulan dari tarikh kelulusan"
+        },
+        "methods": [
+          "Jualan (tender, sebut harga, lelong)",
+          "Buangan Terjadual (E-Waste) dan Sisa Pepejal",
+          "Jualan Sisa",
+          "Tukar Barang atau Perkhidmatan",
+          "Tukar Beli",
+          "Tukar Ganti",
+          "Hadiah",
+          "Serahan",
+          "Musnah"
+        ],
+        "forms": {
+          "KEW.PA-19": "Perakuan Pelupusan",
+          "KEW.PA-21": "Borang Pelupusan Aset Alih",
+          "KEW.PA-22": "Sijil Penyaksian Pemusnahan",
+          "KEW.PA-23": "Sijil Pelupusan Aset Alih",
+          "KEW.PA-32": "Laporan Pelupusan Aset Alih"
+        }
+      },
+      "penalty": {
+        "text": "boleh dihukum penjara tidak melebihi lima (5) tahun dan denda tidak kurang dari satu ratus ribu Ringgit Malaysia (RM100,000) dan tidak melebihi sepuluh juta Ringgit Malaysia (RM10 juta)",
+        "section": "Environmental Quality Act 1974, section 34B",
+        "source": "NRES reply in the Dewan Rakyat, 10 Feb 2026; the gazetted Act text was not read",
+        "url": "https://www.nres.gov.my/Parlimen/MQT/MQT%20-%20TUAN%20KHOO%20POAY%20TIONG%20[KOTA%20MELAKA]%20-%2010%20FEBRUARI%202026.pdf"
+      }
+    }
+  }
+}

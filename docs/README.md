@@ -8,6 +8,8 @@ Start here. Each document covers one thing.
 | [agent-loop.md](agent-loop.md) | Design for the AI agent loop on the repair path | On hold; design only |
 | [connectors.md](connectors.md) | Hi3D through a user's own account, and Kitar3D as an MCP server | Design only, not built |
 | [slides.md](slides.md) | What goes on each pitch slide, with sources, and what is still missing | Brief, slides not made |
+| [ui-prompts.md](ui-prompts.md) | Nine complete prompts for different versions of the interface | Written |
+| [../web/README.md](../web/README.md) | The interface in Storybook: rules, components, what is not built | 10 components, 39 story tests pass |
 | [../plan.txt](../plan.txt) | Hackathon briefing, research, feature tiers, timeline | Living document |
 | [../evidence/README.md](../evidence/README.md) | Source articles behind the problem research | Done |
 
@@ -28,7 +30,7 @@ Kitar3D is now aimed at organisations that hold written-off electrical equipment
 | Hi3D API client | Built; the API account has 0 credits, so nothing has been generated | Irfan |
 | Agent loop | On hold, see [agent-loop.md](agent-loop.md) | Neoh, Celine |
 | Pitch slides | Brief rewritten for the new direction in [slides.md](slides.md) | Bashirah |
-| Page | Not started | Not assigned |
+| Interface components (Storybook, `web/`) | 10 components built from backend data; no page assembled | Not assigned |
 | 3D view | Not started; no 3D model exists | Not assigned |
 
 Submissions close at 11:30 on 6 Dec. The page has no owner. Without it the demo is the report output from the backend.

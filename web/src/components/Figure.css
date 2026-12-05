@@ -1,0 +1,11 @@
+.k-figure { padding: var(--k-space-3); border: 1px solid var(--k-line); border-radius: var(--k-radius-sm); background: var(--k-surface); }
+.k-figure--missing { border-style: dashed; }
+.k-figure__label { color: var(--k-muted); font-size: var(--k-text-sm); }
+.k-figure__value { font-family: var(--k-font-num); font-size: var(--k-text-xl); font-weight: 700; overflow-wrap: anywhere; }
+.k-figure--missing .k-figure__value { font-family: var(--k-font); font-size: var(--k-text-lg); color: var(--k-muted); }
+.k-figure__unit, .k-figure__bound { font-size: var(--k-text-sm); font-weight: 400; color: var(--k-muted); }
+.k-figure__tags { display: flex; gap: var(--k-space-2); min-height: var(--k-space-1); }
+.k-figure__note { margin: var(--k-space-2) 0 0; font-size: var(--k-text-sm); color: var(--k-warning); }
+.k-figure__source { margin-top: var(--k-space-2); font-size: var(--k-text-xs); color: var(--k-muted); }
+.k-figure__source summary { cursor: pointer; }
+.k-figure__source p { margin: var(--k-space-1) 0 0; overflow-wrap: anywhere; }

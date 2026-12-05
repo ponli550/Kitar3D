@@ -1,0 +1,41 @@
+/* Design tokens. Components use these names only; no colour or size is written in a component file. */
+:root {
+  --k-bg: #0a1210;
+  --k-surface: #111c18;
+  --k-surface-2: #17251f;
+  --k-line: #2a3a33;
+  --k-text: #e9f2ec;
+  --k-muted: #a3b5ab;
+  --k-accent: #45d483;
+  --k-accent-ink: #062014;
+  --k-ai: #a79bff;
+  --k-ai-bg: #2a2466;
+  --k-code: #6fe0b5;
+  --k-code-bg: #0f4a3b;
+  --k-io-bg: #1a2420;
+  --k-warning: #f2b84b;
+  --k-warning-bg: #3a2c0c;
+  --k-danger: #ff8a7a;
+  --k-danger-bg: #40160f;
+
+  --k-space-1: 4px;
+  --k-space-2: 8px;
+  --k-space-3: 12px;
+  --k-space-4: 16px;
+  --k-space-5: 24px;
+  --k-space-6: 32px;
+  --k-radius: 12px;
+  --k-radius-sm: 6px;
+
+  --k-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --k-font-num: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --k-text-xs: 0.75rem;
+  --k-text-sm: 0.875rem;
+  --k-text-md: 1rem;
+  --k-text-lg: 1.25rem;
+  --k-text-xl: 1.75rem;
+
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-fast: 160ms;
+  --k-slow: 480ms;
+}

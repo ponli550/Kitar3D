@@ -1,0 +1,359 @@
+{
+  "input_csv": "No Siri,Jenis,Kuantiti\nA-001,Komputer Riba,120\nA-002,Komputer Meja,80\nA-003,Telefon Bimbit,40\nA-004,Pencetak,15\nA-005,Ketuhar Gelombang Mikro,3\nA-006,Laser printer,4\nA-007,Kerusi,6\n",
+  "org_type": "government",
+  "totals": {
+    "devices": 258,
+    "mass_kg": 1333,
+    "sell": {
+      "kept_kg": 214.9,
+      "rm_min": null,
+      "rm_max": null,
+      "parts_without_price": 1645
+    },
+    "upcycle": {
+      "kept_kg": 186.7
+    },
+    "recovery": {
+      "co2e_avoided_min_kg": 1676,
+      "co2e_avoided_max_kg": 2073.2,
+      "mass_without_factor_kg": 361.4
+    },
+    "what_if_burn": {
+      "simulation_only": true,
+      "recommended": false,
+      "co2_kg": 757.8,
+      "energy_kwh": 503.2,
+      "grid_credit_kg": 376.5,
+      "open_burn_dioxin_ng_teq": 15621,
+      "mass_without_factor_kg": 360.9,
+      "flame_retardant_plastic_kg": 0
+    },
+    "hazards": {
+      "mercury": 120,
+      "lithium": 160,
+      "lead": 200,
+      "bfr_possible": 175,
+      "high_voltage": 203,
+      "ink": 15,
+      "beryllium": 3
+    }
+  },
+  "by_device": [
+    {
+      "model_id": "laptop",
+      "category": "laptop",
+      "quantity": 120,
+      "asset_ids": [
+        "A-001"
+      ],
+      "mass_kg": 333.4,
+      "sell_parts": {
+        "kept_in_use_kg": 210.6,
+        "resale_rm_min": null,
+        "resale_rm_max": null,
+        "parts_without_price": 8
+      },
+      "upcycle": {
+        "kept_in_use_kg": 186.7,
+        "recipes": [
+          "panel-to-monitor",
+          "drive-to-external",
+          "casing-to-stand",
+          "drive-magnets",
+          "optical-drive-plotter"
+        ]
+      },
+      "recovery": {
+        "co2e_avoided_min_kg": 108,
+        "co2e_avoided_max_kg": 144,
+        "mass_without_factor_kg": 224.3
+      },
+      "what_if_burn": {
+        "co2_kg": 276,
+        "energy_kwh": 192,
+        "grid_credit_kg": 144,
+        "open_burn_dioxin_ng_teq": 3240,
+        "mass_without_factor_kg": 224.3,
+        "flame_retardant_plastic_kg": 0
+      },
+      "hazards": [
+        "mercury",
+        "lithium",
+        "lead",
+        "bfr_possible",
+        "high_voltage"
+      ]
+    },
+    {
+      "model_id": "desktop-pc",
+      "category": "desktop pc",
+      "quantity": 80,
+      "asset_ids": [
+        "A-002"
+      ],
+      "mass_kg": 837.8,
+      "sell_parts": {
+        "kept_in_use_kg": 0,
+        "resale_rm_min": null,
+        "resale_rm_max": null,
+        "parts_without_price": 6
+      },
+      "upcycle": {
+        "kept_in_use_kg": 0,
+        "recipes": [
+          "drive-to-external",
+          "drive-magnets",
+          "optical-drive-plotter",
+          "case-to-mailbox"
+        ]
+      },
+      "recovery": {
+        "co2e_avoided_min_kg": 1368,
+        "co2e_avoided_max_kg": 1680,
+        "mass_without_factor_kg": 123.4
+      },
+      "what_if_burn": {
+        "co2_kg": 240,
+        "energy_kwh": 160,
+        "grid_credit_kg": 120,
+        "open_burn_dioxin_ng_teq": 11528,
+        "mass_without_factor_kg": 123.4,
+        "flame_retardant_plastic_kg": 0
+      },
+      "hazards": [
+        "high_voltage",
+        "lead"
+      ]
+    },
+    {
+      "model_id": "smartphone",
+      "category": "smartphone",
+      "quantity": 40,
+      "asset_ids": [
+        "A-003"
+      ],
+      "mass_kg": 6.4,
+      "sell_parts": {
+        "kept_in_use_kg": 4.3,
+        "resale_rm_min": null,
+        "resale_rm_max": null,
+        "parts_without_price": 4
+      },
+      "upcycle": {
+        "kept_in_use_kg": 0,
+        "recipes": []
+      },
+      "recovery": {
+        "co2e_avoided_min_kg": 8,
+        "co2e_avoided_max_kg": 8,
+        "mass_without_factor_kg": 4.9
+      },
+      "what_if_burn": {
+        "co2_kg": 0,
+        "energy_kwh": 0,
+        "grid_credit_kg": 0,
+        "open_burn_dioxin_ng_teq": 136,
+        "mass_without_factor_kg": 4.9,
+        "flame_retardant_plastic_kg": 0
+      },
+      "hazards": [
+        "lithium",
+        "bfr_possible"
+      ]
+    },
+    {
+      "model_id": "office-printer",
+      "category": "printer",
+      "quantity": 15,
+      "asset_ids": [
+        "A-004"
+      ],
+      "mass_kg": 123.6,
+      "sell_parts": {
+        "kept_in_use_kg": 0,
+        "resale_rm_min": null,
+        "resale_rm_max": null,
+        "parts_without_price": 3
+      },
+      "upcycle": {
+        "kept_in_use_kg": 0,
+        "recipes": []
+      },
+      "recovery": {
+        "co2e_avoided_min_kg": 133.5,
+        "co2e_avoided_max_kg": 171,
+        "mass_without_factor_kg": 7.2
+      },
+      "what_if_burn": {
+        "co2_kg": 235.5,
+        "energy_kwh": 147,
+        "grid_credit_kg": 109.5,
+        "open_burn_dioxin_ng_teq": 717,
+        "mass_without_factor_kg": 7.2,
+        "flame_retardant_plastic_kg": 0
+      },
+      "hazards": [
+        "ink",
+        "bfr_possible"
+      ]
+    },
+    {
+      "model_id": "microwave-oven",
+      "category": "microwave oven",
+      "quantity": 3,
+      "asset_ids": [
+        "A-005"
+      ],
+      "mass_kg": 31.8,
+      "sell_parts": {
+        "kept_in_use_kg": 0,
+        "resale_rm_min": null,
+        "resale_rm_max": null,
+        "parts_without_price": 0
+      },
+      "upcycle": {
+        "kept_in_use_kg": 0,
+        "recipes": []
+      },
+      "recovery": {
+        "co2e_avoided_min_kg": 58.5,
+        "co2e_avoided_max_kg": 70.2,
+        "mass_without_factor_kg": 1.6
+      },
+      "what_if_burn": {
+        "co2_kg": 6.3,
+        "energy_kwh": 4.2,
+        "grid_credit_kg": 3,
+        "open_burn_dioxin_ng_teq": 0,
+        "mass_without_factor_kg": 1.1,
+        "flame_retardant_plastic_kg": 0
+      },
+      "hazards": [
+        "high_voltage",
+        "beryllium"
+      ]
+    }
+  ],
+  "unmatched": {
+    "rows": 2,
+    "devices": 10,
+    "items": [
+      {
+        "category": "Laser printer",
+        "quantity": 4,
+        "asset_id": "A-006"
+      },
+      {
+        "category": "Kerusi",
+        "quantity": 6,
+        "asset_id": "A-007"
+      }
+    ]
+  },
+  "caveats": [
+    "Masses and prices marked as estimates in the device files carry through to these totals.",
+    "Unmatched rows are not counted in any total.",
+    "Device masses are those of one typical published device per type, not of the listed assets.",
+    "Parts whose mass is not in the source are listed but not weighed, so mass kept in use is a lower bound.",
+    "Burning and landfill figures are a simulation, not a recommendation.",
+    "Carbon figures cover plastics, steel, aluminium, copper and plain glass only. Circuit boards, batteries and display panels have no published factor per kg and are reported as mass not counted.",
+    "Recovery credits are US figures (EPA WARM); the grid figure is Peninsular Malaysia 2024, provisional.",
+    "The dioxin figure is for circuit boards burned in the open; burn CO2 is for a controlled incinerator."
+  ],
+  "sources": {
+    "grid": {
+      "co2e_kg_per_kwh": 0.74,
+      "region": "Peninsular Malaysia",
+      "year": 2024,
+      "source": "Suruhanjaya Tenaga, Grid Emission Factor (GEF) in Malaysia 2022-2024, provisional (https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-)",
+      "other": {
+        "Sabah": 0.539,
+        "Sarawak": 0.199
+      }
+    },
+    "burn": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf): mass-burn plant delivers 17.8% of the waste's energy content as electricity. Used with higher heating values, the basis WARM uses.",
+    "pollutants": {
+      "_note": "Dioxin and furan releases to air. The three values were re-read on the source pages by the team on 2026-12-06. 1 ug TEQ per tonne = 1 ng TEQ per kg.",
+      "dioxin_ng_teq_per_kg": {
+        "open_burn_circuit_boards": {
+          "value": 100,
+          "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.2.14 class 2 (https://toolkit.pops.int/Publish/Main/II_02_Metals.html)"
+        },
+        "open_burn_cable": {
+          "value": 12000,
+          "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.2.14 class 1 (https://toolkit.pops.int/Publish/Main/II_02_Metals.html)"
+        },
+        "controlled_incinerator": {
+          "value": 0.5,
+          "source": "UNEP Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs, 2013, Table II.1.3 class 4: municipal waste incinerator with sophisticated flue-gas cleaning (https://toolkit.pops.int/Publish/Main/II_01_Waste.html)",
+          "note": "Per kg of municipal waste, not of e-waste."
+        }
+      },
+      "not_found": [
+        "lead, cadmium and mercury released per kg burned",
+        "brominated dioxins per kg",
+        "particulates from a controlled incinerator",
+        "leaching rate per kg in a landfill"
+      ]
+    },
+    "legal": {
+      "landfill": "E-waste is a scheduled waste (code SW110) in Malaysia. It may not be put in a landfill; it must go to a registered collection centre or a licensed recovery facility.",
+      "burn": "Burning e-waste is not a disposal method this tool recommends. Shown as a simulation only.",
+      "source": "Environmental Quality (Scheduled Wastes) Regulations 2005; Department of Environment guidance",
+      "verified": "SW110 classification read in a municipal council leaflet (MBSP, Feb 2024), not a DOE page. Open-burning penalty not confirmed.",
+      "government": {
+        "document": "Tatacara Pengurusan Aset Alih Kerajaan: Pelupusan (AM 2.7), Perbendaharaan Malaysia",
+        "url": "https://ppp.treasury.gov.my/loadpdf/pindaan/0e561b3c-b974-4f31-8fb4-14552ff91072",
+        "read": "Text extracted from the official PDF by the team on 2026-12-05. The PDF prints no date and is not consolidated with the amendment letter of 15 May 2025.",
+        "e_waste": {
+          "para": "13.1",
+          "text": "Aset Alih yang dikategorikan sebagai e-waste di bawah Jadual Pertama, Peraturan-Peraturan Kualiti Alam Sekeliling (Buangan Terjadual) 2005, hendaklah dikendalikan dan dilupuskan mengikut Peraturan-Peraturan ... yang berkuat kuasa."
+        },
+        "scrap_sale": {
+          "para": "14.1",
+          "text": "Kaedah pelupusan secara jualan sisa dilaksanakan bagi Aset Alih selain daripada Buangan Terjadual dan Sisa Pepejal."
+        },
+        "spare_parts": {
+          "para": "20.2.3",
+          "text": "Bahan-bahan yang boleh digunakan sebagai alat ganti hendaklah ditanggalkan atau dikeluarkan terlebih dahulu untuk kegunaan akan datang"
+        },
+        "gift": {
+          "para": "18.1",
+          "text": "Aset Alih tidak ekonomi diperbaiki tetapi boleh diguna sebagai bahan latihan dan pameran."
+        },
+        "destroy": {
+          "para": "20.1",
+          "text": "Kaedah pemusnahan hendaklah menjadi pilihan terakhir ... dengan cara berikut:- 20.1.1 Ditanam 20.1.2 Dibakar 20.1.3 Dibuang 20.1.4 Ditenggelam 20.1.5 Diletup/ diledak/ dilebur"
+        },
+        "deadline": {
+          "para": "8",
+          "text": "dilaksanakan dalam tempoh enam (6) bulan dari tarikh kelulusan"
+        },
+        "methods": [
+          "Jualan (tender, sebut harga, lelong)",
+          "Buangan Terjadual (E-Waste) dan Sisa Pepejal",
+          "Jualan Sisa",
+          "Tukar Barang atau Perkhidmatan",
+          "Tukar Beli",
+          "Tukar Ganti",
+          "Hadiah",
+          "Serahan",
+          "Musnah"
+        ],
+        "forms": {
+          "KEW.PA-19": "Perakuan Pelupusan",
+          "KEW.PA-21": "Borang Pelupusan Aset Alih",
+          "KEW.PA-22": "Sijil Penyaksian Pemusnahan",
+          "KEW.PA-23": "Sijil Pelupusan Aset Alih",
+          "KEW.PA-32": "Laporan Pelupusan Aset Alih"
+        }
+      },
+      "penalty": {
+        "text": "boleh dihukum penjara tidak melebihi lima (5) tahun dan denda tidak kurang dari satu ratus ribu Ringgit Malaysia (RM100,000) dan tidak melebihi sepuluh juta Ringgit Malaysia (RM10 juta)",
+        "section": "Environmental Quality Act 1974, section 34B",
+        "source": "NRES reply in the Dewan Rakyat, 10 Feb 2026; the gazetted Act text was not read",
+        "url": "https://www.nres.gov.my/Parlimen/MQT/MQT%20-%20TUAN%20KHOO%20POAY%20TIONG%20[KOTA%20MELAKA]%20-%2010%20FEBRUARI%202026.pdf"
+      }
+    }
+  }
+}

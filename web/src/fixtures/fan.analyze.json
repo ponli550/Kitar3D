@@ -1,0 +1,28 @@
+{
+  "session_id": "1096f56f-2ea7-400f-99d6-80b7210f11d2",
+  "item": {
+    "category": "standing fan",
+    "brand": null,
+    "model": null,
+    "confidence": 0.9,
+    "visible_damage": [],
+    "notes": "Mock: recognised from the text, the photo was not read.",
+    "source": "mock"
+  },
+  "model_id": "standing-fan",
+  "match": "category",
+  "kind": null,
+  "aspects": [
+    "repair",
+    "sell",
+    "upcycle",
+    "recycle"
+  ],
+  "what_if": [
+    "end_of_life"
+  ],
+  "message": null,
+  "face": {
+    "mood": "thinking"
+  }
+}

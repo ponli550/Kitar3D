@@ -1,0 +1,8 @@
+.k-decision { display: inline-flex; align-items: center; gap: var(--k-space-2); font-size: var(--k-text-xs); font-weight: 600; padding: 2px var(--k-space-2); border-radius: var(--k-radius-sm); border: 1px solid var(--k-line); }
+.k-decision::before { content: ""; width: 10px; height: 10px; border-radius: 2px; }
+.k-decision--ai { background: var(--k-ai-bg); color: var(--k-ai); }
+.k-decision--ai::before { background: var(--k-ai); }
+.k-decision--code { background: var(--k-code-bg); color: var(--k-code); }
+.k-decision--code::before { background: var(--k-code); }
+.k-decision--io { background: var(--k-io-bg); color: var(--k-muted); }
+.k-decision--io::before { border: 1px solid var(--k-muted); }
