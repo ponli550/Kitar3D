@@ -1,8 +1,23 @@
 # Agent loop: design
 
-Status: design only. Nothing here is built. Owners: Neoh and Celine.
+Status: built 6 Dec (issue #3), for Agent 1 in the "two agents" direction in `plan.txt`. Owners: Neoh and Celine. Code: `backend/src/agent.js`. Tests: `backend/test/agent.test.js` (scripted stand-in model) and `agent-mock.test.js` (offline, over HTTP). Not yet run against the real ILMU service.
 
-**On hold since the change of direction on 5 Dec.** This design was written for the household repair path (finding a fault in a fan). The written-off device path that is now the pitch uses no AI beyond naming the device, so this loop is not needed for the demo. It is kept as the design for the repair path, should that return.
+## What was built, and how it differs from the design below
+
+| Design | Built |
+|---|---|
+| `identify_appliance` + `lookup_library` | `identify_appliance` returns the library entry (faults, parts) with the item, as the pitch-run note below suggests |
+| `request_photo` + `verify_part` | One tool, `check_part_photo`: pauses for a close photo of the named part, then the vision model answers `confirmed`, `not_confirmed` or `unclear`. A confirmed part is marked `faulty` and highlighted in the twin |
+| `decide_path` | `report_fault`: the model names one known fault id; code builds steps, links, numbers and the repair-worth tier (issue #4, `src/worth.js`), then every rule in `hooks.js` runs |
+| `update_twin` | Done by code from the part check and the report, not a tool the model calls |
+| `handoff` | As designed: a job card with the item, answers, part checks and tools used |
+
+- `POST /api/agent/start` `{photo, text, max_steps, unplugged}`: `photo` is base64 or a data URL. `max_steps` defaults to 8 and is clamped to 1..8.
+- `POST /api/agent/reply` `{agent_id, answer | photo | unplugged: true}`.
+- Every response has `status` (`waiting_user`, `done`, `handoff`), `waiting_for` (`answer`, `part_photo`, `unplugged`), `question`, `trace`, `mode`, and once done the checked `suggestion`, `hook_log` and patched `model`. `session_id` works with `/api/aspect/*`, so "not worth fixing" can go straight to `upcycle`.
+- `mode` is `agent` (ILMU picks the tools), `single_call` (fallback, labelled), or `mock` (no key: a fixed offline policy so the page can run; never present it as the agent).
+- Only the first tool call in a turn is run; the others get an error back.
+- Outcome ranking (G16) is not built.
 
 This replaces the three-role, fourteen-tool outline in `plan.txt` ("AGENTIC AI UPGRADE") with a smaller version that fits the time left and reuses the backend that exists. Read [backend.md](backend.md) first.
 
@@ -91,7 +106,7 @@ Every step appends one entry, and the whole array is returned with each response
 - `decide_path` returns no teardown steps until `unplugged: true` has been sent.
 - When item confidence is under 0.6, only `ask_user`, `request_photo` and `handoff` are allowed.
 - The second `not_confirmed` from `verify_part` forces `handoff`. This is a counter in code, not a line in the prompt.
-- The nine existing rules run on the output of `decide_path` unchanged.
+- The existing rules run on the output of `decide_path` (built: `report_fault`) unchanged.
 - `max_steps` defaults to 8. The pitch sends 4. Reaching the cap ends in `handoff`, never in a hang.
 - If the loop fails, or the model returns no tool call twice, the backend falls back to the existing two-call path and marks the trace `mode: "single_call"`. The page shows this. A fixed sequence is not an agent loop and must not be presented as one.
 

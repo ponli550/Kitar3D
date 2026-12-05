@@ -65,6 +65,42 @@ Never invent a fault id. Never give repair steps, prices or links.`;
     links: Array.isArray(out.links) ? out.links : [], source: 'ilmu' };
 }
 
+// ---- agent loop (issue #3) ----
+
+// One turn of the agent loop: the text model either calls one of the tools or answers in text.
+// Tools are {name, description, inputSchema}; the same list the loop runs.
+export async function chatTools(messages, tools) {
+  const res = await fetch(`${BASE}/chat/completions`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
+    body: JSON.stringify({
+      model: TEXT_MODEL, messages, temperature: 0, tool_choice: 'auto',
+      tools: tools.map(t => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.inputSchema } })),
+    }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!res.ok) throw new Error(`ILMU ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const msg = (await res.json()).choices?.[0]?.message || {};
+  return { content: typeof msg.content === 'string' ? msg.content : '', tool_calls: Array.isArray(msg.tool_calls) ? msg.tool_calls : [] };
+}
+
+const VERDICTS = ['confirmed', 'not_confirmed', 'unclear'];
+
+// A close photo of one part: does it show the suspected fault?
+export async function verifyPart({ imageBase64, mime = 'image/jpeg', part, category, faults = [] }) {
+  if (!KEY) return { verdict: 'unclear', seen: 'Mock: no vision model is connected, so the part photo was not read.', source: 'mock' };
+  const prompt = `You check a close photo of one part of a ${category}: the ${String(part).replace(/_/g, ' ')}.
+Faults this part can have: ${JSON.stringify(faults)}
+Reply with JSON only: {"verdict": "confirmed" | "not_confirmed" | "unclear", "seen": string (one short sentence of what is visible)}
+"confirmed" only if the photo clearly shows the fault. If the photo is blurred or shows another part, say "unclear".`;
+  const out = await chat(VISION_MODEL, [{ role: 'system', content: prompt },
+    { role: 'user', content: [{ type: 'text', text: 'Part photo.' }, { type: 'image_url', image_url: { url: `data:${mime};base64,${imageBase64}` } }] }]);
+  return { verdict: VERDICTS.includes(out.verdict) ? out.verdict : 'unclear', seen: String(out.seen || '').slice(0, 300), source: 'ilmu' };
+}
+
+// For the offline agent policy: the same keyword match the mock diagnosis uses.
+export const mockSuspects = (model, text) => mockDiagnose(model, text);
+
 // ---- mock ----
 
 // Keyword at the start of a word, so "tik" does not match "elektrik".

@@ -48,14 +48,17 @@ test('repair: steps are withheld until the user confirms it is unplugged', async
   assert.equal(r2.model.joints.find(j => j.name === 'housing_screws').value, 0.12);
   assert.ok(r2.suggestion.links.length > 0 && r2.suggestion.links.every(l => isAllowedUrl(l.url)));
   assert.deepEqual(validateSuggestion(r2.suggestion), []);
+  assert.equal(r2.suggestion.worth.tier, 'diy_repair');
+  assert.equal(r2.suggestion.numbers.find(n => n.id === 'repair_ratio_pct').value, 11.6);
 });
 
-test('repair: a burnt motor is denied and handed over to recycle', async () => {
+test('repair: a burnt motor is not worth fixing and is handed over to upcycle (Agent 2)', async () => {
   const a = await analyze({ text: 'fan has a burning smell and smoke' });
   const r = await runAspect('repair', { session_id: a.session_id, confirm: { unplugged: true } });
   assert.equal(r.decision, 'deny');
   assert.equal(r.suggestion.steps.length, 0);
-  assert.equal(r.suggestion.next_aspect, 'recycle');
+  assert.equal(r.suggestion.next_aspect, 'upcycle');
+  assert.equal(r.suggestion.worth.tier, 'not_worth_fixing');
 });
 
 test('unknown item: no model, no aspects', async () => {

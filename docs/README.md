@@ -27,6 +27,7 @@ Kitar3D is now aimed at organisations that hold written-off electrical equipment
 | Device data: laptop, desktop PC, smartphone, inkjet printer, microwave oven | Entered from published tables, with links | Irfan |
 | Factors: recovery, burning, grid, dioxins | Entered where a source exists; circuit boards, batteries and displays have none | Irfan |
 | Backend: repair path (fan) | Built and tested; not part of the pitch | Irfan |
+| Backend: diagnosis agent loop with trace (#3), repair-worth 50% rule (#4) | Built, tested with a scripted stand-in model; not yet run against the real ILMU service. Fan labour cost has no source yet, so shop-repair faults return "cannot decide" | Neoh |
 | Hi3D API client | Built; the API account has 0 credits, so nothing has been generated | Irfan |
 | Agent loop | On hold, see [agent-loop.md](agent-loop.md) | Neoh, Celine |
 | Pitch slides | Brief rewritten for the new direction in [slides.md](slides.md) | Bashirah |

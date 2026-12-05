@@ -70,6 +70,14 @@ export function feedback({ session_id, aspect, outcome, note }) {
   return { saved: true, next_aspect: next, face: face(outcome === 'worked' ? 'done' : 'next') };
 }
 
+// The agent loop opens a session once it has identified the item, so the
+// other aspects (/api/aspect/upcycle and the rest) work on the same item.
+export function openSession({ item, model_id, text = '', org_type = 'household' }) {
+  const session_id = randomUUID();
+  sessions.set(session_id, { item, model_id, text, org_type, history: [] });
+  return session_id;
+}
+
 // Test seam: point a session at a device without going through the AI.
 export function __setModelForTest(session_id, model_id, item) {
   const s = sessions.get(session_id);

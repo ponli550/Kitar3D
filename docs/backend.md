@@ -32,6 +32,8 @@ The AI is asked for two small things: what the item is, and which known fault fi
 |---|---|---|
 | `POST /api/analyze` | `image_base64`, `mime`, `text` (any of) | `session_id`, `item`, `model_id`, available paths |
 | `POST /api/aspect/:name` | `session_id`, optional `text`, `confirm: {unplugged: true}` | `decision`, `suggestion`, `hook_log`, patched `model`, `face` |
+| `POST /api/agent/start` | `photo` (base64 or data URL), `text`, `max_steps` (default and limit 8) | `agent_id`, `status`, `waiting_for`, `question`, `trace`; once done the checked `suggestion`. See [agent-loop.md](agent-loop.md) |
+| `POST /api/agent/reply` | `agent_id` and one of `answer`, `photo`, `unplugged: true` | same as start |
 | `POST /api/feedback` | `session_id`, `aspect`, `outcome` (`worked`, `not_worked`, `skipped`) | `next_aspect` |
 | `GET /api/models/:id` | | parts, joints, faults |
 | `GET /api/health` | | whether the real AI and Hi3D are configured |
@@ -69,7 +71,7 @@ Every suggestion passes all nine. Each writes a line to `hook_log`.
 | Sourced numbers only | Numbers without a source, and prices in the AI's text, are removed |
 | Allowed model changes only | The AI may change `status`, `highlight` and a joint's `value` within limits |
 | No burning flame-retardant plastic | Such parts are taken out of the burning route |
-| Repair worth it | A fault marked not worth repairing is denied and handed over |
+| Repair worth it | The 50% rule in `src/worth.js` (repair cost over the price of a new unit, upper part cost). DIY-safe part under 50%: approve. Not DIY-safe and part + labour under 50%: teardown steps removed, job card added. Otherwise: deny, hand over to `upcycle`. A missing price gives `cannot_decide` naming the figure, never a guess. The working and sources are in `suggestion.worth`; the ratio is in `numbers` |
 
 ## Keys
 
