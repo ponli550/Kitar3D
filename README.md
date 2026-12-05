@@ -78,12 +78,15 @@ npm test
 | `POST /api/hi3d/split` | Splits a 3D model into parts, with the same price approval |
 | `GET /api/hi3d/task` | Status and download link of a Hi3D job |
 | `GET /api/hi3d/balance` | Hi3D credits left, and credits spent since the server started |
+| `POST /api/concept` | Takes an upcycle session (or a design JSON and the user's inventory) and returns a 2D concept image of its design, or a clear state when there is none |
+| `POST /api/concept/revise` | Takes the user's typed change; the upcycle agent revises the design, code checks it, and a new image is made |
+| `GET /api/concept` | One version of a design and its image, for the history strip and for Hi3D |
 
 The AI is asked only which known fault fits and for a short summary. Steps, links and numbers are built by code from the model file and a table of sourced figures. Every suggestion then passes a set of rules (`src/hooks.js`) that approve it, rewrite it, ask the user a question, or deny it. Each response carries the rule log.
 
 Hi3D calls cost credits, so the server sends nothing until the caller approves the exact price, checks the balance first, and stops at a spending cap (`HI3D_MAX_CREDITS_PER_RUN`).
 
-What is not done: there is no page; no 3D model has been generated, and the Hi3D client is tested only against a local stand-in server; the device masses come from products made between 2005 and 2016; the recovery figures are US figures; no price data for used parts has been entered; no person has followed the upcycling guides; the endpoints have no login or rate limit; one description of a laptop has been run through the real AI, which is not an accuracy test.
+What is not done: there is no page; no image model has been chosen for the concept image; no 3D model has been generated, and the Hi3D client is tested only against a local stand-in server; the device masses come from products made between 2005 and 2016; the recovery figures are US figures; no price data for used parts has been entered; no person has followed the upcycling guides; the endpoints have no login or rate limit; one description of a laptop has been run through the real AI, which is not an accuracy test.
 
 ### API keys for team members
 

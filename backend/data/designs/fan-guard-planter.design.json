@@ -1,0 +1,29 @@
+{
+  "note": "Hand-written example from plan.txt (fan guard + plastic jar as a hanging planter), in the design JSON the upcycle agent writes (src/design.js). For tests and for showing the concept image without running the agent. Sizes are estimates; measure the demo fan.",
+  "model_id": "standing-fan",
+  "inventory": {
+    "materials": ["plastic jar", "string", "old cloth"],
+    "tools": ["scissors", "soldering iron"]
+  },
+  "design": {
+    "title": "Hanging planter",
+    "what_it_is": "A planter made from the fan's front guard with a plastic jar inside, hung by string.",
+    "use": { "place": "hanging", "holds": "a small plant by the window" },
+    "size_cm": { "w": 42, "h": 70, "d": 42 },
+    "pieces": [
+      { "id": "basket", "source": "device_part", "ref": "front_guard", "role": "basket that holds the pot", "qty": 1 },
+      { "id": "pot", "source": "material", "ref": "plastic jar", "role": "pot for soil", "qty": 1, "size_cm": { "w": 12, "h": 15, "d": 12 } },
+      { "id": "hanger", "source": "material", "ref": "string", "role": "hanging strings", "qty": 3, "size_cm": { "w": 1, "h": 60, "d": 1 } }
+    ],
+    "joints": [
+      { "id": "pot_in_basket", "a": "pot", "b": "basket", "fastener": "string tied through the grille", "tool": "scissors" },
+      { "id": "hang", "a": "hanger", "b": "basket", "fastener": "knots on the rim", "tool": "hands" }
+    ],
+    "tools": ["scissors", "soldering iron"],
+    "steps": [
+      { "n": 1, "text": "Melt three small drain holes in the bottom of the jar.", "pieces": ["pot"], "tool": "soldering iron", "warning": null },
+      { "n": 2, "text": "Set the jar in the middle of the guard and tie it to the grille with string.", "pieces": ["pot", "basket"], "tool": "scissors", "warning": null },
+      { "n": 3, "text": "Knot three strings to the guard rim and tie their ends together to hang it.", "pieces": ["hanger", "basket"], "tool": "hands", "warning": null }
+    ]
+  }
+}

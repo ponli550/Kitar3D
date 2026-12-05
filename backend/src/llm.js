@@ -2,10 +2,11 @@
 // keyword-based mock answers instead so the pipeline can run offline.
 //
 // The AI is asked for small JSON objects:
-//   perceive -> what is in the photo
-//   diagnose -> which known fault ids fit, a short summary, search words
-//   design   -> an upcycle design body (src/upcycle.js); code checks it with
-//               validateDesign before it is stored, and adds routes and links
+//   perceive           -> what is in the photo
+//   diagnose           -> which known fault ids fit, a short summary, search words
+//   design             -> an upcycle design body (src/upcycle.js); code checks it with
+//                         validateDesign before it is stored, and adds routes and links
+//   checkConceptImage  -> what a concept image shows (code decides whether it matches)
 // It is never asked for links or numbers. Code builds those.
 
 const KEY = process.env.ILMU_API_KEY || '';
@@ -15,7 +16,7 @@ const TEXT_MODEL = process.env.ILMU_TEXT_MODEL || 'ilmu-v3.1';
 
 export const llmMode = () => (KEY ? 'ilmu' : 'mock');
 
-async function chat(model, messages, { temperature = 0 } = {}) {
+export async function chat(model, messages, { temperature = 0 } = {}) {
   const res = await fetch(`${BASE}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
@@ -68,6 +69,27 @@ Never invent a fault id. Never give repair steps, prices or links.`;
   return { suspects: Array.isArray(out.suspects) ? out.suspects : [], summary: String(out.summary || ''),
     questions: Array.isArray(out.questions) ? out.questions.map(String) : [], patch: Array.isArray(out.patch) ? out.patch : [],
     links: Array.isArray(out.links) ? out.links : [], source: 'ilmu' };
+}
+
+// ---- upcycle concept image (issue #7) ----
+
+const checkPrompt = (design, partNames) => `You check a concept image of a handmade object against its design.
+The object is "${design.title}", made only from: ${partNames.join('; ')}.
+Reply with JSON only:
+{"shows_object": boolean (the image shows one handmade object like this),
+ "electrical_visible": boolean (true if you see any motor, power cord, plug, electrical wiring, switch, circuit board, battery, bulb or lamp; a metal fan guard or grille is not electrical),
+ "unexpected_items": string[] (materials or objects in the object itself that are not in the list; ignore the plain background and what the object holds for its purpose: ${design.use?.holds || design.what_it_is || 'not given'}),
+ "missing_parts": string[] (parts from the list you cannot see)}
+Describe only what is visible. Do not judge style.`;
+
+// Returns what the vision model saw. Whether that is a match is decided in code.
+export async function checkConceptImage({ design, partNames, image }) {
+  if (!KEY) return { source: 'mock', checked: false };
+  const out = await chat(VISION_MODEL, [{ role: 'system', content: checkPrompt(design, partNames) },
+    { role: 'user', content: [{ type: 'text', text: 'Check this concept image.' }, { type: 'image_url', image_url: { url: `data:${image.mime};base64,${image.base64}` } }] }]);
+  const list = v => (Array.isArray(v) ? v.map(String).slice(0, 10) : []);
+  return { source: 'ilmu', checked: true, shows_object: out.shows_object !== false, electrical_visible: out.electrical_visible === true,
+    unexpected_items: list(out.unexpected_items), missing_parts: list(out.missing_parts) };
 }
 
 // ---- mock ----

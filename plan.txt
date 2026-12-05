@@ -950,3 +950,29 @@ Hi3D facts behind this design (checked 6 Dec):
 - Hi3D blog, built-in text-to-image in the web app: https://www.hitem3d.ai/blog/Hi3D-Text-to-Image-to-3D-Full-Workflow-From-Prompt-to-Printable-3D-Model-%E2%80%93-One-Click-No-Detours/
 - Fabbaloo, Hi3D text to image to 3D, about 5 minutes: https://www.fabbaloo.com/news/hi3d-announced-a-new-3d-print-workflow-for-ai-generated-models
 - SAYS, fan coil RM150-300: see the sources of the "ONE WE GO" section above.
+
+
+UPDATE (6 Dec 2026) - UPCYCLE AGENT, DESIGN CHECK AND CONCEPT IMAGE BUILT (issues #5, #6, #7)
+Backend only; see docs/backend.md. Built in three separate sessions, then merged into
+one design format, one check and one revise loop.
+- Upcycle agent (#5): POST /api/upcycle/start, /reply, /revise, GET /api/upcycle/inventory.
+  Splits the device (electrical parts to scrap or e-waste, safe parts to the agent), takes
+  the user's materials and tools (defaults from section 03 above, plus their own), asks at
+  most 2 questions, writes the design JSON (src/design.js, the only design format) and
+  revises it. Without an ILMU key an offline designer answers.
+- Design check (#6): src/design-check.js is the only place for the rules: owned items
+  only, no electrical parts or wiring, no opening a do-not-open part. The agent's
+  validator calls it; so do the hooks and POST /api/design/check. Hot or sharp tools
+  (soldering iron, hot glue gun, cutter) get a safety warning on a passing design.
+- Concept image (#7): POST /api/concept (from an upcycle session), /api/concept/revise,
+  GET /api/concept. The image prompt is built in code from the checked design; the
+  user's words go only to the agent. A vision check redraws once, then withholds a
+  picture that shows an electrical part or anything not in the design. Caption on every
+  picture: "Concept image. Your result will look rougher." No image service, a failing
+  one, or a failed check gives a clear state, plus a sketch drawn by code.
+- Image model STILL NOT CHOSEN. Hi3D API: no text-to-image. ILMU: unknown; run
+  scripts/image-check.mjs with the team key (one command). Any service that speaks the
+  OpenAI Images format works by setting IMAGE_MODEL (and IMAGE_BASE_URL, IMAGE_API_KEY).
+- Not built: Hi3D from the approved picture, the 3D build steps, saving a recipe.
+- 73 tests pass on Node 24, against local stand-ins only. No design or picture has been
+  made by a real model yet.

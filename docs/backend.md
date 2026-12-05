@@ -45,6 +45,9 @@ The AI is asked for two small things: what the item is, and which known fault fi
 | `POST /api/upcycle/reply` | `upcycle_id`, `answers` (one string per question) | same, with the design |
 | `POST /api/upcycle/revise` | `upcycle_id`, `request` (the change in the user's words) | same, `changed`, the new revision |
 | `GET /api/upcycle/:id` | | the latest answer plus every revision in `history` |
+| `POST /api/concept` | `design`, `inventory` (`materials`, `tools`) | checked design, `image` with a `state`, sketch, history, trace |
+| `POST /api/concept/revise` | `concept_id`, `change` (the user's words) | revised design and new `image`, or `revision.state` saying why not |
+| `GET /api/concept` | `concept_id`, optional `version` | that version's design and image |
 
 ## Files
 
@@ -155,7 +158,7 @@ POST /api/upcycle/revise  revise_design    agent writes revision n+1 with "chang
 
 Every step is in `trace` (`tool`, `by`: code / ilmu / mock / user, `ok`, `errors`, `ms`). It is the real log of the run.
 
-Electrical parts never enter a design. A part is electrical when its model file says `"electrical": true`; files without the flag fall back to its name, route and material. Parts marked `do_not_open` or `data_bearing` are kept out too. Where they go is set by code: for a household a copper motor goes to a scrap buyer, everything else electrical to a registered e-waste centre or licensed recovery; for government and schools, everything goes to licensed recovery. A high-voltage device answers `not_offered`.
+Electrical parts never enter a design. A part is electrical when its model file says `"electrical": true`; files without the flag fall back to its name and route (`isElectrical` in `src/design-check.js`, the one definition). Parts marked `do_not_open` or `data_bearing` are kept out too. Where they go is set by code: for a household a copper motor goes to a scrap buyer, everything else electrical to a registered e-waste centre or licensed recovery; for government and schools, everything goes to licensed recovery. A high-voltage device answers `not_offered`.
 
 ### Design JSON (`kitar3d.design/1`)
 
@@ -172,28 +175,70 @@ The agent writes only these fields; anything else it sends is dropped.
 | `steps` | `{n, text, pieces, tool, warning}` |
 | `changes` | On a revision: what changed |
 
-Code adds `schema`, `id` (`<upcycle_id>:r<n>`), `revision`, `based_on`, `model_id`, `source` (ilmu, mock, template_fallback), `recovery`, `leftover` (safe parts the design did not use, with their route) and a caption.
+Code adds `schema`, `id` (`<upcycle_id>:r<n>`), `revision`, `based_on`, `model_id`, `source` (ilmu, mock, template_fallback), `recovery`, `leftover` (safe parts the design did not use, with their route), `safety_warnings` (from the design check) and a caption.
 
-`validateDesign` rejects a design when: a field is missing or the wrong shape; a device part is electrical or not a safe part of this device; a material or tool is not in the user's inventory; a joint or step names a piece that does not exist, or a step uses a tool the design does not list; a piece is never used in a step; steps are not numbered 1..n (2 to 12 steps); or the text needs wiring or mains power (lamps, bulbs, LEDs, plugs).
+This is the only design format. The design check (#6), the concept image (#7) and Hi3D read it.
 
-Not done here: whether a tool is used safely (soldering iron only to melt holes, with a ventilation warning; hot glue with a burn warning) is the design check, issue #6. The 2D concept image (issue #7) and Hi3D (issue #8) read this JSON; they are not built.
+`validateDesign` (in `src/design.js`) checks the shape: a field is missing or the wrong shape; a joint or step names a piece that does not exist, or a step uses a tool the design does not list; a piece is never used in a step; steps are not numbered 1..n (2 to 12 steps); a device part that is sealed or holds data is used. For the rules it calls `checkDesign` (next section), so a design the agent stores has passed both.
+
+Not built: Hi3D from the approved picture, and the step-by-step 3D build view.
 
 Not proven: no design has been written by the real ILMU model. The stand-in test proves the reject-and-retry loop on the live code path, not that the model designs well. The offline designer knows three designs (hanging planter, desk organiser, wall memo board) and a few revision words in English and Malay. Part sizes are estimates. Upcycle sessions live in memory like the others.
+
 ## Design check (issue #6, 6 Dec)
 
-An upcycle design is checked by code, not by the AI, before any image or 3D model is made from it. `checkDesign(design, { model, inventory })` in `src/design-check.js` rejects a design that:
+An upcycle design is checked by code, not by the AI, before it is stored, drawn or sent to Hi3D. `checkDesign(design, { model, inventory })` in `src/design-check.js` is the only place for these rules. It reads the agent's design JSON (above) and rejects a design that:
 
 | Rule | Rejected when |
 |---|---|
 | `owned_items_only` | a material or tool is not in the user's inventory (`hands` needs no listing), or a part is not a part of the device |
-| `no_electrical_parts` | it uses a part with `electrical: true` (fan: motor, capacitor, thermal fuse, switch panel, power cord) |
+| `no_electrical_parts` | it uses a part with `electrical: true` (fan: motor, capacitor, thermal fuse, switch panel, power cord), or its text needs wiring or mains power (lamps, bulbs, LEDs, plugs) |
 | `no_opening_sealed_parts` | it opens a part marked `do_not_open`. Using such a part whole is allowed |
-| `valid_design` | `parts`, `materials`, `tools` or `steps` is missing, or no device part is used |
+| `valid_design` | `pieces`, `tools` or `steps` is missing, or no device part is used |
 
-Every failure is returned at once, each with the rule, the item and a sentence the agent can act on. Items are checked both in the design's lists and inside each step, so a tool slipped into a step is caught. Names are compared without case, spaces, `_` or `-`.
+Every failure is returned at once, each with the rule, the item, where it was found (`piece pot`, `joint j1`, `step 4`) and a sentence the agent can act on. Items are checked in the pieces, the design's tool list, each joint and each step, so a tool slipped into a step is caught. Device parts are pieces with `source: "device_part"`; a design may also list parts it takes apart in `opens` (whole design or per step). Names are compared without case, spaces, `_` or `-`.
+
+A design that passes also gets `warnings` for hot or sharp tools, with the steps they are used in: soldering iron (only to melt holes in plastic, never on wires; fumes, so ventilate), hot glue gun (burns), cutter (cut away from the hands). Warnings never reject. The agent stores them on the design as `safety_warnings`.
 
 The same check runs as the `checkedDesignOnly` hook on any suggestion with a `design`, and as `POST /api/design/check`. Code that makes an image or a Hi3D model calls `assertDesignOk()`, which throws a 422 with the reasons.
 
-The design fields read here (`title`, `parts`, `materials`, `tools`, `opens`, `steps[].parts/materials/tools/opens`) are provisional until the full design schema of issue #5. A part in another device file without an `electrical` flag counts as electrical when its route is `hazardous` or its name looks electrical (motor, board, cable, battery, drive ...); this errs towards rejecting.
+A part in another device file without an `electrical` flag counts as electrical when its route is `hazardous` or its name looks electrical (motor, board, cable, battery, drive ...); this errs towards rejecting.
 
-Not covered: the plan's third check, unsafe tool use (soldering iron only to melt holes, with a ventilation warning; hot glue with a burn warning). Issue #6 replaced it with the do-not-open rule.
+## Upcycle concept image (issue #7, added 6 Dec)
+
+The user sees a picture of the upcycle design and types changes until satisfied.
+
+```
+upcycle_id (the agent's latest design, already checked)
+   or a design JSON + model_id + inventory, checked here with validateDesign
+   -> build_prompt      code: built from the checked JSON only, cleaned to letters and simple punctuation
+   -> make_image        image service (OpenAI Images format)
+   -> verify_image      vision model says what it sees; code decides match or mismatch
+                        mismatch: redraw once with a stricter line, then withhold the picture
+typed change
+   -> revise_design     the upcycle agent (reviseUpcycle) writes revision n+1, checked as in the agent section
+                        (the user's words go there, never to the image model)
+   -> new picture as above
+```
+
+`POST /api/concept` takes `{upcycle_id}` (how the app uses it) or `{design, model_id, inventory}` to draw a design once. Only a concept started from an upcycle session can be revised; the other answers 409.
+
+| File | Job |
+|---|---|
+| `src/image.js` | Image client. Never throws for a service problem; returns a state |
+| `src/concept.js` | Prompt, vision verdict, redraw, hand-off of changes to the agent, code-drawn sketch, versions |
+| `data/designs/fan-guard-planter.design.json` | Hand-written example in the agent's design format, for tests and for drawing without the agent |
+| `scripts/image-check.mjs` | Lists the models the configured service offers; `--generate` makes one test picture |
+
+`image.state` is one of:
+
+| State | Meaning | Picture |
+|---|---|---|
+| `ready` | Made, and checked or not checked (`check.verdict`: `match` or `not_checked`) | yes, with the caption "Concept image. Your result will look rougher." |
+| `unavailable` | No image service set up (`IMAGE_MODEL` empty) | no |
+| `failed` | The service refused, timed out, or sent something that is not an image | no |
+| `check_failed` | Two pictures showed an electrical part or something not in the design | no |
+
+`revision.state` is `applied`, `unchanged` (the agent refused or did not understand the change; `message` says why) or `failed`. With no ILMU key the offline designer answers the revision. Every response carries `sketch_svg`, a plain drawing made by code from the design, for when there is no picture, and a `trace` of the steps run. At most 8 revisions per design; the last 4 versions keep their picture.
+
+Not proven: no image model has been chosen or called. Hi3D's API has no text-to-image endpoint. Whether ILMU serves images is unknown (`scripts/image-check.mjs` answers it with the team key), and the personal-points Hi3D MCP tool list has not been read. Tests run against a local stand-in only.
