@@ -50,6 +50,7 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/fleet') return send(res, 200, fleet(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/feedback') return send(res, 200, feedback(await readJson(req)));
     // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
+    if (req.method === 'GET' && pathname === '/api/hi3d/usage') return send(res, 200, hi3d.usage());
     if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, await hi3d.balance());
     if (req.method === 'GET' && pathname === '/api/hi3d/task') return send(res, 200, await hi3d.task(Object.fromEntries(searchParams)));
     if (req.method === 'POST' && pathname === '/api/hi3d/generate') return send(res, 200, await hi3d.generate(await readJson(req)));

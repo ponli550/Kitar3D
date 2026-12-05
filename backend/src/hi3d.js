@@ -4,7 +4,21 @@
 // Every create call costs credits, so none is sent until the caller repeats
 // the quoted price back (approve_credits). Same idea as the other hooks:
 // the software proposes, the user approves.
+import { appendFileSync, readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
 import { HttpError } from './errors.js';
+
+// Usage ledger: one line per paid Hi3D job, so the team can show what was spent and on what.
+// Jobs run outside this server (the Hi3D connector) are added to the same file by hand, marked via: "connector".
+const LEDGER = () => process.env.HI3D_USAGE_FILE || path.join(import.meta.dirname, '..', 'data', 'hi3d-usage.jsonl');
+function record(entry) {
+  if (process.env.NODE_TEST_CONTEXT) return; // test runs spend nothing and are not usage
+  try { appendFileSync(LEDGER(), JSON.stringify({ at: new Date().toISOString(), via: 'api', ...entry }) + '\n'); } catch (e) { console.error('Hi3D usage not recorded:', e.message); }
+}
+export function usage() {
+  const entries = existsSync(LEDGER()) ? readFileSync(LEDGER(), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+  return { entries, totals: { jobs: entries.length, credits: entries.reduce((a, e) => a + (Number(e.credits) || 0), 0) } };
+}
 
 const BASE = () => (process.env.HI3D_BASE_URL || 'https://api.hitem3d.ai').replace(/\/$/, '');
 const ACCESS = () => (process.env.HI3D_ACCESS_KEY || '').trim();
@@ -90,6 +104,7 @@ export async function generate({ image_base64, mime = 'image/jpeg', model, resol
   if (q.textured) form.set('pbr', '1');
   const d = await call('/open-api/v1/submit-task', { method: 'POST', form });
   spent += q.credits;
+  record({ kind: 'generate', task_id: d.task_id, credits: q.credits, model: q.model, resolution: q.resolution, textured: q.textured });
   return { status: 'submitted', kind: 'generate', task_id: d.task_id, quote: q };
 }
 
@@ -108,6 +123,7 @@ export async function split({ mesh_url, mesh_base64, level = 'medium', approve_c
   form.set('format', GLB);
   const d = await call('/open-api/v1/split/create-task', { method: 'POST', form });
   spent += q.credits;
+  record({ kind: 'split', task_id: d.task_id, credits: q.credits });
   return { status: 'submitted', kind: 'split', task_id: d.task_id, quote: q };
 }
 
