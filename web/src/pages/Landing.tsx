@@ -3,6 +3,8 @@ import { DecisionBadge, type DecisionKind } from '../components/DecisionBadge';
 import { PartsSheet } from '../components/PartsSheet';
 import { Hi3dShowcase, type Hi3dWork } from '../components/Hi3dShowcase';
 import { CostSheet } from '../components/CostSheet';
+import { FleetReport, type FleetData } from '../components/FleetReport';
+import { SavedRecipes, type SavedRecipe } from '../components/SavedRecipes';
 import { ScrollScene, type SceneShape } from '../components/ScrollScene';
 import { setSound, whoosh, thud } from '../sound';
 import type { ModelPart } from '../types';
@@ -24,11 +26,11 @@ const LIMITS = [
   'No 3D model of the device yet. The parts view is a schematic.',
   'No resale price is shown: no checked source for one has been found.',
   'No shop labour cost yet, so "take it to a shop" is never the verdict.',
-  'No accounts. Nothing is saved after the session.',
+  'No accounts. A saved recipe stays in this browser only.',
 ];
 
 /** The page that says what Kitar3D is. The device list comes from the server; nothing on this page is a made-up figure. */
-export function Landing({ models, serverDown = false, sample = null, work = null }: { work?: Hi3dWork | null; models: { id: string; category: string }[] | null; serverDown?: boolean; sample?: { category: string; links: ModelPart[] } | null }) {
+export function Landing({ models, serverDown = false, sample = null, work = null, example = null, saved, onRemoveSaved, creditPrice = '' }: { creditPrice?: string; work?: Hi3dWork | null; example?: { input: string; report: FleetData } | null; saved?: SavedRecipe[]; onRemoveSaved?: (id: string) => void; models: { id: string; category: string }[] | null; serverDown?: boolean; sample?: { category: string; links: ModelPart[] } | null }) {
   const [active, setActive] = useState(-1);
   const [sound, setSoundOn] = useState(false);
   const last = useRef(-1);
@@ -99,7 +101,22 @@ export function Landing({ models, serverDown = false, sample = null, work = null
       )}
 
       {work && <Hi3dShowcase work={work} />}
-      {work && <CostSheet product={work.title} jobs={work.jobs} notRecorded={['ILMU AI calls (not recorded yet)']} />}
+      {work && <CostSheet key={creditPrice} creditPrice={creditPrice} product={work.title} jobs={work.jobs} notRecorded={['ILMU AI calls (not recorded yet)']} />}
+
+      {example && (
+        <section className="k-land__org" aria-label="For organisations">
+          <header className="k-land__orghead">
+            <p className="k-land__kicker">For organisations</p>
+            <h2 className="k-land__orgtitle">One write-off list in, one report out</h2>
+            <p>A worked example. This list was sent to the server, and every figure below is the server's answer for it, burning what-if included.</p>
+            <pre className="k-land__input" aria-label="Example asset list">{example.input.trim()}</pre>
+            <a className="k-button" href="#/assets">Check your own list</a>
+          </header>
+          <FleetReport report={example.report} />
+        </section>
+      )}
+
+      {saved && onRemoveSaved && <SavedRecipes recipes={saved} onRemove={onRemoveSaved} />}
 
       <section className="k-land__grid">
         <div className="k-card">

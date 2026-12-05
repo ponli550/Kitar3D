@@ -12,8 +12,8 @@ const amount = (s: string) => { const n = Number(s); return s.trim() !== '' && N
  * Credits come from the usage record. The price of a credit and the bought materials are typed in by the maker:
  * Kitar3D has no source for either, so it never fills them in. Costs it cannot see are listed, not counted as zero.
  */
-export function CostSheet({ product, jobs, notRecorded = [] }: { product: string; jobs: CostJob[]; notRecorded?: string[] }) {
-  const [rate, setRate] = useState('');
+export function CostSheet({ product, jobs, notRecorded = [], creditPrice = '' }: { product: string; jobs: CostJob[]; notRecorded?: string[]; /** The price saved in Settings, used as the starting value. */ creditPrice?: string }) {
+  const [rate, setRate] = useState(creditPrice);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [nextId, setNextId] = useState(1);
   const credits = jobs.reduce((a, j) => a + j.credits, 0);

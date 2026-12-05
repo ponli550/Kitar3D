@@ -1,13 +1,15 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../.storybook/preview';
 import { Make3DPanel } from './Make3DPanel';
-import type { Hi3dQuote, Hi3dUsage } from '../types';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage } from '../types';
+import work from '../../public/hi3d/work.json';
 import needs from '../fixtures/hi3d.needs-approval.json';
 import balance from '../fixtures/hi3d.balance.json';
 import usage from '../fixtures/hi3d.usage.json';
 
 // The price is the backend's own quote, the balance is the real balance of the team's Hi3D API account when captured,
-// and the usage line is the project's ledger. No story shows a running or finished job: none has been paid for yet.
+// and the usage line is the project's ledger. The running and finished stories use the project's one real 3D job. It was paid for
+// through the Hi3D connector, not this server, so its id, credits and model file are real but are put into the server's task shape by hand.
 const meta = preview.meta({
   component: Make3DPanel,
   args: { hasConcept: false, quote: null, balance: null, task: null, usage: usage as Hi3dUsage, onQuote: fn(), onApprove: fn() },
@@ -34,3 +36,22 @@ export const PriceShownNotEnoughCredits = meta.story({
   },
 });
 export const BalanceNotReadable = meta.story({ args: { quote: needs.quote as Hi3dQuote, balance: null, error: 'Hi3D is not configured. Set HI3D_ACCESS_KEY and HI3D_SECRET_KEY.' } });
+
+const job = work.jobs[1];
+const task = (over: Partial<Hi3dTask>): Hi3dTask => ({ kind: 'generate', task_id: job.task_id, state: 'processing', url: null, cover_url: null, credits_consumed: null, done: false, ...over });
+
+export const JobRunning = meta.story({
+  args: { quote: needs.quote as Hi3dQuote, balance: balance.credits, task: task({}) },
+  play: async ({ canvas }) => { await expect(canvas.getByRole('status')).toHaveTextContent('Hi3D is building the model'); },
+});
+
+export const JobDone = meta.story({
+  args: { quote: needs.quote as Hi3dQuote, balance: balance.credits, task: task({ state: 'success', done: true, url: work.model, credits_consumed: job.credits }) },
+  play: async ({ canvas }) => { await expect(canvas.getByRole('img', { name: /3D model/ })).toBeVisible(); await expect(canvas.getByText(new RegExp(job.task_id))).toBeVisible(); },
+});
+
+/** The server's own answer for a failed job: Hi3D refunds it, so no credits are counted. */
+export const JobFailed = meta.story({
+  args: { quote: needs.quote as Hi3dQuote, balance: balance.credits, task: task({ state: 'failed', done: true, credits_consumed: 0, message: 'generate failed' }) },
+  play: async ({ canvas }) => { await expect(canvas.getByRole('alert')).toHaveTextContent('Hi3D could not build the model: generate failed'); },
+});

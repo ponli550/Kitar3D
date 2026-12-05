@@ -6,17 +6,26 @@ import type { StartInput } from './components/StartForm';
 import { Shell, type Route } from './pages/Shell';
 import { Landing } from './pages/Landing';
 import type { Hi3dWork } from './components/Hi3dShowcase';
+import type { SavedRecipe } from './components/SavedRecipes';
 import { DiagnosisView } from './pages/DiagnosisView';
 import { UpcycleView } from './pages/UpcycleView';
 import { FleetView } from './pages/FleetView';
 import { WrittenOffView } from './pages/WrittenOffView';
+import { SettingsView, type SettingsProps } from './pages/SettingsView';
 
-const routeOf = (hash: string): Route => (hash.startsWith('#/item') ? 'item' : hash.startsWith('#/assets') ? 'assets' : 'about');
+const routeOf = (hash: string): Route => (hash.startsWith('#/item') ? 'item' : hash.startsWith('#/assets') ? 'assets' : hash.startsWith('#/settings') ? 'settings' : 'about');
 const NONE: Inventory = { materials: [], tools: [] };
 type WrittenOff = { analysis: Analysis; aspect: Aspect; result: AspectResult | null; confirm: Record<string, boolean> };
 type Make3D = { source: { mime: string; image_base64: string } | null; quote: Hi3dQuote | null; balance: number | null; task: Hi3dTask | null; usage: Hi3dUsage | null };
 const NO_3D: Make3D = { source: null, quote: null, balance: null, task: null, usage: null };
 type Upcycle = { handover: Handover; options: (Inventory & { note?: string }) | null; inventory: Inventory; run: UpcycleRun | null; check: CheckResult | null; concept: Concept | null; approved: boolean };
+
+// The list behind the landing page's worked example. It is sent to the server as it is; the figures shown are the server's.
+const EXAMPLE_LIST = 'jenis,kuantiti\nKomputer Riba,10\nKomputer Meja,5\nTelefon Bimbit,20\n';
+const SAVED_KEY = 'kitar3d.recipes';
+const PRICE_KEY = 'kitar3d.hi3d-credit-price';
+const readPrice = () => { try { return localStorage.getItem(PRICE_KEY) ?? ''; } catch { return ''; } };
+const readSaved = (): SavedRecipe[] => { try { const v = JSON.parse(localStorage.getItem(SAVED_KEY) ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
 
 // All state and every request live here. The pages below only show what they are given.
 export default function App() {
@@ -31,12 +40,19 @@ export default function App() {
   const [m3d, setM3d] = useState<Make3D>(NO_3D);
   const [work, setWork] = useState<Hi3dWork | null>(null);
   const [sample, setSample] = useState<{ category: string; links: ModelPart[] } | null>(null);
+  const [example, setExample] = useState<{ input: string; report: FleetData } | null>(null);
+  const [saved, setSaved] = useState<SavedRecipe[]>(readSaved);
+  const [creditPrice, setCreditPrice] = useState(readPrice);
+  const [spend, setSpend] = useState<{ balance: SettingsProps['balance']; usage: Hi3dUsage | null }>({ balance: null, usage: null });
+  const savePrice = (v: string) => { setCreditPrice(v); try { localStorage.setItem(PRICE_KEY, v); } catch { /* storage is off: the price lasts for this visit only */ } };
+  const keep = (next: SavedRecipe[]) => { setSaved(next); try { localStorage.setItem(SAVED_KEY, JSON.stringify(next)); } catch { /* storage is off: the list lasts for this visit only */ } };
 
   useEffect(() => {
     const on = () => { setRoute(routeOf(location.hash)); setError(null); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
     api.health().then(setHealth, () => setHealth('down'));
     api.model('standing-fan').then(setSample, () => setSample(null));
+    api.fleet({ csv: EXAMPLE_LIST, org_type: 'government' }).then(report => setExample({ input: EXAMPLE_LIST, report }), () => setExample(null));
     // The record of what the team made with Hi3D: a static file next to the picture and the model it lists.
     fetch('/hi3d/work.json').then(r => (r.ok ? r.json() : null)).then(setWork, () => setWork(null));
     return () => window.removeEventListener('hashchange', on);
@@ -91,7 +107,15 @@ export default function App() {
   });
 
   let page;
-  if (route === 'about') page = <Landing models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} />;
+  const accepted = up?.concept?.design ?? up?.run?.design ?? null;
+  // The settings page reads the balance and the usage record each time it is opened.
+  useEffect(() => {
+    if (route !== 'settings') return;
+    api.hi3dBalance().then(balance => setSpend(s => ({ ...s, balance })), () => setSpend(s => ({ ...s, balance: null })));
+    api.hi3dUsage().then(usage => setSpend(s => ({ ...s, usage })), () => setSpend(s => ({ ...s, usage: null })));
+  }, [route]);
+  if (route === 'settings') page = <SettingsView server={health} balance={spend.balance} usage={spend.usage} creditPrice={creditPrice} onCreditPrice={savePrice} />;
+  else if (route === 'about') page = <Landing creditPrice={creditPrice} models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} example={example} saved={saved} onRemoveSaved={id => keep(saved.filter(r => r.id !== id))} />;
   else if (route === 'assets') page = (
     <FleetView report={report} busy={busy} error={error} onReset={() => setReport(null)}
       onSubmit={(input: { csv: string; org_type: OrgType }) => go(() => api.fleet(input), setReport)} />
@@ -105,6 +129,9 @@ export default function App() {
       onRevise={change => up.concept && go(() => api.conceptRevise({ concept_id: up.concept!.concept_id, change }), concept => patchUp({ concept }))}
       onApprove={() => { patchUp({ approved: true }); setM3d(NO_3D); void api.hi3dUsage().then(usage => setM3d(m => ({ ...m, usage })), () => {}); }}
       make3d={{ quote: m3d.quote, balance: m3d.balance, task: m3d.task, usage: m3d.usage, onQuote: quote3d, onApprove: approve3d }}
+      creditPrice={creditPrice}
+      saved={!!accepted && saved.some(r => r.id === accepted.id)}
+      onSave={() => accepted && keep([{ id: accepted.id, title: accepted.title, what_it_is: accepted.what_it_is, pieces: accepted.pieces.length, steps: accepted.steps.length, tools: accepted.tools, saved_at: new Date().toISOString() }, ...saved.filter(r => r.id !== accepted.id)])}
       onBack={() => { setUp(null); setError(null); }} />
   );
   else if (off) page = (

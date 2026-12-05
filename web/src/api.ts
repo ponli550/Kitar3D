@@ -51,7 +51,7 @@ export const api = {
   upcycleReply: (body: { upcycle_id: string; answers: string[] }) => call<UpcycleRun>('/api/upcycle/reply', body),
   designCheck: (body: { session_id?: string; model_id?: string; design: Design; inventory: Inventory }) => call<CheckResult>('/api/design/check', body),
   conceptStart: (body: { upcycle_id: string }) => call<Concept>('/api/concept', body),
-  hi3dBalance: () => call<{ credits: number }>('/api/hi3d/balance'),
+  hi3dBalance: () => call<{ credits: number; spent_this_run: number; cap_this_run: number }>('/api/hi3d/balance'),
   hi3dUsage: () => call<Hi3dUsage>('/api/hi3d/usage'),
   // Without approve_credits this only returns the price. With it, the job is sent and the credits are spent.
   hi3dGenerate: (body: { image_base64: string; mime: string; approve_credits?: number }) =>

@@ -2,6 +2,10 @@ import preview from '../../.storybook/preview';
 import { expect } from 'storybook/test';
 import { ModelViewer } from './ModelViewer';
 import work from '../../public/hi3d/work.json';
+import fan from '../fixtures/agent.diy.done.json';
+import type { ModelPart } from '../types';
+
+const parts = fan.model.links.map(l => ({ ...l, status: 'ok', highlight: false })) as ModelPart[];
 
 const meta = preview.meta({ component: ModelViewer, args: { title: work.title, credit: 'drag to turn' } });
 
@@ -20,3 +24,14 @@ export const FileMissing = meta.story({
     await expect(await canvas.findByRole('alert', {}, { timeout: 10000 })).toHaveTextContent('could not be loaded');
   },
 });
+
+/** No model file: the flat parts diagram from the device's parts list, with the current step's part marked. */
+export const NoModelFallsBackToParts = meta.story({
+  args: { src: null, title: fan.model.category, parts, activePart: parts[0].name },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('img', { name: /3D model/ })).toBeNull();
+    await expect(canvas.getAllByText(new RegExp(parts[0].name.replace(/_/g, ' '), 'i')).length).toBeGreaterThan(0);
+  },
+});
+
+export const NothingToShow = meta.story({ args: { src: null, title: 'Unknown item' } });

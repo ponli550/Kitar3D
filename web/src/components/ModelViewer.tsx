@@ -2,10 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mountStage, reducedMotion } from '../three/stage';
+import { PartsSheet } from './PartsSheet';
+import type { ModelPart } from '../types';
 import './ModelViewer.css';
 
-/** Shows one generated 3D model (a GLB file). It says so while loading and when the file cannot be read; it never shows a stand-in. */
-export function ModelViewer({ src, title, credit }: { src: string; title: string; credit?: string }) {
+/**
+ * Shows one generated 3D model (a GLB file). With no file it shows the flat parts diagram instead, with the current step's part marked;
+ * it never shows a stand-in model. A generated model is one solid mesh, so a single part cannot be marked on it.
+ */
+export function ModelViewer({ src, title, credit, parts, activePart }: { src?: string | null; title: string; credit?: string; parts?: ModelPart[]; activePart?: string | null }) {
+  if (!src) return parts?.length ? <PartsSheet title={title} parts={parts} activePart={activePart} /> : <p className="k-card k-muted">No 3D model and no parts list to show.</p>;
+  return <GlbViewer src={src} title={title} credit={credit} />;
+}
+
+function GlbViewer({ src, title, credit }: { src: string; title: string; credit?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   // Share of the file received so far, 0 to 100. Null until the server says how big the file is.

@@ -1,0 +1,11 @@
+.k-guide { display: grid; gap: var(--k-space-3); }
+.k-guide p { margin: 0; max-width: 68ch; }
+.k-guide__address { display: grid; gap: 4px; }
+.k-guide__address span, .k-guide__label { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; font-weight: 600; }
+.k-guide code { font-family: var(--k-font-num); font-size: var(--k-text-sm); padding: 2px var(--k-space-2); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); overflow-wrap: anywhere; justify-self: start; }
+.k-guide__steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; }
+.k-guide__steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: 2px var(--k-space-3); padding: var(--k-space-3) 0; border-top: var(--k-rule) solid var(--k-line-soft); }
+.k-guide__steps li::before { content: counter(step); grid-row: span 2; font-family: var(--k-font-display); font-weight: 700; font-size: var(--k-text-xl); line-height: 1; }
+.k-guide__steps span { font-size: var(--k-text-sm); }
+.k-guide__run { display: grid; gap: var(--k-space-2); padding: var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); }
+.k-guide__run ul { margin: 0; padding-left: var(--k-space-4); font-size: var(--k-text-sm); }

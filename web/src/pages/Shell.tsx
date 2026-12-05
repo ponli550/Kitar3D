@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import './pages.css';
 
-export type Route = 'about' | 'item' | 'assets';
+export type Route = 'about' | 'item' | 'assets' | 'settings';
 const NAV: { route: Route; href: string; label: string }[] = [
   { route: 'about', href: '#/', label: 'What it is' },
   { route: 'item', href: '#/item', label: 'One item' },
   { route: 'assets', href: '#/assets', label: 'Asset list' },
+  { route: 'settings', href: '#/settings', label: 'Settings' },
 ];
 
 /** The frame around every page: name, the two ways in, and what the server is running on. */

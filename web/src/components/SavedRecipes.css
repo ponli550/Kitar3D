@@ -1,0 +1,6 @@
+.k-saved { display: grid; gap: var(--k-space-3); }
+.k-saved__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.k-saved__list li { display: flex; gap: var(--k-space-4); justify-content: space-between; align-items: start; padding: var(--k-space-3) 0; border-top: var(--k-rule) solid var(--k-line-soft); }
+.k-saved__list p { margin: 2px 0 0; font-size: var(--k-text-sm); }
+.k-saved__meta { font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); }
+.k-saved__remove { font: inherit; font-size: var(--k-text-sm); font-weight: 600; padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; cursor: pointer; }

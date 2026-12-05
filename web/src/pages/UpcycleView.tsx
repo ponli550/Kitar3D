@@ -17,6 +17,8 @@ export type UpcycleProps = {
   run: UpcycleRun | null; check: CheckResult | null; concept: Concept | null; approved?: boolean; busy?: boolean; error?: string | null;
   /** The Hi3D decision, shown once the design is accepted. */
   make3d?: Omit<Make3DProps, 'hasConcept' | 'busy'> | null;
+  /** The accepted design is already kept in this browser. */
+  saved?: boolean; onSave?: () => void; creditPrice?: string;
   onInventory: (value: Inventory) => void; onStart: () => void; onAnswer: (answers: string[]) => void;
   onConcept: () => void; onRevise: (change: string) => void; onApprove: () => void; onBack: () => void;
 };
@@ -52,13 +54,16 @@ export function UpcycleView(p: UpcycleProps) {
         {p.approved && (
           <section className="k-card k-page__approved">
             <span className="k-stamp">Design accepted</span>
-            <p>The build sheet below is your guide. It is kept for this session only: there is no saving to an account yet.</p>
-            <button type="button" className="k-page__reset" onClick={() => window.print()}>Print the build sheet</button>
+            <p>The build sheet below is your guide. There are no accounts: saving keeps it in this browser only.</p>
+            <div className="k-page__row">
+              <button type="button" className="k-page__reset" onClick={() => window.print()}>Print the build sheet</button>
+              {p.onSave && <button type="button" className="k-page__reset" disabled={p.saved} onClick={p.onSave}>{p.saved ? 'Saved on this device' : 'Save this recipe on this device'}</button>}
+            </div>
           </section>
         )}
         {p.approved && p.make3d && <Make3DPanel {...p.make3d} hasConcept={p.concept?.image.state === 'ready'} busy={p.busy} />}
         {p.approved && design && (
-          <CostSheet product={design.title}
+          <CostSheet creditPrice={p.creditPrice} product={design.title}
             jobs={p.make3d?.task && p.make3d.quote && p.make3d.task.state !== 'failed' ? [{ step: '3D model', task_id: p.make3d.task.task_id, credits: p.make3d.quote.credits }] : []}
             notRecorded={['ILMU AI calls (not recorded yet)', ...(p.concept?.image.state === 'ready' ? ['The concept picture (its price is not recorded)'] : [])]} />
         )}
