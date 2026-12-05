@@ -1,0 +1,9 @@
+.k-check { display: grid; gap: var(--k-space-3); }
+.k-check__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+.k-check--ok .k-check__stamp { color: var(--k-code); }
+.k-check--refused .k-check__stamp { color: var(--k-danger); }
+.k-check__reasons { margin: 0; padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule-heavy) solid var(--k-danger); background: var(--k-danger-bg); color: var(--k-danger); font-weight: 600; }
+.k-check__reasons ul { margin: 0; padding-left: var(--k-space-5); display: grid; gap: var(--k-space-1); }
+.k-check__log { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--k-space-1) var(--k-space-4); font-size: var(--k-text-sm); }
+.k-check__decision { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; font-weight: 600; color: var(--k-code); }
+.k-check__rule--reject .k-check__decision { color: var(--k-danger); }

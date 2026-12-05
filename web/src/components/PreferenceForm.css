@@ -1,0 +1,6 @@
+.k-prefs { display: grid; gap: var(--k-space-4); border-left: var(--k-space-2) solid var(--k-ai); }
+.k-prefs__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+.k-prefs__q { display: grid; gap: var(--k-space-1); }
+.k-prefs__q label { font-weight: 600; }
+.k-prefs__q input { font: inherit; padding: var(--k-space-2); border: 0; border-bottom: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface); color: var(--k-text); border-radius: var(--k-radius); }
+.k-prefs__foot { display: flex; justify-content: end; }

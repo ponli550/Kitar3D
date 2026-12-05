@@ -1,0 +1,22 @@
+.k-concept { display: grid; gap: var(--k-space-3); }
+.k-concept__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); }
+/* A drawing frame with a title-block feel: ink border and graph-paper ground. */
+.k-concept__frame { border: var(--k-rule-heavy) solid var(--k-line); padding: var(--k-space-3); display: grid; gap: var(--k-space-3); justify-items: center; background-color: var(--k-surface); background-image: linear-gradient(var(--k-line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--k-line-soft) 1px, transparent 1px); background-size: 24px 24px; }
+.k-concept__frame img { max-width: 100%; max-height: 420px; display: block; }
+.k-concept__sketch { width: min(100%, 420px); background: var(--k-surface); border: var(--k-rule) solid var(--k-line); padding: var(--k-space-2); }
+.k-concept__noimage { margin: 0; justify-self: stretch; padding: var(--k-space-2) var(--k-space-3); background: var(--k-warning-bg); border: var(--k-rule) dashed var(--k-warning); color: var(--k-warning); font-weight: 600; }
+.k-concept__prompt { font-size: var(--k-text-sm); }
+.k-concept__prompt summary { cursor: pointer; }
+.k-concept__prompt p { margin: var(--k-space-2) 0 0; padding: var(--k-space-2); background: var(--k-surface-2); font-family: var(--k-font-num); font-size: var(--k-text-xs); white-space: pre-wrap; }
+.k-concept__unchanged { margin: 0; padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) solid var(--k-warning); background: var(--k-warning-bg); color: var(--k-warning); }
+.k-concept__form { display: grid; gap: var(--k-space-1); }
+.k-concept__form label { font-weight: 600; }
+.k-concept__row { display: flex; gap: var(--k-space-2); flex-wrap: wrap; }
+.k-concept__row input { font: inherit; flex: 1; min-width: 160px; padding: var(--k-space-2); border: var(--k-rule) solid var(--k-line); background: var(--k-surface); color: var(--k-text); border-radius: var(--k-radius); }
+.k-concept__revise { font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; padding: var(--k-space-2) var(--k-space-4); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface-2); color: var(--k-text); cursor: pointer; }
+.k-concept__revise:disabled { color: var(--k-muted); border-color: var(--k-line-soft); cursor: not-allowed; }
+.k-concept__history { margin: 0; padding: 0; list-style: none; font-size: var(--k-text-sm); display: grid; gap: var(--k-space-1); border-top: var(--k-rule) solid var(--k-line-soft); padding-top: var(--k-space-2); }
+.k-concept__v { font-family: var(--k-font-num); font-weight: 600; }
+.k-concept__foot { display: flex; justify-content: end; }
+.k-concept__figure { margin: 0; display: grid; gap: var(--k-space-2); justify-items: center; }
+.k-concept__figure figcaption { font-size: var(--k-text-sm); background: var(--k-surface); padding: 0 var(--k-space-2); }

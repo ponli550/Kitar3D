@@ -1,0 +1,21 @@
+{
+  "title": "Hanging planter from a standing fan",
+  "what": "A hanging planter: the fan guard becomes a wire cradle that holds a plastic jar as the pot.",
+  "picture": "/hi3d/planter-concept.png",
+  "model": "/hi3d/planter.glb",
+  "model_page": "https://www.hi3d.ai/3d-model/284aa4cacd524f3998f6880df477c647",
+  "jobs": [
+    {
+      "step": "Picture",
+      "task_id": "c3a0d6e4eb6e4605b236004ca22e8338",
+      "credits": 4,
+      "detail": "Text to picture (Nano-Banana 2). The prompt is built by code from the checked design."
+    },
+    {
+      "step": "3D model",
+      "task_id": "284aa4cacd524f3998f6880df477c647",
+      "credits": 45,
+      "detail": "Picture to 3D (Hi3D v3.0 quality, texture and PBR, GLB)."
+    }
+  ]
+}

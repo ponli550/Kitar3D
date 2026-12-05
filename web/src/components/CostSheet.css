@@ -1,0 +1,24 @@
+.k-cost { display: grid; gap: var(--k-space-4); padding: var(--k-space-4); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface); }
+.k-cost__head { display: grid; gap: 2px; }
+.k-cost__kicker, .k-cost__label { margin: 0; font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; font-weight: 600; }
+.k-cost__title { margin: 0; font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; font-size: var(--k-text-lg, 1.5rem); line-height: 1.1; }
+.k-cost__table { width: 100%; border-collapse: collapse; font-size: var(--k-text-sm); }
+.k-cost__table caption { text-align: left; padding-bottom: var(--k-space-2); font-weight: 600; }
+.k-cost__table th, .k-cost__table td { text-align: left; padding: var(--k-space-2); border-top: var(--k-rule) solid var(--k-line-soft); vertical-align: top; }
+.k-cost__table tfoot th, .k-cost__table tfoot td { border-top: var(--k-rule) solid var(--k-line); font-weight: 700; }
+.k-cost__table .k-cost__num { text-align: right; font-family: var(--k-font-num); }
+.k-cost__id { font-family: var(--k-font-num); font-size: var(--k-text-xs); overflow-wrap: anywhere; }
+.k-cost__field, .k-cost__row label { display: grid; gap: 4px; font-size: var(--k-text-sm); font-weight: 600; }
+.k-cost__field small { font-weight: 400; color: var(--k-muted); }
+.k-cost input { font: inherit; font-weight: 400; padding: var(--k-space-2); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; border-radius: 0; max-width: 100%; }
+.k-cost__field input { width: 12rem; font-family: var(--k-font-num); }
+.k-cost__materials { display: grid; gap: var(--k-space-3); margin: 0; padding: var(--k-space-3); border: var(--k-rule) solid var(--k-line-soft); }
+.k-cost__materials legend { padding: 0 var(--k-space-2); font-weight: 600; font-size: var(--k-text-sm); }
+.k-cost__empty { margin: 0; font-size: var(--k-text-sm); color: var(--k-muted); }
+.k-cost__row { display: grid; grid-template-columns: 1fr 9rem auto; gap: var(--k-space-3); align-items: end; }
+.k-cost__add, .k-cost__remove { font: inherit; font-size: var(--k-text-sm); font-weight: 600; padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; cursor: pointer; justify-self: start; }
+.k-cost__floor { display: grid; gap: var(--k-space-2); padding: var(--k-space-3); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-bg); }
+.k-cost__floor p, .k-cost__floor ul { margin: 0; }
+.k-cost__floor ul { padding-left: var(--k-space-4); font-size: var(--k-text-sm); }
+.k-cost__figure { font-family: var(--k-font-display); font-weight: 700; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1; }
+@media (max-width: 560px) { .k-cost__row { grid-template-columns: 1fr; } }

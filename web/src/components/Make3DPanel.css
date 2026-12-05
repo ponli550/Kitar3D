@@ -1,0 +1,15 @@
+.k-make3d { display: grid; gap: var(--k-space-3); }
+.k-make3d__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--k-space-3); flex-wrap: wrap; padding-bottom: var(--k-space-2); border-bottom: var(--k-rule-heavy) solid var(--k-line); }
+.k-make3d__by { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); }
+.k-make3d p { margin: 0; }
+.k-make3d__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--k-space-3); }
+.k-make3d__alt { font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; padding: var(--k-space-2) var(--k-space-4); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface-2); color: var(--k-text); cursor: pointer; }
+.k-make3d__alt:disabled { color: var(--k-muted); border-color: var(--k-line-soft); cursor: not-allowed; }
+.k-make3d__quote { display: grid; gap: var(--k-space-2); justify-items: start; }
+/* The price is printed like the total on a receipt. */
+.k-make3d__price { font-family: var(--k-font-num); font-size: var(--k-text-md); }
+.k-make3d__price span { font-size: var(--k-text-xl); font-weight: 600; }
+.k-make3d__error { justify-self: stretch; padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule-heavy) solid var(--k-danger); background: var(--k-danger-bg); color: var(--k-danger); font-weight: 600; }
+.k-make3d__running { padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) dashed var(--k-line); font-family: var(--k-font-num); font-size: var(--k-text-sm); }
+.k-make3d__usage { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--k-space-2); padding-top: var(--k-space-2); border-top: var(--k-rule) solid var(--k-line-soft); font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); }
+.k-make3d__usage strong { color: var(--k-text); }

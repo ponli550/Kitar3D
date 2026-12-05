@@ -1,0 +1,22 @@
+.k-sheet { display: grid; gap: var(--k-space-3); }
+.k-sheet__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--k-space-2); }
+.k-sheet__note { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-muted); }
+.k-sheet__svg { width: 100%; height: auto; display: block; }
+.k-sheet__cell rect { fill: var(--k-surface-2); stroke: var(--k-line); stroke-width: 1.5; transition: fill var(--k-fast) var(--k-ease); }
+.k-sheet__cell circle { fill: var(--k-surface); stroke: var(--k-line); stroke-width: 1.5; }
+.k-sheet__cell text { font-family: var(--k-font-num); font-size: 10px; font-weight: 600; fill: var(--k-text); text-anchor: middle; dominant-baseline: central; }
+.k-sheet__cell--unweighed rect { fill: var(--k-surface); stroke-dasharray: 4 3; }
+.k-sheet__cell .k-sheet__hatchfill { fill: url(#k-sheet-hatch); stroke: none; }
+.k-sheet__hatch { stroke: var(--k-line-soft); stroke-width: 2; }
+.k-sheet__cell--suspect rect:first-child { fill: var(--k-accent); }
+.k-sheet__cell--active rect:first-child { stroke-width: 4; }
+.k-sheet__cell--active circle { fill: var(--k-line); }
+.k-sheet__cell--active text { fill: var(--k-surface); }
+.k-sheet__legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--k-space-1) var(--k-space-4); font-size: var(--k-text-sm); }
+.k-sheet__legend li { display: grid; grid-template-columns: 26px 1fr; column-gap: var(--k-space-2); align-items: baseline; padding: 2px 0; border-bottom: var(--k-rule) solid var(--k-line-soft); }
+.k-sheet__legend li[aria-current] { border-bottom: var(--k-rule-heavy) solid var(--k-line); }
+.k-sheet__n { grid-row: span 2; font-family: var(--k-font-num); font-weight: 600; text-align: center; border: var(--k-rule) solid var(--k-line); border-radius: 50%; width: 24px; height: 24px; line-height: 22px; font-size: var(--k-text-xs); align-self: center; }
+.k-sheet__item--suspect .k-sheet__n { background: var(--k-accent); }
+.k-sheet__name { font-weight: 600; }
+.k-sheet__meta { grid-column: 2; font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); }
+.k-sheet__legend .k-tag { grid-column: 2; justify-self: start; }

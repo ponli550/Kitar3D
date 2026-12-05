@@ -1,0 +1,17 @@
+.k-hi3d { display: grid; gap: var(--k-space-4); padding-top: var(--k-space-6); border-top: var(--k-rule-heavy) solid var(--k-line); }
+.k-hi3d__head { display: grid; gap: var(--k-space-2); }
+.k-hi3d__head p { margin: 0; max-width: 60ch; }
+.k-hi3d__kicker { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; font-weight: 600; }
+.k-hi3d__title { margin: 0; font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1; }
+.k-hi3d__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--k-space-4); align-items: start; }
+.k-hi3d__picture { margin: 0; border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface); }
+.k-hi3d__picture img { display: block; width: 100%; height: 420px; object-fit: cover; }
+.k-hi3d__picture figcaption { padding: var(--k-space-2) var(--k-space-3); border-top: var(--k-rule) solid var(--k-line); font-size: var(--k-text-sm); }
+.k-hi3d__jobs { list-style: none; margin: 0; padding: 0; border-top: var(--k-rule) solid var(--k-line); background: var(--k-bg); }
+.k-hi3d__jobs li { display: grid; grid-template-columns: 140px 1fr; gap: 2px var(--k-space-4); padding: var(--k-space-2) 0; border-bottom: var(--k-rule) solid var(--k-line-soft); font-size: var(--k-text-sm); }
+.k-hi3d__step { grid-row: span 2; font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; font-size: var(--k-text-md); }
+.k-hi3d__id { font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .k-hi3d__jobs li { grid-template-columns: 1fr; } .k-hi3d__step { grid-row: auto; } }
+.k-hi3d__closed { display: grid; gap: var(--k-space-3); align-content: center; justify-items: start; min-height: 420px; padding: var(--k-space-5); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface); }
+.k-hi3d__closed p { margin: 0; }
+.k-hi3d__note { font-size: var(--k-text-sm); color: var(--k-muted); }
