@@ -435,7 +435,7 @@ Waste-to-energy is not a project on its own (see the reasons below). It is the l
 
 01 / WHAT THE USER SEES ON THE DECISION SCREEN
 a) Burn vs fix comparison, calculated for their appliance from the JSON:
-   - "Burning this fan's plastic: about 3-4 kWh, enough to run the fan for about 60-70 hours (about a week at 8-10 hours a day; 2-3 days only if it runs non-stop)."
+   - "Burning this fan's plastic: about 4 kWh, enough to run the fan for about 75 hours (about a week at 8-10 hours a day; about 3 days only if it runs non-stop)."
    - "Fixing the capacitor (about RM5-15): years more use."
    - Headline: "Burning it gives you about 65 hours of breeze. Fixing it gives you years." ("3 days" assumed the fan runs non-stop, so don't use it.)
    - Always labelled as an estimate.
@@ -520,7 +520,7 @@ Each path leads to the next state, and the user taps a path to see its outcome. 
 - Upcycle: the parts become a new product (planter, wall decor, storage). The loop continues, outside the appliance.
 - Recycle: clean PP/ABS is shredded and turned into pellets for new plastic products. Quality drops with each cycle (downcycling). Saves about 1.1-3.6 kg CO2e per kg compared with today's mix of burning and landfill (EU JRC). Compared with making new plastic, the saving is about 0.15-1.5 kg CO2e per kg.
 - Burn (waste-to-energy):
-  - About 2.4 kWh of electricity per kg (40 MJ/kg x 22% / 3.6). For the fan that is about 3-4 kWh, which runs it for about 60-70 hours.
+  - About 2.4 kWh of electricity per kg (40 MJ/kg x 22% / 3.6). For the fan the backend computes 4.1 kWh and 75 hours, from 1.6 kg of plastic in the template (estimated masses; weigh the real fan).
   - About 3 kg of CO2 released per kg of PP (PP is about 86% carbon). The net figure after crediting the energy is about 1.8 kg CO2e per kg for mixed plastic (BASF LCA, an industry source).
   - The remaining ash goes to landfill.
   - FR-marked plastic must not be burned (dioxins and furans).
@@ -684,3 +684,64 @@ Impact, kept in three groups on the slide:
 - Not tested: how well Hi3D rebuilds a small broken part (capacitor, knob) from one phone photo. Test it together with the split test.
 - Not chosen yet: the LLM for the agent. It needs vision and tool calling; check its cost, since organisers provide no API tokens.
 - Unanswered organiser questions: one project winning both a main award and the Hi3D award; rules on pre-built code and assets; final criteria and prizes.
+
+================================================================
+BACKEND BUILT (5 Dec 2026) - NO UI YET
+================================================================
+Where: backend/ (Node, no dependencies). Run: npm start, npm test.
+
+Build order status
+1. ILMU check ........ done from the docs (OpenAI-compatible, images, JSON mode).
+2. Contracts ......... done. item.json, suggestion.json (src/contracts.js).
+3. Repair aspect ..... done. Hand-written fan model: 13 parts, 11 joints, 6 faults.
+4. Hooks ............. done. 9 rules, each writes to a log returned with the answer.
+5. Page .............. NOT started (on purpose).
+6. Second aspect ..... done: sell, recycle, end_of_life. upcycle is a placeholder.
+
+Pipeline as built
+photo/text -> /api/analyze -> item.json -> match model (category or alias)
+ -> /api/aspect/<name> -> AI picks fault ids only -> code builds steps, links, numbers
+ -> hooks (approve / rewrite / ask / deny) -> patched model JSON + mood for the mascot
+ -> /api/feedback -> "not worked" hands over to the next aspect
+Order of the circle: repair -> sell -> upcycle -> recycle -> end_of_life.
+
+Rules in force
+- Only fault ids from the model file.           - Template links only (AI links dropped).
+- High-voltage appliance: no teardown.          - Numbers only from the sourced table.
+- Item confidence under 0.6: ask.               - AI may change only status, highlight, joint value.
+- No steps until "unplugged" is confirmed.      - Flame-retardant plastic never goes to burning.
+- Repair not worth it (burnt motor): deny, hand over to recycle.
+
+Tests: 15 pass. One of them runs the real ILMU client against a local stand-in
+server that returns bad output (invented fault, price, link, forbidden model edit).
+
+NOT proven yet
+- No call to the real ILMU service (no key on this machine). Model names unverified.
+- No photo has been read by a vision model. Without a key, the item is guessed from the text.
+- Hi3D: not connected to the backend (endpoint answers 501). No mesh files exist.
+- Part masses and most part prices are own estimates.
+- Repair steps (including discharging the capacitor) were written by us; a repair
+  technician must check them before the demo.
+- Sessions live in memory; a restart loses them.
+
+Mascot / 3D site (later): each response has face.mood (thinking, curious, happy,
+warning, confused, proud). The page will draw the character from it, PandAI-style.
+Hi3D as a user feature (print or design own models): planned, after the page.
+
+UPDATE (5 Dec 2026, later) - ILMU LIVE, HI3D API CLIENT
+- ILMU key added. Real run done: photo of a fan -> "standing fan", brand "Hatari"
+  read correctly from the photo, symptom "motor dengung tapi bilah tak berpusing"
+  -> capacitor_failed, approved by the hooks. A kettle photo -> "electric kettle",
+  no model, no steps. One photo each: this shows the path works, not how accurate it is.
+- Models (from GET /v1/models): vision = ilmu-vision-v1.3 (about 1.5-2.5 s),
+  text = ilmu-v3.1 (about 1 s). ilmu-v3.1 also reads photos but took about 6 s.
+- Hi3D now through its API, not only the MCP tools: backend/src/hi3d.js.
+  Sign in with Access Key + Secret Key -> token -> submit photo -> poll -> GLB link (valid 1 hour).
+  Prices: photo to 3D 45 credits (30 without texture), split 20, 1 credit = USD 0.02.
+  Rule: nothing is submitted until the exact price is approved; balance is checked;
+  the server stops at HI3D_MAX_CREDITS_PER_RUN (default 200).
+- Still NOT proven: no real Hi3D API call yet (HI3D_ACCESS_KEY / HI3D_SECRET_KEY not set).
+  Tests: 21 pass; Hi3D ones use a local stand-in server.
+- Risk for a public demo: the endpoints have no login. Anyone with the address could
+  spend ILMU calls, and Hi3D credits up to the cap. Keep the cap low or add a demo password.
+
