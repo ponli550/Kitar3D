@@ -11,6 +11,9 @@
 // designer answers instead, and the trace and the design say so.
 import { randomUUID } from 'node:crypto';
 import { chatJson, llmMode } from './llm.js';
+import { reviewDesign } from './design-review.js';
+import { checkDesign } from './design-check.js';
+import { stability } from './stability.js';
 import { getModel } from './library.js';
 import { getSession } from './pipeline.js';
 import { HttpError } from './errors.js';
@@ -24,6 +27,10 @@ export const sessions = new Map();
 const MAX_ATTEMPTS = 3;   // design writes per turn before falling back
 const MAX_QUESTIONS = 2;  // questions the agent may ask in total
 const MAX_REVISIONS = 10;
+// Times the reviewer may send a first design back. Measured on 6 Dec 2026 with two allowed, over four real designs: the
+// second redraft never raised the best score, and each one added about 8 seconds. One is kept.
+const MAX_REDRAFTS = 1;
+const REVIEW_BUDGET_MS = 60000; // no new redraft is started after this long in the review loop
 const ORG_TYPES = ['household', 'government', 'school', 'company', 'ngo'];
 
 export const inventoryDefaults = () => ({ ...defaultInventory(), note: 'Tick what you have and add your own. Hands are always available.' });
@@ -39,10 +46,15 @@ Safe parts of the device (the only device parts you may use): ${JSON.stringify(s
 Parts you must never use or suggest reusing (electrical or sealed; they go to recovery): ${JSON.stringify(blocked)}
 Materials the user owns: ${JSON.stringify(sess.inventory.materials)}
 Tools the user owns: ${JSON.stringify(sess.inventory.tools)} (hands are always available: write "hands")
+Design like a product designer, not like a recycling leaflet:
+- Give it one clear everyday job, and let each part's shape be the reason it is used (a round guard frames or holds, a pole lifts, a wide base steadies).
+- Make the proportions look intended, and give it a short name a person could say out loud.
+- If the user has not asked for a particular thing, pass over the first idea that comes to mind and offer the one a stranger would want to own.
 Rules:
 - Use only the safe parts, owned materials and owned tools above. Do not add paint, nails, wood, screws or anything not listed.
 - Nothing that needs electricity or wiring: no lamps, lights, LEDs, motors or plugs.
 - 2 to ${LIMITS.steps} steps a beginner can follow. Sizes in centimetres, based on the part sizes given.
+- A program computes whether the object stands up from each piece's size_cm, rests_on and offset_cm, and the part masses. Give all three for every piece, truthfully. At least one piece rests on "ground". Put the widest, heaviest piece lowest; a tall narrow piece on a small foot falls.
 - Add a short warning to any step that uses a hot or sharp tool.
 - No prices, no links, no brand names.
 - Write the text in the language of the user's answers (Malay or English).
@@ -50,7 +62,7 @@ DESIGN is this JSON:
 {"title": string, "what_it_is": one or two sentences,
  "use": {"place": one of ${JSON.stringify(PLACES)}, "holds": what it holds or does},
  "size_cm": {"w": number, "h": number, "d": number},
- "pieces": [{"id": snake_case, "source": "device_part" or "material", "ref": a safe part name or an owned material, "role": string, "qty": whole number, "size_cm": optional {"w","h","d"}}],
+ "pieces": [{"id": snake_case, "source": "device_part" or "material", "ref": a safe part name or an owned material, "role": string, "qty": whole number, "size_cm": {"w","h","d"} as the piece is placed, where h is its vertical height, "rests_on": "ground" or the id of the piece it sits on, "offset_cm": optional {"x","y"} sideways shift of its centre from the centre of what it rests on}],
  "joints": [{"id": string, "a": piece id, "b": piece id, "fastener": string, "tool": an owned tool or "hands"}],
  "tools": [owned tools the design uses],
  "steps": [{"n": 1, "text": one instruction, "pieces": [piece ids], "tool": an owned tool, "hands" or null, "warning": string or null}]}
@@ -195,6 +207,74 @@ function finishMock(sess, out, tool, by, t0) {
   return { body, source: by };
 }
 
+/** What the user said they want, in their own words, for the reviewer. Null when they have said nothing. */
+function intention(sess, request) {
+  const p = sess.preferences, lines = [];
+  if (p.place) lines.push(`Place: ${p.place}`);
+  if (p.holds) lines.push(`It should hold or do: ${p.holds}`);
+  if (p.notes) lines.push(`Notes: ${p.notes}`);
+  for (const a of sess.answers) lines.push(`Asked "${a.question}", answered "${a.answer}"`);
+  if (request) lines.push(`Their latest change request, which the design must keep: ${request}`);
+  return lines.length ? lines.join('\n') : null;
+}
+
+/** One redraft asked for by the reviewer. Returns a design body that passes the code check, or null (the earlier draft stands). */
+async function redraft(sess, body, review, wants, physics) {
+  let t0 = Date.now();
+  const { changes, ...current } = body;
+  const messages = [{ role: 'system', content: systemPrompt(sess, 'revise') }, { role: 'user', content:
+    `Current design: ${JSON.stringify(current)}\n${physics?.computed ? `A program computed its stability: ${physics.text}${physics.larger_than_part.length ? ` Pieces larger than the part they come from: ${physics.larger_than_part.map(l => l.piece).join(', ')}.` : ''}\n` : ''}A reviewer found these problems:\n${review.problems.map(p => `- (${p.about}) ${p.text}${p.fix ? ` Fix: ${p.fix}` : ''}`).join('\n') || `- Low scores for: ${review.low.join(', ')}.`}\nWhat the user asked for, which must stay true: ${wants || 'nothing stated'}\nFix the problems and send the whole revised design.` }];
+  // Two tries: the second is told what the code check rejected in the first.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    let out;
+    try { out = await chatJson(messages, { temperature: 0.4 }); }
+    catch (err) { trace(sess, { tool: 'redraft_design', by: 'ilmu', attempt, ok: false, errors: [String(err.message).slice(0, 200)], ms: Date.now() - t0 }); return null; }
+    const raw = out?.design && typeof out.design === 'object' ? out.design : (Array.isArray(out?.pieces) ? out : null);
+    if (!raw) { trace(sess, { tool: 'redraft_design', by: 'ilmu', attempt, ok: true, result: 'unchanged', ms: Date.now() - t0 }); return null; }
+    const next = designBody(raw);
+    const errors = validateDesign(next, sess.ctx);
+    trace(sess, { tool: 'redraft_design', by: 'ilmu', attempt, ok: !errors.length, ...(errors.length ? { errors } : { result: next.title }), ms: Date.now() - t0 });
+    if (!errors.length) return next;
+    messages.push({ role: 'assistant', content: JSON.stringify(out) }, { role: 'user', content: `The design checker rejected it:\n- ${errors.join('\n- ')}\nSend the whole corrected JSON.` });
+    t0 = Date.now();
+  }
+  return null;
+}
+
+/**
+ * The review loop for a design the AI wrote and code accepted. The reviewer scores it; when a score is low, code sends it
+ * back to the designer, at most MAX_REDRAFTS times, and every redraft must pass the code check again before it is reviewed.
+ * A change the user asked for is reviewed but never redrafted: the reviewer does not undo the user's request.
+ * Returns the design body to keep and its review (null when the reviewer gave none).
+ */
+async function reviewLoop(sess, body, mode, request) {
+  const wants = intention(sess, request), started = Date.now();
+  const parts = sess.split.safe.map(p => ({ part: p.part, material: p.material, size_cm: p.size_cm }));
+  // A redraft can come back worse. Every reviewed draft is kept and the best one is shown: fewest low scores, then the highest total.
+  const drafts = [];
+  const rank = d => [(d.physics.computed && d.physics.falls ? 10 : 0) + d.review.low.length, -Object.values(d.review.scores).reduce((a, n) => a + (n ?? 0), 0)];
+  let review = null;
+  for (let redrafts = 0; ; redrafts++) {
+    const t0 = Date.now();
+    const physics = stability(body, sess.split.safe);
+    const r = await reviewDesign({ category: sess.category, design: body, checks: checkDesign(body, sess.ctx), physics, parts, withheld: sess.ctx.electrical, owned: sess.inventory, intention: wants });
+    trace(sess, { tool: 'review_design', by: 'ilmu', ok: !!r, ...(r ? { result: { verdict: r.verdict, scores: r.scores, problems: r.problems.map(p => p.text) } } : { errors: ['The reviewer gave no usable review. The design stands unreviewed.'] }), ms: Date.now() - t0 });
+    review = r && { ...r, by: 'ilmu', redrafts, stated: !!wants };
+    if (r) drafts.push({ body, review, physics });
+    // Sent back when the reviewer scored something low, or when code computed that it falls over.
+    const sendBack = r && (r.verdict === 'revise' || (physics.computed && physics.falls));
+    if (!sendBack || mode === 'revise' || redrafts >= MAX_REDRAFTS || Date.now() - started > REVIEW_BUDGET_MS) break;
+    const next = await redraft(sess, body, r, wants, physics);
+    if (!next) break;
+    body = next;
+  }
+  // A last draft that got no review is not shown in place of one that did.
+  if (!drafts.length) return { body, review: null };
+  const best = drafts.reduce((b, d) => { const [x, y] = rank(d), [p, q] = rank(b); return x < p || (x === p && y < q) ? d : b; });
+  const redrafts = drafts.at(-1).review.redrafts;
+  return { body: best.body, review: { ...best.review, redrafts, kept: `draft ${drafts.indexOf(best) + 1} of ${drafts.length}` } };
+}
+
 async function designTurn(sess, mode, request) {
   let out = llmMode() === 'ilmu' ? await aiTurn(sess, mode, request) : null;
   if (!out) out = mockTurn(sess, mode, request, llmMode() === 'ilmu');
@@ -209,7 +289,11 @@ async function designTurn(sess, mode, request) {
     if (!sess.designs.length) sess.status = 'no_design';
     sess.message = out.nofit;
   } else {
-    sess.designs.push(fullDesign(sess, out.body, out.source, sess.designs.length));
+    // Only a design the AI wrote is reviewed; the offline designer's fixed designs are shown as they are.
+    const { body, review } = out.source === 'ilmu' ? await reviewLoop(sess, out.body, mode, request) : { body: out.body, review: null };
+    if (mode === 'revise' && body !== out.body) body.changes = out.body.changes;
+    // Stability is computed by code for every design, reviewed or not.
+    sess.designs.push({ ...fullDesign(sess, body, out.source, sess.designs.length), review, stability: stability(body, sess.split.safe) });
     sess.status = 'design';
     if (out.source === 'template_fallback') sess.message = 'The AI designer could not write a valid design, so a fixed offline design is shown instead.';
   }

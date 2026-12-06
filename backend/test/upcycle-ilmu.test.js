@@ -36,6 +36,8 @@ const HOSTILE = {
 
 let script = [];
 const seen = [];
+// The design reviewer (src/design-review.js) also calls the AI after a design is accepted. These tests are about the designer.
+const designer = () => seen.filter(j => !j.messages[0].content.startsWith('You are a strict workshop teacher'));
 const stub = http.createServer((req, res) => {
   let body = '';
   req.on('data', c => (body += c)).on('end', () => {
@@ -73,15 +75,17 @@ test('live path: questions, then a hostile design is rejected and retried until 
   assert.equal(b.status, 'design');
   assert.equal(b.design.source, 'ilmu');
   assert.equal(b.design.title, 'Gantungan pokok');
+  assert.equal(b.design.review, null, 'the stub answered the reviewer with a design, which is not a review: the design stands unreviewed');
+  assert.equal(b.trace.filter(t => t.tool === 'review_design' && !t.ok).length, 1);
   assert.ok(!b.design.pieces.some(p => p.ref === 'motor'));
   assert.equal(b.design.recovery.find(r => r.part === 'motor').route, 'metal', 'recovery comes from code, not from the AI');
   const tries = b.trace.filter(t => t.tool === 'propose_design');
   assert.equal(tries.length, 2);
   assert.equal(tries[0].ok, false);
   assert.ok(tries[0].errors.some(e => /"motor" .* is an electrical part/.test(e)) && tries[0].errors.some(e => /wiring/.test(e)) && tries[0].errors.some(e => /angle grinder/.test(e)));
-  const retry = seen.at(-1).messages.at(-1).content;
+  const retry = designer().at(-1).messages.at(-1).content;
   assert.match(retry, /checker rejected it/);
-  assert.match(seen.at(-1).messages.at(-3).content, /Q: Di mana mahu letak\?\nA: balkoni/);
+  assert.match(designer().at(-1).messages.at(-3).content, /Q: Di mana mahu letak\?\nA: balkoni/);
 });
 
 test('live path: revision is validated, and three bad writes fall back to the offline design', async () => {
@@ -94,7 +98,7 @@ test('live path: revision is validated, and three bad writes fall back to the of
   assert.equal(b.design.revision, 1);
   assert.equal(b.design.source, 'ilmu');
   assert.deepEqual(b.design.changes, ['Tambah satu pasu.']);
-  assert.match(seen.at(-1).messages[1].content, /Current design: .*Gantungan pokok.*\nThe user wants: Tambah satu pasu lagi/s);
+  assert.match(designer().at(-1).messages[1].content, /Current design: .*Gantungan pokok.*\nThe user wants: Tambah satu pasu lagi/s);
 
   script = [{ unchanged: 'A lamp needs wiring, which Kitar3D never designs.' }];
   const c = await reviseUpcycle({ upcycle_id: a.upcycle_id, request: 'make it a lamp' });

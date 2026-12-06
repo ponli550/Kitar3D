@@ -1,0 +1,10 @@
+.k-stability { display: grid; gap: var(--k-space-3); }
+.k-stability__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+.k-stability__head h3 { margin: 0; font-family: var(--k-font-display); font-size: var(--k-text-lg); text-transform: uppercase; }
+.k-stability__verdict { margin: 0; font-weight: 600; color: var(--k-code); }
+.k-stability--falls .k-stability__verdict { padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule-heavy) solid var(--k-danger); background: var(--k-danger-bg); color: var(--k-danger); }
+.k-stability__figures { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--k-space-2) var(--k-space-4); }
+.k-stability__figures div { display: grid; gap: var(--k-space-1); }
+.k-stability__figures dt { font-size: var(--k-text-sm); color: var(--k-muted); }
+.k-stability__figures dd { margin: 0; font-family: var(--k-font-num); font-weight: 600; }
+.k-stability__notes { margin: 0; padding: var(--k-space-2) var(--k-space-3) var(--k-space-2) var(--k-space-6); border: var(--k-rule) solid var(--k-warning); background: var(--k-warning-bg); }

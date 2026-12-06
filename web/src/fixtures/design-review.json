@@ -1,0 +1,61 @@
+{
+ "note": "problemsRemain is a real review from ILMU on 6 Dec 2026 (standing fan, wish: {\"place\":\"floor\",\"holds\":\"umbrellas\"}, design \"Penyangkut Payung Kitar3D\"). good and noWish are written by hand to show those layouts: on that day no real design scored good (0 of 7).",
+ "problemsRemain": {
+  "verdict": "revise",
+  "low": [
+   "stability"
+  ],
+  "scores": {
+   "usefulness": 4,
+   "fits_intention": 5,
+   "size_fit": 5,
+   "stability": 2,
+   "buildable": 3
+  },
+  "problems": [
+   {
+    "about": "stability",
+    "text": "The stand pole is attached to the base with only cable ties. The pole's weight and the leverage from an umbrella will cause the ties to slip or break, making the stand tip over.",
+    "fix": "Use the hacksaw to cut a 3x3 cm square from the center of the base. Insert the bottom of the stand pole through this hole. The pole will now be supported by the base itself, and the cable ties will only need to prevent it from sliding out."
+   }
+  ],
+  "summary": "The design is a good idea and fits the user's request, but the method for attaching the pole to the base is not strong enough and will cause it to be unstable.",
+  "by": "ilmu",
+  "redrafts": 1,
+  "stated": true,
+  "kept": "draft 1 of 2"
+ },
+ "good": {
+  "verdict": "good",
+  "low": [],
+  "scores": {
+   "usefulness": 4,
+   "fits_intention": 5,
+   "size_fit": 4,
+   "stability": 3,
+   "buildable": 4
+  },
+  "problems": [],
+  "summary": "A plain holder that does the one job asked of it.",
+  "by": "ilmu",
+  "redrafts": 0,
+  "stated": true
+ },
+ "noWish": {
+  "verdict": "good",
+  "low": [],
+  "scores": {
+   "usefulness": 4,
+   "fits_intention": null,
+   "size_fit": 4,
+   "stability": 3,
+   "buildable": 4
+  },
+  "problems": [],
+  "summary": "A plain holder with one clear job.",
+  "by": "ilmu",
+  "redrafts": 1,
+  "stated": false,
+  "kept": "draft 2 of 2"
+ }
+}

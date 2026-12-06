@@ -6,6 +6,8 @@ import { InventoryPicker } from '../components/InventoryPicker';
 import { PreferenceForm } from '../components/PreferenceForm';
 import { DesignSheet } from '../components/DesignSheet';
 import { DesignCheck } from '../components/DesignCheck';
+import { DesignReview } from '../components/DesignReview';
+import { StabilityCheck } from '../components/StabilityCheck';
 import { ConceptPanel } from '../components/ConceptPanel';
 import { RecoveryList } from '../components/RecoveryList';
 import { DesignModel3D } from '../components/DesignModel3D';
@@ -87,6 +89,8 @@ export function UpcycleView(p: UpcycleProps) {
             {design && <DesignViews key={`views-${design.id}`} design={design} />}
         {design && <DesignSheet design={design} />}
         {design && p.check && <DesignCheck check={p.check} />}
+        {design && p.check?.ok && <StabilityCheck result={design.stability} />}
+        {design && p.check?.ok && design.source === 'ilmu' && <DesignReview review={design.review} />}
         {stage === 'design' && <div className="k-page__row k-page__row--end"><button type="button" className="k-button" disabled={p.busy || !p.check} onClick={p.onConcept}>{p.busy ? 'Working…' : 'Draw the concept'}</button></div>}
         {p.run && <RecoveryList items={p.run.recovery} />}
       </div>
