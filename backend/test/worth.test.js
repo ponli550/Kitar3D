@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 delete process.env.ILMU_API_KEY;
-const { repairWorth, handoverFor } = await import('../src/worth.js');
+const { repairWorth, handoverFor, whatIf, TYPED_SOURCE } = await import('../src/worth.js');
 const { runHooks } = await import('../src/hooks.js');
 const { getModel, DATA_DIR } = await import('../src/library.js');
 const { emptySuggestion } = await import('../src/contracts.js');
@@ -137,4 +137,28 @@ test('data: every price in the data files carries a source', () => {
   };
   for (const f of files) check(JSON.parse(readFileSync(f, 'utf8')), path.basename(f));
   assert.ok(prices >= 7, `expected the fan prices to be found, saw ${prices}`);
+});
+
+test('what-if: typed prices run the same rule, are marked as typed, and leave the real verdict alone', () => {
+  const m = getModel('standing-fan');
+  const f = m.faults.find(x => x.id === 'motor_coil_burnt');
+  const before = JSON.stringify(m);
+  // A cheaper part and a typed labour cost bring the shop repair under the line.
+  const flips = whatIf(m, f, { part_cost_rm: 30, labour_rm: 20 });
+  assert.equal(flips.base.tier, 'not_worth_fixing');
+  assert.equal(flips.changed.tier, 'shop_repair');
+  assert.equal(flips.verdict_changes, true);
+  assert.equal(flips.changed.inputs.part_cost_rm.source, TYPED_SOURCE);
+  assert.equal(flips.changed.ratio_pct, Math.round((50 / m.new_price_rm) * 1000) / 10);
+  assert.deepEqual(flips.base, repairWorth(m, f));
+  assert.equal(JSON.stringify(m), before);
+  // Doubling the new price is not enough: the part alone is still over half.
+  const holds = whatIf(m, f, { new_price_rm: m.new_price_rm * 2 });
+  assert.equal(holds.changed.tier, 'not_worth_fixing');
+  assert.equal(holds.verdict_changes, false);
+  // Nothing typed, a negative price, and a zero new price are all refused.
+  assert.match(whatIf(m, f, {}).errors[0], /at least one/);
+  assert.match(whatIf(m, f, { part_cost_rm: -1 }).errors[0], /part_cost_rm/);
+  assert.match(whatIf(m, f, { new_price_rm: 0 }).errors[0], /more than 0/);
+  assert.match(whatIf(m, f, { labour_rm: '20' }).errors[0], /labour_rm/);
 });

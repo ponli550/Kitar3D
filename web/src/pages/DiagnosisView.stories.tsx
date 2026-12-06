@@ -1,13 +1,14 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../.storybook/preview';
 import { DiagnosisView } from './DiagnosisView';
-import type { AgentRun } from '../types';
+import type { AgentRun, WorthWhatIf } from '../types';
 import waiting from '../fixtures/agent.diy.waiting-unplug.json';
 import done from '../fixtures/agent.diy.done.json';
 import notWorth from '../fixtures/agent.not-worth.start.json';
 import cannot from '../fixtures/agent.cannot-decide.start.json';
 import question from '../fixtures/agent.unclear.question.json';
 import handoff from '../fixtures/agent.unclear.handoff.json';
+import whatIf from '../fixtures/whatif.verdict-changes.json';
 
 // Each story is one captured response of the diagnosis agent. No story for the "photo of a part" pause
 // or the "take it to a shop" verdict: the stand-in AI never produced either.
@@ -48,3 +49,15 @@ export const NotWorthFixing = meta.story({
 });
 export const CannotDecide = meta.story({ args: { run: run(cannot) } });
 export const HandedToAShop = meta.story({ args: { run: run(handoff) } });
+
+/** Under the verdict the prices can be changed. The answer is marked as a what-if and the verdict above stays. */
+export const PricesChanged = meta.story({
+  args: { run: run(notWorth), onWhatIf: fn(), whatIf: whatIf as unknown as WorthWhatIf },
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(canvas.getAllByText('Not worth fixing').length).toBeGreaterThan(0);
+    await expect(canvas.getByText('Take it to a shop')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'New one costs double' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Work it out again' }));
+    await expect(args.onWhatIf).toHaveBeenCalledWith({ new_price_rm: 258 });
+  },
+});

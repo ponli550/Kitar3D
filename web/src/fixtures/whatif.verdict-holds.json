@@ -1,0 +1,66 @@
+{
+    "model_id": "standing-fan",
+    "simulation_only": true,
+    "base": {
+        "tier": "not_worth_fixing",
+        "fault_id": "motor_coil_burnt",
+        "threshold": 0.5,
+        "repair_cost_rm": 300,
+        "ratio": 2.3255813953488373,
+        "ratio_pct": 232.6,
+        "headline": "Fixing it costs at least 233% of a new standing fan, over half the price of a new one. Not worth fixing.",
+        "working": [
+            "New standing fan: RM129 (KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026).",
+            "Part (motor), upper cost: RM300 (SAYS: burnt motor coils may cost RM150 to RM300 to replace).",
+            "The part is not safe to replace yourself; a shop should do it.",
+            "The part alone is RM300 / RM129 = 232.6% of a new unit. Labour only adds to that, so it is not worth fixing."
+        ],
+        "missing": [],
+        "inputs": {
+            "new_price_rm": {
+                "value": 129,
+                "source": "KHIND Stand Fan 16-inch SF1682SE, sale price RM129.00 (regular RM168.00), khind.com.my/products/khind-stand-fan-sf1682se, checked 6 Dec 2026"
+            },
+            "part_cost_rm": {
+                "value": 300,
+                "source": "SAYS: burnt motor coils may cost RM150 to RM300 to replace",
+                "estimated": false
+            },
+            "labour_rm": null,
+            "diy_ok": false
+        }
+    },
+    "changed": {
+        "tier": "not_worth_fixing",
+        "fault_id": "motor_coil_burnt",
+        "threshold": 0.5,
+        "repair_cost_rm": 300,
+        "ratio": 1.1627906976744187,
+        "ratio_pct": 116.3,
+        "headline": "Fixing it costs at least 116% of a new standing fan, over half the price of a new one. Not worth fixing.",
+        "working": [
+            "New standing fan: RM258 (typed in for this what-if, not a sourced price).",
+            "Part (motor), upper cost: RM300 (SAYS: burnt motor coils may cost RM150 to RM300 to replace).",
+            "The part is not safe to replace yourself; a shop should do it.",
+            "The part alone is RM300 / RM258 = 116.3% of a new unit. Labour only adds to that, so it is not worth fixing."
+        ],
+        "missing": [],
+        "inputs": {
+            "new_price_rm": {
+                "value": 258,
+                "source": "typed in for this what-if, not a sourced price"
+            },
+            "part_cost_rm": {
+                "value": 300,
+                "source": "SAYS: burnt motor coils may cost RM150 to RM300 to replace",
+                "estimated": false
+            },
+            "labour_rm": null,
+            "diy_ok": false
+        }
+    },
+    "changed_fields": [
+        "new_price_rm"
+    ],
+    "verdict_changes": false
+}

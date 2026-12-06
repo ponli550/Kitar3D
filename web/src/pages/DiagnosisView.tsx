@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { AgentRun, Handover } from '../types';
+import type { AgentRun, Handover, PriceChanges, WorthWhatIf } from '../types';
 import { StartForm, type StartInput } from '../components/StartForm';
 import { FlowDiagram } from '../components/FlowDiagram';
 import { diagnosisRows } from '../components/flows';
@@ -7,6 +7,7 @@ import { SafetyGate } from '../components/SafetyGate';
 import { QuestionCard } from '../components/QuestionCard';
 import { PhotoDrop } from '../components/PhotoDrop';
 import { VerdictCard } from '../components/VerdictCard';
+import { PriceWhatIf } from '../components/PriceWhatIf';
 import { RepairSteps } from '../components/RepairSteps';
 import { PartsSheet } from '../components/PartsSheet';
 import { JobCard } from '../components/JobCard';
@@ -18,10 +19,12 @@ export type DiagnosisProps = {
   run: AgentRun | null; busy?: boolean; error?: string | null;
   onStart: (input: StartInput) => void; onUnplug: () => void; onAnswer: (answer: string) => void;
   onPartPhoto: (photo: File) => void; onUpcycle: (handover: Handover) => void; onReset: () => void;
+  /** The 50% rule run again with typed prices. Left out, the what-if panel is not shown. */
+  whatIf?: WorthWhatIf | null; onWhatIf?: (changes: PriceChanges) => void;
 };
 
 /** One item, from photo to verdict. It only shows what the agent response holds; all requests are made by the caller. */
-export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset }: DiagnosisProps) {
+export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset, whatIf = null, onWhatIf }: DiagnosisProps) {
   const [step, setStep] = useState<number | undefined>();
   const [partPhoto, setPartPhoto] = useState<File | null>(null);
   const steps = run?.suggestion?.steps ?? [];
@@ -55,6 +58,7 @@ export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onA
               </section>
             )}
             {run.worth && <VerdictCard worth={run.worth} handover={run.handover} onUpcycle={onUpcycle} />}
+            {run.worth?.fault_id && run.worth.inputs && onWhatIf && <PriceWhatIf key={run.agent_id} worth={run.worth} result={whatIf} onTry={onWhatIf} busy={busy} />}
             {waiting === 'unplugged' && <SafetyGate kind="unplugged" detail={run.question ?? undefined} onConfirm={onUnplug} />}
             {run.worth?.tier === 'diy_repair' && run.suggestion && <RepairSteps summary={run.suggestion.summary} steps={steps} links={run.suggestion.links} activeStep={step} onStep={setStep} />}
             {run.job_card && <JobCard card={run.job_card} />}

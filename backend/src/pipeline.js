@@ -9,11 +9,11 @@ import { matchModel, getModel, categories, DATA_DIR } from './library.js';
 import { aspects, nextAspect, pathsFor, WHAT_IF } from './aspects/index.js';
 import { assess } from './aspects/total-loss.js';
 import { runHooks, applyPatch } from './hooks.js';
-import { handoverFor } from './worth.js';
+import { handoverFor, whatIf } from './worth.js';
 import { checkDesign } from './design-check.js';
 import { HttpError } from './errors.js';
 
-const sessions = new Map();
+export const sessions = new Map();
 const FEEDBACK_FILE = process.env.FEEDBACK_FILE || path.join(DATA_DIR, 'feedback.jsonl');
 
 // Mood for the mascot the front end will draw. One word, decided by code.
@@ -105,4 +105,15 @@ export function designCheck({ session_id, model_id, design, inventory }) {
   const inv = inventory || session?.inventory || {};
   if (session && inventory) session.inventory = inventory;
   return checkDesign(design, { model, inventory: inv });
+}
+
+// The 50% rule run again with prices the user typed. Code only: no AI call, and no session is changed.
+export function worthWhatIf({ model_id, fault_id, ...changes } = {}) {
+  const model = typeof model_id === 'string' ? getModel(model_id) : null;
+  if (!model) throw new HttpError(404, 'Unknown model_id.');
+  const fault = model.faults.find(f => f.id === fault_id);
+  if (!fault) throw new HttpError(404, `No fault ${fault_id} in ${model.id}.`);
+  const out = whatIf(model, fault, changes);
+  if (out.errors) throw new HttpError(400, out.errors.join(' '));
+  return { model_id: model.id, ...out };
 }

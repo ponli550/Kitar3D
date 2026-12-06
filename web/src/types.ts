@@ -27,7 +27,13 @@ export type Worth = {
   tier: 'diy_repair' | 'shop_repair' | 'not_worth_fixing' | 'cannot_decide';
   fault_id: string | null; threshold: number; repair_cost_rm: number | null; ratio_pct: number | null;
   headline: string; working: string[]; missing: string[];
+  inputs?: { new_price_rm: PriceInput | null; part_cost_rm: PriceInput | null; labour_rm: PriceInput | null; diy_ok: boolean };
 };
+export type PriceInput = { value: number; source: string; estimated?: boolean };
+/** Prices typed for a what-if. Only the ones that were changed are sent. */
+export type PriceChanges = { new_price_rm?: number; part_cost_rm?: number; labour_rm?: number };
+/** The 50% rule run again with typed prices (backend/src/worth.js, whatIf). `base` is the real verdict, untouched. */
+export type WorthWhatIf = { model_id: string; simulation_only: true; base: Worth; changed: Worth; changed_fields: string[]; verdict_changes: boolean };
 export type Handover = { to: string; session_id: string; fault_id: string; tier: string; ratio_pct: number | null; reason: string };
 export type JobCardData = {
   category: string | null; brand: string | null; model: string | null; symptom: string;

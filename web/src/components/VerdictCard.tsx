@@ -2,7 +2,7 @@ import type { Worth, Handover } from '../types';
 import { DecisionBadge } from './DecisionBadge';
 import './VerdictCard.css';
 
-const TIER: Record<Worth['tier'], string> = { diy_repair: 'Fix it yourself', shop_repair: 'Take it to a shop', not_worth_fixing: 'Not worth fixing', cannot_decide: 'Cannot decide yet' };
+export const TIER: Record<Worth['tier'], string> = { diy_repair: 'Fix it yourself', shop_repair: 'Take it to a shop', not_worth_fixing: 'Not worth fixing', cannot_decide: 'Cannot decide yet' };
 
 /** The verdict of the 50% rule. The headline and every line of working are printed as the backend wrote them. */
 export function VerdictCard({ worth, handover, onUpcycle }: { worth: Worth; handover?: Handover | null; onUpcycle?: (handover: Handover) => void }) {

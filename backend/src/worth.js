@@ -72,6 +72,32 @@ export function repairWorth(model, fault) {
   return result(ratio < THRESHOLD ? 'shop_repair' : 'not_worth_fixing', cost, ratio);
 }
 
+// "What if the prices were different": the same rule, run again with prices the user typed.
+// The typed prices are marked as such in every line of working, and the real verdict is returned beside it untouched.
+export const TYPED_SOURCE = 'typed in for this what-if, not a sourced price';
+const WHAT_IF_FIELDS = ['new_price_rm', 'part_cost_rm', 'labour_rm'];
+const MAX_RM = 1_000_000;
+
+export function whatIf(model, fault, changes = {}) {
+  const errors = [];
+  const given = {};
+  for (const f of WHAT_IF_FIELDS) {
+    const v = changes[f];
+    if (v === undefined || v === null || v === '') continue;
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > MAX_RM) errors.push(`${f} must be a number from 0 to ${MAX_RM}.`);
+    else if (f === 'new_price_rm' && v === 0) errors.push('new_price_rm must be more than 0.');
+    else given[f] = v;
+  }
+  if (!errors.length && !Object.keys(given).length) errors.push(`Send at least one of ${WHAT_IF_FIELDS.join(', ')}.`);
+  if (errors.length) return { errors };
+  const m = { ...model }, f = { ...fault };
+  if ('new_price_rm' in given) { m.new_price_rm = given.new_price_rm; m.new_price_source = TYPED_SOURCE; }
+  if ('labour_rm' in given) { m.labour_rm = given.labour_rm; m.labour_source = TYPED_SOURCE; }
+  if ('part_cost_rm' in given) { f.part_cost_rm = [given.part_cost_rm, given.part_cost_rm]; f.cost_source = TYPED_SOURCE; f.cost_estimated = false; }
+  const base = repairWorth(model, fault), changed = repairWorth(m, f);
+  return { simulation_only: true, base, changed, changed_fields: Object.keys(given), verdict_changes: base.tier !== changed.tier };
+}
+
 const MISSING_LABEL = { new_price_rm: 'the price of a new unit', part_cost_rm: 'the part cost', labour_rm: 'a shop labour cost', fault: 'a confirmed fault' };
 
 // One sentence the page can show as it is, e.g. "Fixing it costs 12% of a new standing fan."

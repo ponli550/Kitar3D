@@ -36,6 +36,7 @@ The AI is asked for two small things: what the item is, and which known fault fi
 | `POST /api/agent/reply` | `agent_id` and one of `answer`, `photo`, `unplugged: true` | same as start |
 | `POST /api/aspect/:name` | `session_id`, optional `text`, `confirm: {unplugged: true}`, `inventory` | `decision`, `suggestion`, `hook_log`, patched `model`, `face` |
 | `POST /api/design/check` | `session_id` or `model_id`, `design`, `inventory` | `ok`, `reasons` (rule, item, reason), `log` |
+| `POST /api/worth/whatif` | `model_id`, `fault_id`, and at least one of `new_price_rm`, `part_cost_rm`, `labour_rm` | `base` (the real verdict), `changed` (the same 50% rule on the typed prices, each marked as typed), `verdict_changes`. Code only, no AI call, nothing stored |
 | `POST /api/feedback` | `session_id`, `aspect`, `outcome` (`worked`, `not_worked`, `skipped`) | `next_aspect` |
 | `GET /api/models/:id` | | parts, joints, faults |
 | `GET /api/health` | | whether the real AI and Hi3D are configured |

@@ -1,5 +1,5 @@
 // The only file that talks to the backend. Components and pages never fetch.
-import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Design, Inventory, ModelPart, OrgType, UpcycleRun } from './types';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Design, Inventory, ModelPart, OrgType, PriceChanges, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
 
 const BASE = import.meta.env.VITE_API_BASE ?? '';
@@ -46,6 +46,7 @@ export const api = {
     call<AgentRun>('/api/agent/start', { text: input.text, org_type: input.org_type, ...(input.photo ? { photo: await fileToDataUrl(input.photo) } : {}) }),
   agentReply: (body: { agent_id: string; unplugged?: true; answer?: string; photo?: string }) => call<AgentRun>('/api/agent/reply', body),
   fleet: (body: { csv: string; org_type: OrgType }) => call<FleetData>('/api/fleet', body),
+  worthWhatIf: (body: { model_id: string; fault_id: string } & PriceChanges) => call<WorthWhatIf>('/api/worth/whatif', body),
   inventory: () => call<Inventory & { note?: string }>('/api/upcycle/inventory'),
   upcycleStart: (body: { session_id?: string; model_id?: string; inventory: Inventory }) => call<UpcycleRun>('/api/upcycle/start', body),
   upcycleReply: (body: { upcycle_id: string; answers: string[] }) => call<UpcycleRun>('/api/upcycle/reply', body),

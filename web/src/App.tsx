@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, fileToDataUrl, type Health } from './api';
-import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Handover, Inventory, ModelPart, OrgType, UpcycleRun } from './types';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Handover, Inventory, ModelPart, OrgType, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
 import type { StartInput } from './components/StartForm';
 import { Shell, type Route } from './pages/Shell';
@@ -34,6 +34,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [run, setRun] = useState<AgentRun | null>(null);
+  const [whatIf, setWhatIf] = useState<WorthWhatIf | null>(null);
   const [up, setUp] = useState<Upcycle | null>(null);
   const [report, setReport] = useState<FleetData | null>(null);
   const [off, setOff] = useState<WrittenOff | null>(null);
@@ -75,12 +76,12 @@ export default function App() {
   };
 
   // The item is recognised first. A written-off kind of device goes to the options; anything else goes to the diagnosis agent.
-  const start = (input: StartInput) => go(async () => {
+  const start = (input: StartInput) => { setWhatIf(null); return go(async () => {
     const analysis = await api.analyze(input);
     if (!analysis.model_id) throw new Error(`${analysis.message ?? 'This kind of item is not known yet.'} Recognised as: ${analysis.item.category ?? 'nothing'}.`);
     if (analysis.kind === 'total_loss') return { analysis, result: await api.aspect('sell_parts', { session_id: analysis.session_id }) };
     return { run: await api.agentStart(input) };
-  }, r => ('run' in r ? setRun(r.run!) : setOff({ analysis: r.analysis!, aspect: 'sell_parts', result: r.result!, confirm: {} })));
+  }, r => ('run' in r ? setRun(r.run!) : setOff({ analysis: r.analysis!, aspect: 'sell_parts', result: r.result!, confirm: {} }))); };
   const showAspect = (o: WrittenOff, aspect: Aspect, confirm = o.confirm) => {
     setOff({ ...o, aspect, confirm, result: null });
     void go(() => api.aspect(aspect, { session_id: o.analysis.session_id, confirm }), result => setOff(x => (x ? { ...x, result } : x)));
@@ -147,7 +148,9 @@ export default function App() {
       onAnswer={answer => run && go(() => api.agentReply({ agent_id: run.agent_id, answer }), setRun)}
       onPartPhoto={photo => run && go(async () => api.agentReply({ agent_id: run.agent_id, photo: await fileToDataUrl(photo) }), setRun)}
       onUpcycle={startUpcycle}
-      onReset={() => { setRun(null); setError(null); }} />
+      whatIf={whatIf}
+      onWhatIf={changes => run?.model_id && run.worth?.fault_id && go(() => api.worthWhatIf({ model_id: run.model_id!, fault_id: run.worth!.fault_id!, ...changes }), setWhatIf)}
+      onReset={() => { setRun(null); setWhatIf(null); setError(null); }} />
   );
   return <Shell route={route} server={health === 'down' ? 'down' : health ? { llm: health.llm } : null}>{page}</Shell>;
 }

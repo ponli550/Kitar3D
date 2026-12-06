@@ -1,0 +1,18 @@
+.k-priceif { display: grid; gap: var(--k-space-3); }
+.k-priceif__head { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+.k-priceif .k-muted, .k-priceif__result p { margin: 0; }
+.k-priceif__form { display: grid; gap: var(--k-space-3); }
+.k-priceif__presets { display: flex; flex-wrap: wrap; gap: var(--k-space-2); }
+.k-priceif__preset { font: inherit; font-size: var(--k-text-sm); font-weight: 600; padding: var(--k-space-1) var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; cursor: pointer; }
+.k-priceif__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--k-space-3); }
+.k-priceif__field { display: grid; gap: var(--k-space-1); font-size: var(--k-text-sm); font-weight: 600; }
+.k-priceif__field input { font-family: var(--k-font-num); font-size: var(--k-text-md); padding: var(--k-space-2); border: var(--k-rule) solid var(--k-line); border-radius: var(--k-radius-sm); background: var(--k-bg); color: inherit; min-width: 0; }
+.k-priceif__field small { font-family: var(--k-font-num); font-size: var(--k-text-xs); font-weight: 400; color: var(--k-muted); }
+.k-priceif__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--k-space-3); }
+.k-priceif__result { display: grid; gap: var(--k-space-2); padding: var(--k-space-3); border: var(--k-rule-heavy) dashed var(--k-line); background: var(--k-surface-2); }
+.k-priceif__banner { justify-self: start; font-size: var(--k-text-xs); }
+.k-priceif__tier { font-family: var(--k-font-display); font-size: var(--k-text-xl); font-weight: 700; text-transform: uppercase; line-height: 1; color: var(--k-code); }
+.k-priceif__result--not_worth_fixing .k-priceif__tier { color: var(--k-danger); }
+.k-priceif__result--cannot_decide .k-priceif__tier { color: var(--k-warning); }
+.k-priceif__headline { font-weight: 600; }
+.k-priceif__working { margin: 0; padding-left: var(--k-space-5); font-size: var(--k-text-sm); display: grid; gap: var(--k-space-1); overflow-wrap: anywhere; }
