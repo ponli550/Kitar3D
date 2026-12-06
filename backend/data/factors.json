@@ -272,6 +272,14 @@
       "leaching rate per kg in a landfill"
     ]
   },
+  "equivalents": {
+    "_note": "Comparisons that put a carbon figure in everyday terms. They are shown beside the figure, never instead of it.",
+    "tree_seedling_10y": {
+      "kg_co2_per_tree": 60,
+      "source": "US EPA Greenhouse Gas Equivalencies Calculator, Calculations and References, 'Number of urban tree seedlings grown for 10 years': 0.060 metric ton CO2 per urban tree planted (https://www.epa.gov/energy/greenhouse-gases-equivalencies-calculator-calculations-and-references), checked 6 Dec 2026",
+      "note": "A US figure for urban trees. A comparison only: no tree is planted or saved by recovering a device."
+    }
+  },
   "device_footprints": {
     "_note": "Makers' own life-cycle figures for one current product each. Reference only: not used by the calculator, and not a credit for reusing parts. Figures differ about 2x between makers and methods.",
     "laptop": {

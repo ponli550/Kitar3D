@@ -16,7 +16,14 @@
     "recovery": {
       "co2e_avoided_min_kg": 1676,
       "co2e_avoided_max_kg": 2073.2,
-      "mass_without_factor_kg": 361.4
+      "mass_without_factor_kg": 361.4,
+      "put_another_way": {
+        "tree_seedlings_10y_min": 27,
+        "tree_seedlings_10y_max": 34,
+        "kg_co2_per_tree": 60,
+        "source": "US EPA Greenhouse Gas Equivalencies Calculator, Calculations and References, 'Number of urban tree seedlings grown for 10 years': 0.060 metric ton CO2 per urban tree planted (https://www.epa.gov/energy/greenhouse-gases-equivalencies-calculator-calculations-and-references), checked 6 Dec 2026",
+        "note": "A US figure for urban trees. A comparison only: no tree is planted or saved by recovering a device."
+      }
     },
     "what_if_burn": {
       "simulation_only": true,
@@ -269,6 +276,14 @@
       "other": {
         "Sabah": 0.539,
         "Sarawak": 0.199
+      }
+    },
+    "equivalents": {
+      "_note": "Comparisons that put a carbon figure in everyday terms. They are shown beside the figure, never instead of it.",
+      "tree_seedling_10y": {
+        "kg_co2_per_tree": 60,
+        "source": "US EPA Greenhouse Gas Equivalencies Calculator, Calculations and References, 'Number of urban tree seedlings grown for 10 years': 0.060 metric ton CO2 per urban tree planted (https://www.epa.gov/energy/greenhouse-gases-equivalencies-calculator-calculations-and-references), checked 6 Dec 2026",
+        "note": "A US figure for urban trees. A comparison only: no tree is planted or saved by recovering a device."
       }
     },
     "burn": "US EPA WARM v16 (Dec 2023), Containers, Packaging and Non-Durable Goods chapter (https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf): mass-burn plant delivers 17.8% of the waste's energy content as electricity. Used with higher heating values, the basis WARM uses.",

@@ -8,7 +8,8 @@ export type FleetData = {
   totals: { devices: number; mass_kg: number;
     sell: { kept_kg: number; rm_min: number | null; rm_max: number | null; parts_without_price: number };
     upcycle: { kept_kg: number };
-    recovery: { co2e_avoided_min_kg: number; co2e_avoided_max_kg: number; mass_without_factor_kg: number };
+    recovery: { co2e_avoided_min_kg: number; co2e_avoided_max_kg: number; mass_without_factor_kg: number;
+      put_another_way?: { tree_seedlings_10y_min: number; tree_seedlings_10y_max: number; kg_co2_per_tree: number; source: string; note: string } };
     what_if_burn: { co2_kg: number; energy_kwh: number; grid_credit_kg: number; open_burn_dioxin_ng_teq: number; mass_without_factor_kg: number };
     hazards: Record<string, number> };
   by_device: Row[];
@@ -20,6 +21,7 @@ const n = (v: number) => v.toLocaleString('en-MY', { maximumFractionDigits: 1 })
 /** An asset list turned into totals. Rows that matched nothing are listed, not counted. */
 export function FleetReport({ report }: { report: FleetData }) {
   const t = report.totals;
+  const way = t.recovery.put_another_way;
   if (t.devices === 0) return <section className="k-fleet k-card"><h2 className="k-title">Report</h2><p className="k-muted">No row in the list matched a device type Kitar3D knows.</p><Unmatched report={report} /></section>;
   return (
     <section className="k-fleet" aria-label="Fleet report">
@@ -32,6 +34,15 @@ export function FleetReport({ report }: { report: FleetData }) {
         <div className="k-card"><h3 className="k-fleet__h">Upcycle</h3><p className="k-fleet__big">{n(t.upcycle.kept_kg)} kg</p><p className="k-muted">kept in use.</p></div>
         <div className="k-card"><h3 className="k-fleet__h">Licensed recovery</h3><p className="k-fleet__big">{n(t.recovery.co2e_avoided_min_kg)}–{n(t.recovery.co2e_avoided_max_kg)} kg CO2e</p><p className="k-muted">avoided if everything is recovered. {n(t.recovery.mass_without_factor_kg)} kg not counted.</p></div>
       </div>
+      {way && way.tree_seedlings_10y_max > 0 && (
+        <div className="k-card k-fleet__way">
+          <h3 className="k-fleet__h">Put another way</h3>
+          <p className="k-fleet__big">{way.tree_seedlings_10y_min === way.tree_seedlings_10y_max ? n(way.tree_seedlings_10y_min) : `${n(way.tree_seedlings_10y_min)}–${n(way.tree_seedlings_10y_max)}`} tree seedlings</p>
+          <p>Licensed recovery avoids about as much CO2 as that many tree seedlings take up while growing for 10 years ({n(way.kg_co2_per_tree)} kg each).</p>
+          <p className="k-muted">{way.note}</p>
+          <p className="k-muted k-fleet__source">Source: {way.source}</p>
+        </div>
+      )}
       <div className="k-fleet__whatif">
         <p className="k-fleet__banner k-stamp">Simulation · not recommended</p>
         <p>Burned in a plant: {n(t.what_if_burn.co2_kg)} kg CO2 released, {n(t.what_if_burn.energy_kwh)} kWh made, replacing {n(t.what_if_burn.grid_credit_kg)} kg CO2e of grid electricity. Circuit boards burned in the open: {n(t.what_if_burn.open_burn_dioxin_ng_teq)} ng TEQ of dioxins. {n(t.what_if_burn.mass_without_factor_kg)} kg not counted.</p>

@@ -138,6 +138,11 @@ test('fleet: a CSV in Malay gives totals; unknown rows are listed, not guessed',
   assert.equal(r.totals.sell.rm_min, null);
   assert.equal(r.totals.what_if_burn.simulation_only, true);
   assert.equal(r.totals.hazards.lithium, 15);
+  // The tree comparison is the carbon figure divided by one sourced factor, rounded down.
+  const way = r.totals.recovery.put_another_way;
+  assert.equal(way.tree_seedlings_10y_min, Math.floor(r.totals.recovery.co2e_avoided_min_kg / way.kg_co2_per_tree));
+  assert.equal(way.tree_seedlings_10y_max, Math.floor(r.totals.recovery.co2e_avoided_max_kg / way.kg_co2_per_tree));
+  assert.match(way.source, /epa\.gov/);
   assert.throws(() => fleet({ items: [] }), /Send items/);
 });
 

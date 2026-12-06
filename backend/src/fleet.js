@@ -85,6 +85,12 @@ export function fleet({ items, csv, org_type = 'government' }) {
     for (const h of row.hazards) t.hazards[h] = (t.hazards[h] || 0) + quantity;
   }
   for (const o of [t, t.sell, t.upcycle, t.recovery, t.what_if_burn]) for (const k of Object.keys(o)) if (typeof o[k] === 'number') o[k] = r1(o[k]);
+  // The same carbon figure in everyday terms, from one published conversion. Rounded down, so it never overstates.
+  const tree = factors.equivalents.tree_seedling_10y;
+  t.recovery.put_another_way = {
+    tree_seedlings_10y_min: Math.floor(t.recovery.co2e_avoided_min_kg / tree.kg_co2_per_tree), tree_seedlings_10y_max: Math.floor(t.recovery.co2e_avoided_max_kg / tree.kg_co2_per_tree),
+    kg_co2_per_tree: tree.kg_co2_per_tree, source: tree.source, note: tree.note,
+  };
 
   return {
     org_type,
@@ -97,6 +103,6 @@ export function fleet({ items, csv, org_type = 'government' }) {
       'Carbon figures cover plastics, steel, aluminium, copper and plain glass only. Circuit boards, batteries and display panels have no published factor per kg and are reported as mass not counted.',
       'Recovery credits are US figures (EPA WARM); the grid figure is Peninsular Malaysia 2024, provisional.',
       'The dioxin figure is for circuit boards burned in the open; burn CO2 is for a controlled incinerator.'],
-    sources: { grid: factors.grid, burn: factors.burn.source, pollutants: factors.pollutants, legal: factors.legal },
+    sources: { grid: factors.grid, equivalents: factors.equivalents, burn: factors.burn.source, pollutants: factors.pollutants, legal: factors.legal },
   };
 }

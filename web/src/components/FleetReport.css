@@ -17,3 +17,7 @@
 /* Narrow screens: the report never pushes the page sideways; the device table scrolls inside itself. */
 .k-fleet { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 @media (max-width: 720px) { .k-fleet__table { display: block; overflow-x: auto; max-width: 100%; } }
+
+.k-fleet__way { display: grid; gap: var(--k-space-2); }
+.k-fleet__way p { margin: 0; }
+.k-fleet__source { font-size: var(--k-text-xs); overflow-wrap: anywhere; }
