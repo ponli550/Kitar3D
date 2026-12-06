@@ -1,0 +1,33 @@
+{"text":"Kipas berdiri saya bau hangus dan berasap","expect":"standing-fan"}
+{"text":"Kipas berdiri tak berpusing, ada bunyi hum","expect":"standing-fan"}
+{"text":"my stand fan won't oscillate anymore","expect":"standing-fan"}
+{"text":"pedestal fan blade is cracked","expect":"standing-fan"}
+{"text":"komputer riba lama, skrin pecah","expect":"laptop"}
+{"text":"laptop tak boleh on, bateri kembung","expect":"laptop"}
+{"text":"old notebook computer, keyboard keys missing","expect":"laptop"}
+{"text":"PC lama tak boleh hidup","expect":"desktop-pc"}
+{"text":"komputer meja pejabat, sudah dilupuskan","expect":"desktop-pc"}
+{"text":"desktop tower computer, power supply dead","expect":"desktop-pc"}
+{"text":"telefon bimbit jatuh, skrin retak","expect":"smartphone"}
+{"text":"old Android phone, battery drains in an hour","expect":"smartphone"}
+{"text":"pencetak pejabat tak boleh cetak","expect":"office-printer"}
+{"text":"laser printer jams every page","expect":"office-printer"}
+{"text":"Ketuhar gelombang mikro saya tidak panas lagi","expect":"microwave-oven"}
+{"text":"microwave sparks inside when running","expect":"microwave-oven"}
+{"text":"Cerek elektrik saya tidak panas lagi","expect":null}
+{"text":"periuk nasi elektrik rosak","expect":null}
+{"text":"TV lama saya tak ada gambar","expect":null}
+{"text":"router wifi rosak, lampu tak menyala","expect":null}
+{"text":"peti sejuk tak sejuk","expect":null}
+{"text":"mesin basuh tak berpusing","expect":null}
+{"text":"seterika tak panas","expect":null}
+{"text":"pengering rambut berbau hangus","expect":null}
+{"text":"kipas meja kecil rosak","expect":null}
+{"text":"kipas siling berbunyi bising","expect":null}
+{"text":"electric oven door broken","expect":null}
+{"text":"tablet screen cracked","expect":null}
+{"text":"penyaman udara bocor air","expect":null}
+{"text":"blender motor burnt","expect":null}
+{"text":"power bank kembung","expect":null}
+{"text":"kerusi pejabat patah","expect":null}
+{"text":"my thing is broken","expect":null}
