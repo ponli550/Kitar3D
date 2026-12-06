@@ -28,3 +28,5 @@
 .k-flow__legend { display: flex; flex-wrap: wrap; gap: var(--k-space-3); border-top: var(--k-rule) solid var(--k-line); padding-top: var(--k-space-3); }
 @keyframes k-flow-pulse { 50% { box-shadow: 8px 8px 0 var(--k-accent); } }
 @media (max-width: 560px) { .k-flow__row { grid-auto-flow: row; } }
+.k-flow__node--off { background: var(--k-bg); border-style: dashed; }
+.k-flow__node--off .k-flow__state { color: var(--k-muted); font-weight: 600; }

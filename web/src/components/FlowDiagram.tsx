@@ -1,10 +1,11 @@
 import { DecisionBadge, type DecisionKind } from './DecisionBadge';
 import './FlowDiagram.css';
 
-export type FlowState = 'idle' | 'running' | 'done' | 'denied' | 'skipped';
+/** off: the step cannot run on this site (no service connected). It is not a failure of the user's item. */
+export type FlowState = 'idle' | 'running' | 'done' | 'denied' | 'skipped' | 'off';
 export type FlowNode = { id: string; label: string; detail?: string; kind: DecisionKind; state?: FlowState; tools?: string[]; result?: string };
 
-const STATE_TEXT: Record<FlowState, string> = { idle: 'not started', running: 'running', done: 'done', denied: 'stopped', skipped: 'not reached' };
+const STATE_TEXT: Record<FlowState, string> = { idle: 'not started', running: 'running', done: 'done', denied: 'stopped', skipped: 'not reached', off: 'not available here' };
 
 /** The run as a diagram: rows from top to bottom, branches side by side within a row. */
 export function FlowDiagram({ title, rows }: { title: string; rows: FlowNode[][] }) {

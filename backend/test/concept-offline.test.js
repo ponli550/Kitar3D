@@ -38,7 +38,7 @@ test('no image service and no AI: clear states; the offline agent still revises;
   assert.equal(u.status, 'design', u.message);
   const r = await concept.startConcept({ upcycle_id: u.upcycle_id });
   assert.equal(r.image.state, 'unavailable');
-  assert.match(r.image.message, /No image service is set up/);
+  assert.match(r.image.message, /No picture service is connected to this site/);
   assert.deepEqual(r.services, { image: false, ai: 'mock' });
   assert.match(r.sketch_svg, /^<svg[\s\S]*joined to/);
 

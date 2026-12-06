@@ -34,7 +34,7 @@ function sniff(buf) {
 const fail = (state, message) => ({ ok: false, state, message });
 
 export async function makeImage(prompt) {
-  if (!MODEL()) return fail('unavailable', 'No image service is set up (IMAGE_MODEL is empty). The design is still saved.');
+  if (!MODEL()) return fail('unavailable', 'No picture service is connected to this site, so no concept picture is drawn. The design is still saved.');
   if (!KEY()) return fail('unavailable', 'No key for the image service (IMAGE_API_KEY or ILMU_API_KEY).');
   const body = { model: MODEL(), prompt, n: 1, size: env('IMAGE_SIZE', '1024x1024') };
   const fmt = env('IMAGE_RESPONSE_FORMAT', 'b64_json');

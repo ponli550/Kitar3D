@@ -1,6 +1,7 @@
+import { expect } from 'storybook/test';
 import preview from '../../.storybook/preview';
 import { FlowDiagram } from './FlowDiagram';
-import { diagnosisFlow, upcycleFlow, withStates } from './flows';
+import { diagnosisFlow, upcycleFlow, upcycleRows, withStates } from './flows';
 import analyzed from '../fixtures/fan.analyze.json';
 import denied from '../fixtures/fan.repair.denied.json';
 
@@ -33,5 +34,17 @@ export const UpcycleDesignRefused = meta.story({
   args: {
     title: 'Upcycling',
     rows: withStates(upcycleFlow, { 'not-worth': 'done', electrical: 'done', safe: 'done', inventory: 'done', agent: 'done', check: 'denied', concept: 'skipped', review: 'skipped', hi3d: 'skipped', steps: 'skipped' }),
+  },
+});
+
+/** No picture service is connected to this site: the concept step is marked as not available here, not as stopped. */
+export const UpcycleNoPictureService = meta.story({
+  args: {
+    title: 'Upcycling',
+    rows: upcycleRows('concept', { checked: true, imageState: 'unavailable', imageMessage: 'No picture service is connected to this site, so no concept picture is drawn. The design is still saved.' }),
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('not available here')).toBeVisible();
+    await expect(canvas.queryByText('stopped')).toBeNull();
   },
 });

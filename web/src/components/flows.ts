@@ -74,7 +74,8 @@ export function upcycleRows(stage: UpcycleStage, facts: { checked?: boolean; ima
   if (['design', 'refused', 'concept', 'approved'].includes(stage)) { s.agent = 'done'; s.check = stage === 'refused' ? 'denied' : facts.checked ? 'done' : 'running'; }
   if (stage === 'refused') Object.assign(s, { concept: 'skipped', review: 'skipped', hi3d: 'skipped', steps: 'skipped' });
   if (stage === 'concept' || stage === 'approved') {
-    s.concept = facts.imageState === 'ready' ? 'done' : 'denied';
+    // No picture service on this site is not a failure of the design: the step is marked as not available, not stopped.
+    s.concept = facts.imageState === 'ready' ? 'done' : facts.imageState === 'unavailable' ? 'off' : 'denied';
     if (facts.imageState !== 'ready' && facts.imageMessage) r.concept = facts.imageMessage;
     s.review = stage === 'approved' ? 'done' : 'running';
   }

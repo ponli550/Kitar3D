@@ -296,6 +296,9 @@ async function designTurn(sess, mode, request) {
     sess.designs.push({ ...fullDesign(sess, body, out.source, sess.designs.length), review, stability: stability(body, sess.split.safe) });
     sess.status = 'design';
     if (out.source === 'template_fallback') sess.message = 'The AI designer could not write a valid design, so a fixed offline design is shown instead.';
+    // The offline designer takes the first of its fixed designs that the user's materials allow, which may be for another place.
+    const asked = sess.preferences.place, got = body.use?.place;
+    if (out.source !== 'ilmu' && asked && got && got !== asked) sess.message = `${sess.message ? `${sess.message} ` : ''}It is made for "${got}", not for the "${asked}" you asked for: the fixed designs for that place need materials or tools you did not tick.`;
   }
   return out;
 }

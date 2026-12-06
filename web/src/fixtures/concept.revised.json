@@ -244,7 +244,7 @@
   },
   "image": {
     "state": "unavailable",
-    "message": "No image service is set up (IMAGE_MODEL is empty). The design is still saved.",
+    "message": "No picture service is connected to this site, so no concept picture is drawn. The design is still saved.",
     "prompt": "One handmade upcycled object: a double hanging planter, hanging from a hook. Its use: holds two small plants.\nMade only from: the front guard of an old standing fan (metal), about 42 cm wide, 42 cm tall, 8 cm deep; 2 x plastic jar; 5 x string.\nPut together like this: plastic jar joined to front guard with string tied through the guard wires; string joined to front guard with knots at 3 points on the rim.\nStyle: realistic photo of a home-made object, rough handmade finish with visible cuts and knots, true to the sizes given, plain light background, soft daylight, the whole object in view.\nDo not show: motors, power cords, plugs, electrical wiring, switches, circuit boards, lamps or bulbs, text, logos, people or hands.",
     "attempts": 1
   },
@@ -291,7 +291,7 @@
     {
       "n": 3,
       "tool": "make_image",
-      "result": "unavailable: No image service is set up (IMAGE_MODEL is empty). The design is still saved.",
+      "result": "unavailable: No picture service is connected to this site, so no concept picture is drawn. The design is still saved.",
       "ms": 0
     }
   ]

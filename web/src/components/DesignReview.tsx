@@ -12,14 +12,14 @@ const ORDER: ReviewScore[] = ['usefulness', 'fits_intention', 'size_fit', 'stabi
 export function DesignReview({ review }: { review: DesignReviewResult | null | undefined }) {
   if (!review) return (
     <section className="k-review k-card" aria-label="AI review of the design">
-      <header className="k-review__head"><h3>AI review</h3><DecisionBadge kind="ai" /></header>
+      <header className="k-review__head"><h3>AI review</h3><DecisionBadge kind="ai" label="AI opinion" /></header>
       <p>This design was not reviewed. Only the safety checks in code were run; nothing has judged whether it is useful, the right size or stable.</p>
     </section>
   );
   const open = review.verdict === 'revise';
   return (
     <section className={`k-review k-card${open ? ' k-review--open' : ''}`} aria-label="AI review of the design">
-      <header className="k-review__head"><h3>AI review</h3><DecisionBadge kind="ai" /></header>
+      <header className="k-review__head"><h3>AI review</h3><DecisionBadge kind="ai" label="AI opinion" /></header>
       <p className="k-review__verdict">{open ? `The reviewer still sees ${review.problems.length === 1 ? 'a problem' : 'problems'} with this design.` : 'The reviewer found no serious problem.'}</p>
       {review.summary && <p>{review.summary}</p>}
       <ul className="k-review__scores">
