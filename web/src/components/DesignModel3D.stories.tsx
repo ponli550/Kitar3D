@@ -19,3 +19,12 @@ export const HangingPlanter = meta.story({
 // Step 4 of the captured design joins the pot to the guard: both are marked.
 export const StepMarksItsPieces = meta.story({ args: { design: first.design as Design, initialStep: 4 } });
 export const AfterAChange = meta.story({ args: { design: revised.design as Design } });
+
+/** Pulled apart, the pieces joined to the largest piece float above it. */
+export const PulledApart = meta.story({
+  args: { design: revised.design as Design },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Pull apart' }));
+    await expect(canvas.getByRole('button', { name: 'Pull apart' })).toHaveAttribute('aria-pressed', 'true');
+  },
+});

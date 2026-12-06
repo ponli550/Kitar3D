@@ -8,6 +8,7 @@ import { DesignCheck } from '../components/DesignCheck';
 import { ConceptPanel } from '../components/ConceptPanel';
 import { RecoveryList } from '../components/RecoveryList';
 import { DesignModel3D } from '../components/DesignModel3D';
+import { DesignViews } from '../components/DesignViews';
 import { Make3DPanel, type Make3DProps } from '../components/Make3DPanel';
 import { CostSheet } from '../components/CostSheet';
 import './pages.css';
@@ -68,6 +69,7 @@ export function UpcycleView(p: UpcycleProps) {
             notRecorded={['ILMU AI calls (not recorded yet)', ...(p.concept?.image.state === 'ready' ? ['The concept picture (its price is not recorded)'] : [])]} />
         )}
         {design && <DesignModel3D key={design.id} design={design} />}
+            {design && <DesignViews key={`views-${design.id}`} design={design} />}
         {design && <DesignSheet design={design} />}
         {design && p.check && <DesignCheck check={p.check} />}
         {stage === 'design' && <div className="k-page__row k-page__row--end"><button type="button" className="k-button" disabled={p.busy || !p.check} onClick={p.onConcept}>{p.busy ? 'Working…' : 'Draw the concept'}</button></div>}

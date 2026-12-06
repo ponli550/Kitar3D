@@ -1,5 +1,5 @@
 .k-model3d { margin: 0; display: grid; gap: var(--k-space-2); border: var(--k-rule-heavy) solid var(--k-line); background-color: var(--k-surface); background-image: linear-gradient(var(--k-line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--k-line-soft) 1px, transparent 1px); background-size: 24px 24px; }
-.k-model3d__canvas { width: 100%; height: 340px; display: block; cursor: grab; touch-action: none; }
+.k-model3d__canvas { width: 100%; height: 440px; display: block; cursor: grab; touch-action: none; }
 .k-model3d__canvas:active { cursor: grabbing; }
 .k-model3d__canvas[data-webgl="none"] { height: 0; }
 .k-model3d__caption { padding: var(--k-space-3); background: var(--k-surface); border-top: var(--k-rule) solid var(--k-line); display: grid; gap: var(--k-space-2); }
