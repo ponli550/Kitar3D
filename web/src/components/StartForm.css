@@ -5,3 +5,8 @@
 .k-start__error { margin: 0; padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule-heavy) solid var(--k-danger); background: var(--k-danger-bg); color: var(--k-danger); font-weight: 600; }
 .k-start__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--k-space-3); }
 .k-start__foot .k-muted { margin: 0; }
+
+.k-start__examples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) dashed var(--k-line); background: var(--k-surface-2); }
+.k-start__examples .k-muted { flex-basis: 100%; margin: 0; font-size: var(--k-text-sm); }
+.k-start__example { font: inherit; font-size: var(--k-text-sm); font-weight: 600; padding: var(--k-space-1) var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; cursor: pointer; }
+.k-start__example[aria-pressed='true'] { background: var(--k-accent); color: var(--k-accent-ink); }
