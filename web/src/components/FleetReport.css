@@ -14,3 +14,6 @@
 .k-fleet__count { font-family: var(--k-font-num); font-weight: 600; background: var(--k-accent); padding: 0 var(--k-space-1); }
 .k-fleet__unmatched { border-style: dashed; background: var(--k-bg); }
 .k-fleet__unmatched ul, .k-fleet__caveats { margin: var(--k-space-2) 0 0; padding-left: var(--k-space-4); font-size: var(--k-text-sm); display: grid; gap: var(--k-space-1); }
+/* Narrow screens: the report never pushes the page sideways; the device table scrolls inside itself. */
+.k-fleet { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+@media (max-width: 720px) { .k-fleet__table { display: block; overflow-x: auto; max-width: 100%; } }

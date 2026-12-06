@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { SmallScreenNotice } from '../components/SmallScreenNotice';
 import './pages.css';
 
 export type Route = 'about' | 'item' | 'assets' | 'settings';
@@ -13,6 +14,7 @@ const NAV: { route: Route; href: string; label: string }[] = [
 export function Shell({ route, server, children }: { route: Route; server?: { llm: string } | 'down' | null; children: ReactNode }) {
   return (
     <div className="k-shell">
+      <SmallScreenNotice />
       <header className="k-shell__bar">
         <a className="k-shell__mark" href="#/">Kitar3D<span>Snap. Kitar. Jangan buang.</span></a>
         <nav aria-label="Main">

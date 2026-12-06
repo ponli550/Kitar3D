@@ -1,0 +1,5 @@
+.k-small { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: var(--k-space-4); background: var(--k-bg); }
+.k-small__card { display: grid; gap: var(--k-space-3); justify-items: start; max-width: 32rem; padding: var(--k-space-5); border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-surface); }
+.k-small__card p { margin: 0; }
+.k-small__title { margin: 0; font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; font-size: var(--k-text-xl); line-height: 1.05; }
+.k-small__go { font: inherit; font-size: var(--k-text-sm); font-weight: 600; padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; cursor: pointer; }
