@@ -1,0 +1,81 @@
+{
+ "note": "Prices and job shapes as Hi3D answered on 6 Dec 2026 (4 credits a picture with Nano-Banana 2, 45 a model with v3.0 quality). The picture and the model are the real Hi3D files published with the site, used here only to show the layout: they are a planter, not this idea.",
+ "pictureQuote": {
+  "model": "Nano-Banana 2",
+  "resolution": "1:1",
+  "textured": false,
+  "credits": 4
+ },
+ "modelQuote": {
+  "model": "hi3dv3.0",
+  "resolution": "quality",
+  "textured": true,
+  "credits": 45
+ },
+ "pictureBuilding": {
+  "kind": "picture",
+  "task_id": "fccc5a485240498eb52321961d44520f",
+  "state": "running 40%",
+  "url": null,
+  "cover_url": null,
+  "credits_consumed": null,
+  "done": false,
+  "model_page": null,
+  "message": null
+ },
+ "pictureDone": {
+  "kind": "picture",
+  "task_id": "fccc5a485240498eb52321961d44520f",
+  "state": "success",
+  "url": "/hi3d/planter2-concept.jpg",
+  "cover_url": null,
+  "credits_consumed": null,
+  "done": true,
+  "model_page": null,
+  "message": null
+ },
+ "modelBuilding": {
+  "kind": "generate",
+  "task_id": "41e002ffe0394eb7a084827fdddab5fc",
+  "state": "geometry 35%",
+  "url": null,
+  "cover_url": null,
+  "credits_consumed": null,
+  "done": false,
+  "model_page": null,
+  "message": null
+ },
+ "modelFailed": {
+  "kind": "generate",
+  "task_id": "41e002ffe0394eb7a084827fdddab5fc",
+  "state": "failed",
+  "url": null,
+  "cover_url": null,
+  "credits_consumed": null,
+  "done": true,
+  "model_page": null,
+  "message": "The picture was not accepted."
+ },
+ "pictureFailed": {
+  "kind": "picture",
+  "task_id": "fccc5a485240498eb52321961d44520f",
+  "state": "failed",
+  "url": null,
+  "cover_url": null,
+  "credits_consumed": null,
+  "done": true,
+  "model_page": null,
+  "message": "The description was not accepted."
+ },
+ "modelDone": {
+  "kind": "generate",
+  "task_id": "41e002ffe0394eb7a084827fdddab5fc",
+  "state": "success",
+  "url": "/hi3d/planter2.glb",
+  "cover_url": null,
+  "credits_consumed": 45,
+  "done": true,
+  "model_page": null,
+  "message": null
+ }
+}

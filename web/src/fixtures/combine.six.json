@@ -1,0 +1,208 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "name": "standing fan",
+   "confidence": 0.95,
+   "state": "allowed",
+   "reason": null,
+   "hazards": []
+  },
+  {
+   "n": 2,
+   "name": "electric kettle",
+   "confidence": 0.9,
+   "state": "allowed",
+   "reason": null,
+   "hazards": [
+    {
+     "id": "heating_element",
+     "text": "Has a heating element and mains wiring inside."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "keyboard",
+   "confidence": 0.9,
+   "state": "allowed",
+   "reason": null,
+   "hazards": []
+  },
+  {
+   "n": 4,
+   "name": "radio",
+   "confidence": 0.9,
+   "state": "allowed",
+   "reason": null,
+   "hazards": []
+  },
+  {
+   "n": 5,
+   "name": "rice cooker",
+   "confidence": 0.9,
+   "state": "allowed",
+   "reason": null,
+   "hazards": [
+    {
+     "id": "heating_element",
+     "text": "Has a heating element and mains wiring inside."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "name": "microwave oven",
+   "confidence": 0.95,
+   "state": "refused",
+   "reason": "This appliance holds dangerous voltage even when unplugged. It goes whole to a technician or licensed recovery.",
+   "hazards": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "stays_closed",
+   "text": "The device is never opened or taken apart."
+  },
+  {
+   "id": "stays_unpowered",
+   "text": "It is never plugged in, powered or rewired."
+  },
+  {
+   "id": "no_food",
+   "text": "It is not used for food, drink or animals."
+  },
+  {
+   "id": "no_flame",
+   "text": "Nothing burns or gets hot on or in it."
+  },
+  {
+   "id": "stays_whole",
+   "text": "Every item stays whole: no piece is taken off any of them."
+  },
+  {
+   "id": "joins_two",
+   "text": "An idea joins at least two of the allowed items, named by photo number."
+  }
+ ],
+ "basis": "Compiled by the team with AI help on 6 Dec 2026 from general knowledge of what these devices contain. The rows were not each checked against a source. It is used for warnings, for refusing unsafe upcycling and for drawings, never for a number.",
+ "ideas": [
+  {
+   "title": "The Power-Off Console",
+   "what_it_is": "A sleek, modern console table for an entryway or behind a sofa, with a flat top for keys and a shelf below.",
+   "steps": [
+    "Lay the keyboard (3) face down on a flat, protected surface.",
+    "Glue the flat back of the radio (4) securely to the top of the keyboard body to form the tabletop.",
+    "Glue the wide base of the standing fan (1) to the underside of the keyboard to create one end table leg.",
+    "Glue the heavy electric kettle (2) on its side to the opposite underside of the keyboard to form the other leg.",
+    "Glue the flat-bottomed rice cooker (5) to the back of the radio, acting as a raised rear shelf."
+   ],
+   "materials": [
+    "Epoxy glue or strong construction adhesive",
+    "Wood filler or putty (to level the keyboard keys)",
+    "Sandpaper",
+    "Spray paint (optional)"
+   ],
+   "could_sell": true,
+   "sell_as": "Industrial Console Table",
+   "links": [
+    {
+     "kind": "sell",
+     "label": "Carousell",
+     "url": "https://www.carousell.com.my/search/Industrial%20Console%20Table"
+    },
+    {
+     "kind": "sell",
+     "label": "Mudah",
+     "url": "https://www.mudah.my/malaysia/for-sale?q=Industrial%20Console%20Table"
+    },
+    {
+     "kind": "sell",
+     "label": "Facebook Marketplace",
+     "url": "https://www.facebook.com/marketplace/search?query=Industrial%20Console%20Table"
+    }
+   ],
+   "uses": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "roles": [
+    {
+     "n": 1,
+     "becomes": "Sturdy frame"
+    },
+    {
+     "n": 2,
+     "becomes": "Display shelf"
+    },
+    {
+     "n": 4,
+     "becomes": "Console top"
+    },
+    {
+     "n": 5,
+     "becomes": "Base shelf"
+    }
+   ]
+  },
+  {
+   "title": "The Classroom Commander",
+   "what_it_is": "A multi-functional, all-in-one classroom caddy for a teacher's desk to hold pens, supplies, and display notices.",
+   "steps": [
+    "Place the widest part of the electric kettle (2) into the open rice cooker (5) and glue it firmly in place.",
+    "Glue the keyboard (3) onto the side of the radio (4).",
+    "Glue the keyboard/radio assembly onto the side of the kettle.",
+    "Cover the front of the radio with corkboard or fabric using glue to create a pinboard.",
+    "Insert pens into the gaps between the keyboard keys and use the kettle's opening for taller supplies."
+   ],
+   "materials": [
+    "Strong construction adhesive",
+    "Corkboard or fabric scraps",
+    "Scissors"
+   ],
+   "could_sell": false,
+   "sell_as": "Desk Organizer",
+   "links": [],
+   "uses": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "roles": [
+    {
+     "n": 2,
+     "becomes": "Tall supply cup"
+    },
+    {
+     "n": 3,
+     "becomes": "Pen holder"
+    },
+    {
+     "n": 4,
+     "becomes": "Notice board"
+    },
+    {
+     "n": 5,
+     "becomes": "Sturdy base"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "title": "The Fan-Tastic Planter",
+   "rule": "stays_closed",
+   "reason": "The device is never opened or taken apart."
+  },
+  {
+   "title": "The Radiodrome",
+   "rule": "stays_closed",
+   "reason": "The device is never opened or taken apart."
+  }
+ ],
+ "by": "ilmu",
+ "message": null
+}

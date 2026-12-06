@@ -1,4 +1,5 @@
-import type { Analysis, Ideas } from '../types';
+import type { Analysis, IdeaMaking, Ideas } from '../types';
+import { MakeIdea } from './CombinePanel';
 import { IdeaSketch, ADD_ON_LABEL } from './IdeaSketch';
 import { DecisionBadge } from './DecisionBadge';
 import './UnknownItem.css';
@@ -7,10 +8,12 @@ import './UnknownItem.css';
  * An item Kitar3D has no parts file for. It still gets an answer: what the AI saw, and the steps that are safe for any
  * e-waste. No parts, masses or prices are shown, because there is no sourced file to take them from.
  */
-export function UnknownItem({ analysis, onReset, ideas = null, onIdeas, busy = false }: {
+export function UnknownItem({ analysis, onReset, ideas = null, onIdeas, busy = false, making }: {
   analysis: Analysis; onReset: () => void;
   /** Upcycle ideas from the server, once asked for. Left out with onIdeas, the ideas section is not shown. */
   ideas?: Ideas | null; onIdeas?: () => void; busy?: boolean;
+  /** Making a chosen idea as a picture and a 3D model on the user's own Hi3D account. Left out, ideas have no "Make this one". */
+  making?: IdeaMaking;
 }) {
   const u = analysis.unknown;
   const name = analysis.item.category && analysis.item.category !== 'unknown' ? analysis.item.category : null;
@@ -81,6 +84,7 @@ export function UnknownItem({ analysis, onReset, ideas = null, onIdeas, busy = f
                           {idea.materials.length > 0 && <p className="k-muted">You need: {idea.materials.join(', ')}.</p>}
                           <p className="k-muted">Drawing made by code{idea.add_ons.length ? ` from: ${idea.add_ons.map(a => ADD_ON_LABEL[a]).join(', ')}` : ''}. It is a diagram, not a photo.</p>
                           {idea.links.length > 0 && <p className="k-idea__sell">Could sell. No price is given; see what similar things go for: {idea.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label}</a>)}</p>}
+                          {making && <MakeIdea making={making} idea={idea} busy={busy} />}
                         </div>
                       </li>
                     ))}

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { api, fileToDataUrl, type Health } from './api';
-import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Handover, Ideas, Inventory, LlmUsage, OwnCreation, OwnHi3d, TokenPrice, ModelPart, OrgType, UpcycleRun, WorthWhatIf } from './types';
+import { useEffect, useRef, useState } from 'react';
+import { api, fileToDataUrl, pictureFile, type Health } from './api';
+import type { Making, Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Combined, CombineMake, Concept, Handover, Ideas, Inventory, LlmUsage, OwnCreation, OwnHi3d, TokenPrice, ModelPart, OrgType, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
 import type { StartInput } from './components/StartForm';
 import { Shell, type Route } from './pages/Shell';
@@ -13,6 +13,7 @@ import { UpcycleView } from './pages/UpcycleView';
 import { FleetView } from './pages/FleetView';
 import { WrittenOffView } from './pages/WrittenOffView';
 import { SettingsView, type SettingsProps } from './pages/SettingsView';
+type Paid = { status: 'needs_approval' | 'submitted'; quote: Hi3dQuote; task_id?: string; message?: string };
 
 const routeOf = (hash: string): Route => (hash.startsWith('#/item') ? 'item' : hash.startsWith('#/assets') ? 'assets' : hash.startsWith('#/settings') ? 'settings' : 'about');
 const NONE: Inventory = { materials: [], tools: [] };
@@ -53,6 +54,12 @@ export default function App() {
   const [whatIf, setWhatIf] = useState<WorthWhatIf | null>(was.whatIf ?? null);
   const [unknown, setUnknown] = useState<Analysis | null>(was.unknown ?? null);
   const [ideas, setIdeas] = useState<Ideas | null>(was.ideas ?? null);
+  const [combined, setCombined] = useState<Combined | null>(null);
+  const [make, setMake] = useState<CombineMake | null>(null);
+  // Each new make, close or clear gets a new number, so a check still on its way for an old one is ignored.
+  const makeRun = useRef(0);
+  // The picture request for the idea being made, kept as it was when chosen: the list may be replaced while a price is on screen.
+  const makeAsk = useRef<((approve?: number) => Promise<Paid>) | null>(null);
   const [ai, setAi] = useState<LlmUsage | null>(null);
   const [own, setOwn] = useState<OwnHi3d | null>(null);
   const [mine, setMine] = useState<{ items: OwnCreation[] | null; viewing: Hi3dTask | null }>({ items: null, viewing: null });
@@ -127,6 +134,22 @@ export default function App() {
     if (task.done) void api.hi3dUsage().then(usage => setM3d(m => ({ ...m, usage })), () => {});
     else window.setTimeout(() => poll(task_id), 6000);
   }, e => setError(e instanceof Error ? e.message : 'The Hi3D job could not be checked.'));
+  // Checks a picture or model job for a chosen combined idea until it ends. It gives up after about 15 minutes, and three
+  // failed checks in a row; a close or a new choice stops it.
+  const pollMake = (task_id: string, which: 'picture' | 'model', mine: number, tries = 0, misses = 0) => {
+    if (makeRun.current !== mine) return;
+    api.hi3dTask(task_id).then(task => {
+      if (makeRun.current !== mine) return;
+      setMake(m => m && { ...m, [which]: task });
+      if (task.done) { void api.ownHi3d().then(setOwn, () => {}); return; }
+      if (tries >= 150) { setError('Hi3D is taking too long. The job may still finish: look in Settings, under your Hi3D account.'); return; }
+      window.setTimeout(() => pollMake(task_id, which, mine, tries + 1, 0), 6000);
+    }, e => {
+      if (makeRun.current !== mine) return;
+      if (misses >= 2) { setError(e instanceof Error ? e.message : 'The Hi3D job could not be checked.'); return; }
+      window.setTimeout(() => pollMake(task_id, which, mine, tries + 1, misses + 1), 6000);
+    });
+  };
   const approve3d = (credits: number) => m3d.source && go(() => api.hi3dGenerate({ ...m3d.source!, approve_credits: credits }), r => {
     if (r.status !== 'submitted' || !r.task_id) { setError(r.message ?? 'Hi3D did not accept the job.'); return; }
     setM3d(m => ({ ...m, task: { kind: 'generate', task_id: r.task_id!, state: 'submitted', url: null, cover_url: null, credits_consumed: null, done: false } }));
@@ -138,12 +161,32 @@ export default function App() {
   useEffect(() => { if (was.task && !was.task.done) poll(was.task.task_id); if (was.up?.approved) void api.hi3dUsage().then(usage => setM3d(m => ({ ...m, usage })), () => {}); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** "Make this one" for a list of ideas: price, picture, price, 3D model. `ask` is the picture request for that kind of idea. */
+  const makingFor = <I extends { title: string }>(ask: (idea: I, approve?: number) => Promise<Paid>): Making<I> => ({
+    ownAccount: !!own?.connected, make,
+    onMake: idea => { const mine = ++makeRun.current; makeAsk.current = approve => ask(idea, approve); setMake({ title: idea.title, pictureQuote: null, picture: null, modelQuote: null, model: null });
+      void go(() => makeAsk.current!(), r => { if (makeRun.current === mine) setMake(m => m && { ...m, pictureQuote: r.quote }); }); },
+    onModelPrice: () => { const mine = makeRun.current; const id = make?.picture?.task_id; if (id) void go(() => api.combineModel(id), r => { if (makeRun.current === mine) setMake(m => m && { ...m, modelQuote: r.quote }); }); },
+    onSpend: () => {
+      const mine = makeRun.current, m = make, picture = makeAsk.current;
+      if (!m) return;
+      const started = (which: 'picture' | 'model') => (r: Paid) => {
+        if (makeRun.current !== mine) return;
+        if (r.status !== 'submitted' || !r.task_id) { setError(r.message ?? 'Hi3D did not accept the job.'); return; }
+        setMake(x => x && { ...x, [which]: { kind: which, task_id: r.task_id!, state: 'submitted', url: null, cover_url: null, credits_consumed: null, done: false } });
+        pollMake(r.task_id, which, mine);
+      };
+      if (!m.picture && m.pictureQuote && picture) void go(() => picture(m.pictureQuote!.credits), started('picture'));
+      else if (m.picture?.done && m.modelQuote && !m.model) void go(() => api.combineModel(m.picture!.task_id, m.modelQuote!.credits), started('model'));
+    },
+    onClose: () => { makeRun.current++; setMake(null); },
+  });
   let page;
   const accepted = up?.concept?.design ?? up?.run?.design ?? null;
   // The settings page reads the balance and the usage record each time it is opened.
   // The AI call count is read again whenever a page with a cost sheet comes up.
   const approved = !!up?.approved;
-  useEffect(() => { if (route === 'settings' || approved) api.ownHi3d().then(o => { setOwn(o); if (o.connected && route === 'settings') api.ownHistory().then(h => setMine(m => ({ ...m, items: h.items })), () => setMine(m => ({ ...m, items: null }))); }, () => setOwn({ connected: false })); }, [route, approved]);
+  useEffect(() => { if (route === 'settings' || route === 'item' || approved) api.ownHi3d().then(o => { setOwn(o); if (o.connected && route === 'settings') api.ownHistory().then(h => setMine(m => ({ ...m, items: h.items })), () => setMine(m => ({ ...m, items: null }))); }, () => setOwn({ connected: false })); }, [route, approved]);
   useEffect(() => { if (route === 'settings' || approved) api.llmUsage().then(setAi, () => setAi(null)); }, [route, approved]);
   useEffect(() => {
     if (route !== 'settings') return;
@@ -182,6 +225,13 @@ export default function App() {
   else page = (
     <DiagnosisView run={run} busy={busy} error={error}
       onStart={start}
+      loadPhoto={pictureFile}
+      combined={combined}
+      onCombine={photos => go(() => api.combine(photos), setCombined)}
+      onImprove={() => combined && go(() => api.combineImprove(combined), r => setCombined(c => c && (r.ideas.length ? { ...c, ideas: r.ideas, dropped: r.dropped, improved: r.improved, message: r.message } : { ...c, message: r.message ?? 'The second look gave nothing usable. The first set stands.' })))}
+      onCombineClear={() => { makeRun.current++; setMake(null); setCombined(null); setError(null); }}
+      making={makingFor((idea, approve) => api.combinePicture(combined!, idea, approve))}
+      ideaMaking={makingFor((idea, approve) => api.ideaPicture(unknown!.session_id, idea, approve))}
       onUnplug={() => run && go(() => api.agentReply({ agent_id: run.agent_id, unplugged: true }), setRun)}
       onAnswer={answer => run && go(() => api.agentReply({ agent_id: run.agent_id, answer }), setRun)}
       onPartPhoto={photo => run && go(async () => api.agentReply({ agent_id: run.agent_id, photo: await fileToDataUrl(photo) }), setRun)}
@@ -191,7 +241,7 @@ export default function App() {
       unknown={unknown}
       ideas={ideas}
       onIdeas={() => unknown && go(() => api.ideas(unknown.session_id), setIdeas)}
-      onReset={() => { setRun(null); setWhatIf(null); setUnknown(null); setIdeas(null); setError(null); }} />
+      onReset={() => { makeRun.current++; setMake(null); setRun(null); setWhatIf(null); setUnknown(null); setIdeas(null); setError(null); }} />
   );
   return <Shell route={route} server={health === 'down' ? 'down' : health ? { llm: health.llm } : null}>{page}</Shell>;
 }

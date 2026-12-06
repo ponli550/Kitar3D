@@ -10,7 +10,8 @@ import { startAgent, replyAgent } from './agent.js';
 import { inventoryDefaults, startUpcycle, replyUpcycle, reviseUpcycle, getUpcycle } from './upcycle.js';
 import { startConcept, reviseConcept, getConcept } from './concept.js';
 import { imageInfo } from './image.js';
-import { ideasFor } from './ideas.js';
+import { ideasFor, ideaPictureRequest } from './ideas.js';
+import { combine, improveCombined, pictureRequest } from './combine.js';
 import { getSession } from './pipeline.js';
 
 const PORT = Number(process.env.PORT) || 8787;
@@ -65,6 +66,14 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/upcycle/revise') return send(res, 200, await reviseUpcycle(await readJson(req)));
     if (req.method === 'GET' && pathname.startsWith('/api/upcycle/')) return send(res, 200, getUpcycle(decodeURIComponent(pathname.slice('/api/upcycle/'.length))));
     if (req.method === 'POST' && pathname === '/api/design/check') return send(res, 200, designCheck(await readJson(req)));
+    // Several photos, one idea: code decides which items may be used, the AI joins them, code checks each idea. Nothing is stored.
+    if (req.method === 'POST' && pathname === '/api/combine') return send(res, 200, await combine(await readJson(req)));
+    if (req.method === 'POST' && pathname === '/api/combine/improve') return send(res, 200, await improveCombined(await readJson(req)));
+    // Making a chosen idea, with the user's own Hi3D account: a concept picture from words written by code, then a 3D model from that picture.
+    // "Make this one" for a single-item idea: the picture; the model then comes from /api/combine/model.
+    if (req.method === 'POST' && pathname === '/api/ideas/picture') { const b = await readJson(req); const p = ideaPictureRequest(typeof b.session_id === 'string' ? getSession(b.session_id) : null, b.idea); return send(res, 200, { ...(await own.picture(req, { prompt: p.prompt, approve_credits: b.approve_credits })), prompt: p.prompt }); }
+    if (req.method === 'POST' && pathname === '/api/combine/picture') { const b = await readJson(req); const p = pictureRequest(b); return send(res, 200, { ...(await own.picture(req, { prompt: p.prompt, approve_credits: b.approve_credits })), prompt: p.prompt }); }
+    if (req.method === 'POST' && pathname === '/api/combine/model') return send(res, 200, await own.modelFromPicture(req, await readJson(req)));
     // Upcycle ideas for an item with no parts file: the AI invents, code drops anything that opens or powers the device.
     if (req.method === 'POST' && pathname === '/api/ideas') { const b = await readJson(req); return send(res, 200, await ideasFor(typeof b.session_id === 'string' ? getSession(b.session_id) : null)); }
     if (req.method === 'POST' && pathname === '/api/worth/whatif') return send(res, 200, worthWhatIf(await readJson(req)));

@@ -55,11 +55,28 @@ export type AgentRun = {
 // Upcycle agent, design check and concept image (backend/src/upcycle.js, design-check.js, concept.js).
 export type Size = { w: number; h: number; d: number };
 export type Inventory = { materials: string[]; tools: string[] };
-export type Piece = { id: string; source: 'device_part' | 'material'; ref: string; role: string; qty: number; size_cm?: Size };
+export type Piece = { id: string; source: 'device_part' | 'material'; ref: string; role: string; qty: number; size_cm?: Size; rests_on?: string; offset_cm?: { x?: number; y?: number } };
 export type Design = {
   id: string; revision: number; source: string; title: string; what_it_is: string; size_cm: Size;
   pieces: Piece[]; joints: { id: string; a: string; b: string; fastener: string; tool: string }[]; tools: string[];
   steps: { n: number; text: string; pieces: string[]; tool: string | null; warning: string | null }[];
+  /** The AI reviewer's opinion of this design (backend/src/design-review.js). Null or missing: not reviewed. */
+  review?: DesignReviewResult | null;
+  /** Stability computed by code (backend/src/stability.js). Missing on designs saved before it existed. */
+  stability?: StabilityResult;
+};
+/** Statics on boxes: masses from the device file (estimates), nothing guessed. Lengths in cm, masses in kg. */
+export type StabilityResult =
+  | { computed: false; reason: 'held_by_fasteners' | 'no_layout' | 'no_mass' | string; text: string; missing?: string[]; unknown?: string[] }
+  | { computed: true; by: string; falls: boolean; mass_kg: number; not_counted: string[]; centre_of_mass_cm: { x: number; y: number; z: number };
+      base_cm: { w: number; d: number }; height_cm: number; margin_cm: number; tip_angle_deg: number; push_to_tip_kgf: number; top_piece: string;
+      edge_load_to_tip_kg: number | null; larger_than_part: { piece: string; part: string; piece_cm: Size; part_cm: Size }[]; text: string };
+export type ReviewScore = 'usefulness' | 'fits_intention' | 'size_fit' | 'stability' | 'buildable';
+/** Scores are 1 to 5 from the AI; `verdict` and `low` are worked out by code from the scores (2 or under is low). */
+export type DesignReviewResult = {
+  verdict: 'good' | 'revise'; low: ReviewScore[]; scores: Record<ReviewScore, number | null>;
+  problems: { about: ReviewScore; text: string; fix: string }[]; summary: string;
+  by: string; redrafts: number; stated: boolean; kept?: string;
 };
 export type Recovery = { part: string; route: string; where: string; link?: Link };
 export type UpcycleRun = {
@@ -106,6 +123,32 @@ export type CatalogueType = { id: string; name: string; group: string; shape: Ca
 export type IdeaAddOn = 'plant' | 'paint' | 'rope' | 'legs' | 'hanging' | 'cushion' | 'stationery' | 'hooks' | 'label' | 'shelf';
 export type Idea = { title: string; what_it_is: string; steps: string[]; materials: string[]; could_sell: boolean; sell_as: string; add_ons: IdeaAddOn[]; links: Link[] };
 /** Upcycle ideas for an item with no parts file (backend/src/ideas.js). The AI invents; code drops or refuses. */
+/** Several photos, one idea: what code decided for each photo. */
+export type CombineItem = { n: number; name: string | null; confidence: number | null; state: 'allowed' | 'refused' | 'not_recognised' | 'not_read'; reason: string | null; hazards: CatalogueHazard[] };
+export type CombinedIdea = Omit<Idea, 'add_ons'> & { uses: number[]; roles: { n: number; becomes: string }[] };
+export type Combined = {
+  items: CombineItem[]; rules: { id: string; text: string }[]; basis?: string;
+  ideas: CombinedIdea[]; dropped: { title: string; rule: string; reason: string }[];
+  by: 'ilmu' | 'mock' | 'code'; message: string | null; improved?: boolean;
+};
+
+/** Making one chosen combined idea with the user's own Hi3D account: a concept picture, then a 3D model from that picture. */
+export type CombineMake = {
+  title: string;
+  /** The price of the picture, once asked for. */
+  pictureQuote: Hi3dQuote | null; picture: Hi3dTask | null;
+  /** The price of the 3D model, once asked for. */
+  modelQuote: Hi3dQuote | null; model: Hi3dTask | null;
+};
+export type Making<I> = {
+  /** True when this browser is signed in to Hi3D. Without it nothing can be made. */
+  ownAccount: boolean; make: CombineMake | null;
+  onMake: (idea: I) => void; onSpend: () => void; onModelPrice: () => void; onClose: () => void;
+};
+export type CombineMaking = Making<CombinedIdea>;
+/** The same steps for an idea made from one item. */
+export type IdeaMaking = Making<Idea>;
+
 export type Ideas = {
   item: string; by: 'ilmu' | 'mock' | 'code'; type: CatalogueType | null; basis: string; rules: { id: string; text: string }[];
   ideas: Idea[]; dropped: { title: string; rule: string; reason: string }[]; refused: { reason: string; hazards: CatalogueHazard[] } | null; message: string | null;

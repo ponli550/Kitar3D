@@ -180,11 +180,50 @@ export async function generate(req, { image_base64, mime, approve_credits }) {
   return { status: 'submitted', quote, task_id: made.task_id, account: 'yours' };
 }
 
+// One paid step: quote, and create only when the caller repeats the quoted price. The quote is kept for the same request only.
+async function paid(req, { key, quoteTool, quoteArgs, createTool, label, approve_credits }) {
+  const { sid, conn } = await tokenOf(req);
+  let q = conn.quote;
+  if (!q || q.key !== key || q.expires_at < Date.now() + 15000) {
+    const quoted = await tool(req, quoteTool, quoteArgs);
+    if (!quoted.quote_id || !Number.isFinite(Number(quoted.estimated_points))) throw new HttpError(502, 'Hi3D did not give a price.');
+    q = { key, quote_id: quoted.quote_id, credits: Number(quoted.estimated_points), available: Number(quoted.available_points), expires_at: Date.parse(quoted.expires_at) || Date.now() + 240000, label: label(quoted) };
+    connections.set(sid, { ...connections.get(sid), quote: q });
+  }
+  const quote = { ...q.label, credits: q.credits };
+  if (Number(approve_credits) !== q.credits) return { status: 'needs_approval', quote, account: 'yours', message: `This costs ${q.credits} of your own Hi3D credits. Send approve_credits: ${q.credits} to go ahead.` };
+  if (Number.isFinite(q.available) && q.available < q.credits) throw new HttpError(402, `Not enough Hi3D credits: ${q.available} left, ${q.credits} needed.`);
+  const made = await tool(req, createTool, { quote_id: q.quote_id, confirmed: true });
+  connections.set(sid, { ...connections.get(sid), quote: null });
+  if (!made.task_id) throw new HttpError(502, 'Hi3D did not start the job.');
+  return { status: 'submitted', quote, task_id: made.task_id, account: 'yours' };
+}
+
+/** A picture from words. The words are written by code (see combine.js), never taken from the browser as they are. */
+export async function picture(req, { prompt, approve_credits }) {
+  if (typeof prompt !== 'string' || prompt.length < 20 || prompt.length > 2000) throw new HttpError(400, 'The picture description is missing or too long.');
+  return paid(req, { key: 'picture:' + createHash('sha256').update(prompt).digest('hex'), quoteTool: 'quote_image_generation', quoteArgs: { prompt }, createTool: 'create_image_generation', approve_credits,
+    label: q => ({ model: String(q.parameters?.model_name ?? 'Hi3D picture'), resolution: String(q.parameters?.aspect_ratio ?? '1:1'), textured: false }) });
+}
+
+/** A 3D model from a picture this user already made at Hi3D, named by its job id. Nothing is uploaded. */
+export async function modelFromPicture(req, { picture_task_id, approve_credits }) {
+  if (typeof picture_task_id !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(picture_task_id)) throw new HttpError(400, 'picture_task_id is required.');
+  return paid(req, { key: 'model:' + picture_task_id, quoteTool: 'quote_generation', quoteArgs: { source_task_id: picture_task_id }, createTool: 'create_generation', approve_credits,
+    label: q => ({ model: `hi3d${q.parameters?.version ?? ''}`, resolution: q.parameters?.model_type ?? 'quality', textured: q.parameters?.generation_type !== 'model_only' }) });
+}
+
 /** A job's state, in the shape the page already reads. The model file is Hi3D's smaller preview copy when there is one. */
 export async function task(req, { task_id }) {
   if (!task_id) throw new HttpError(400, 'task_id is required.');
   const d = await tool(req, 'get_task', { task_id });
   const done = d.status === 'succeeded' || d.status === 'failed' || d.status === 'canceled';
+  // A picture job: the file is the picture itself.
+  if (d.task_type === 'image2d') {
+    const img = (d.assets || []).find(a => /^(PNG|JPE?G|WEBP)$/i.test(a.format || ''))?.url ?? d.preview_url ?? null;
+    return { kind: 'picture', task_id, state: d.status === 'succeeded' ? 'success' : d.status === 'failed' ? 'failed' : `${d.stage || d.status}${d.progress != null ? ` ${d.progress}%` : ''}`,
+      url: d.status === 'succeeded' ? img : null, cover_url: null, credits_consumed: d.actual_points ?? null, done, model_page: null, message: d.error?.message ?? null, account: 'yours' };
+  }
   const glbs = (d.assets || []).filter(a => a.format === 'GLB');
   const url = d.status === 'succeeded' ? (glbs.find(a => a.url.includes('/preview/')) ?? glbs[0])?.url ?? null : null;
   return { kind: 'generate', task_id, state: d.status === 'succeeded' ? 'success' : d.status === 'failed' ? 'failed' : `${d.stage || d.status}${d.progress != null ? ` ${d.progress}%` : ''}`,

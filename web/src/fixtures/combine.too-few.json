@@ -1,0 +1,56 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "name": "microwave oven",
+   "confidence": 0.95,
+   "state": "refused",
+   "reason": "This appliance holds dangerous voltage even when unplugged. It goes whole to a technician or licensed recovery.",
+   "hazards": []
+  },
+  {
+   "n": 2,
+   "name": "electric kettle",
+   "confidence": 0.9,
+   "state": "allowed",
+   "reason": null,
+   "hazards": [
+    {
+     "id": "heating_element",
+     "text": "Has a heating element and mains wiring inside."
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "stays_closed",
+   "text": "The device is never opened or taken apart."
+  },
+  {
+   "id": "stays_unpowered",
+   "text": "It is never plugged in, powered or rewired."
+  },
+  {
+   "id": "no_food",
+   "text": "It is not used for food, drink or animals."
+  },
+  {
+   "id": "no_flame",
+   "text": "Nothing burns or gets hot on or in it."
+  },
+  {
+   "id": "stays_whole",
+   "text": "Every item stays whole: no piece is taken off any of them."
+  },
+  {
+   "id": "joins_two",
+   "text": "An idea joins at least two of the allowed items, named by photo number."
+  }
+ ],
+ "basis": "Compiled by the team with AI help on 6 Dec 2026 from general knowledge of what these devices contain. The rows were not each checked against a source. It is used for warnings, for refusing unsafe upcycling and for drawings, never for a number.",
+ "ideas": [],
+ "dropped": [],
+ "by": "code",
+ "message": "Fewer than two of the items may be used, so there is nothing to combine."
+}

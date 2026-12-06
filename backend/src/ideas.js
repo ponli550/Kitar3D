@@ -7,9 +7,10 @@ import { HttpError } from './errors.js';
 import { matchType, catalogueBasis } from './catalogue.js';
 
 export const IDEA_RULES = [
-  { id: 'stays_closed', text: 'The device is never opened or taken apart.', re: /\b(open(s|ed|ing)? (it|the|up)|dismantl|disassembl|take(s|n)? apart|taking apart|unscrew|pry|remove (the )?(back|cover|casing|housing|panel|motor|board|element)|gut(s|ted)?\b|hollow(ed)? out|strip (it|the))/i },
+  { id: 'stays_closed', text: 'The device is never opened or taken apart.', re: /\b(open(s|ed|ing)? (it|the|up)|dismantl|disassembl|take(s|n)? apart|taking apart|unscrew|pry|drill|screw(s|ed|ing)? (through|into)|remove (the )?(back|cover|casing|housing|panel|motor|board|element)|gut(s|ted)?\b|hollow(ed)? out|strip (it|the))/i },
   { id: 'stays_unpowered', text: 'It is never plugged in, powered or rewired.', re: /\b(plug(ged)? (it )?in|plug it|power(ed)? (it )?(on|up)|switch(ed)? (it )?on|turn(ed)? (it )?on|mains|socket|rewir|solder|wiring|electrif|working (lamp|light|heater)|led strip|light bulb|bulb|batter(y|ies)|recharg)/i },
-  { id: 'no_food', text: 'It is not used for food, drink or animals.', re: /\b(food|drink|cook|boil|serve|snack|fruit bowl|ice bucket|aquarium|fish|pet (bowl|feeder|bed)|bird ?feeder|feeder)\b/i },
+  { id: 'no_food', text: 'It is not used for food, drink or animals.', re: /\b(food|drink|cook|boil|serve(?! as\b)|snack|spices?|utensils?|cutlery|kitchen counter|fruit bowl|ice bucket|aquarium|fish|pet (bowl|feeder|bed)|bird ?feeder|feeder)\b/i },
+  { id: 'no_flame', text: 'Nothing burns or gets hot on or in it.', re: /\b(candle|tea ?light|incense|flame|fire|burner|lantern|oil lamp|ashtray|heat(s|ed|ing)? (it|up))\b/i },
 ];
 const MAX_IDEAS = 4;
 // What code can draw onto the item's outline. The AI picks from this list; anything else is ignored.
@@ -37,11 +38,14 @@ export function checkIdea(raw) {
   return { ok: true, idea: { ...idea, links: idea.could_sell && idea.sell_as ? sellLinks(idea.sell_as) : [] } };
 }
 
-const prompt = (name, type) => `You invent upcycling ideas for a broken ${name}. Be inventive: things a person would be glad to own, give or sell.
+const prompt = (name, type) => `You invent upcycling ideas for a broken ${name}. Think like a product designer with a sense of humour: each idea should make someone say "I want that".
+Start from the shape: what is this body good at (holding, standing, hanging, carrying, framing)? Give each idea one clear everyday job in a home, garden, classroom or shop, and let the shape be the reason it works. Four ideas, four different jobs; no two planters. Name each one so it can be said out loud.
 Hard rules, because nobody has checked what is inside this device:
 - It stays closed. Never open it, take it apart, or remove anything from inside.
 - It stays unpowered. Never plug it in, power it, rewire it or add lights or batteries. The power cord may be cut off flush; that is the only cut.
 - Not for food, drink or animals.
+- Nothing burns or gets hot on or in it: no candles, incense or lamps.
+- It must work in real life: stable, the right size for its job, built in an afternoon.
 ${type?.hazards.length ? `Known about this kind of device: ${type.hazards.map(h => h.text).join(' ')}\n` : ''}Use the whole body or its outside as it is, plus common household materials (paint, string, soil and plants, cloth, glue, cardboard, wood offcuts).
 Reply with JSON only: {"ideas": [{"title": string, "what_it_is": string (one sentence), "steps": string[] (3 to 5 short steps),
 "materials": string[], "add_ons": string[] (1 to 3 of: ${Object.entries(ADD_ONS).map(([k, v]) => `${k} = ${v}`).join('; ')}; pick the ones that show this idea), "could_sell": boolean (true only if a stranger might pay for it), "sell_as": string (2 to 4 words a buyer would search for)}]}
@@ -67,4 +71,19 @@ export async function ideasFor(session) {
     dropped: checked.filter(c => !c.ok).map(({ title, rule, reason }) => ({ title, rule, reason })),
     message: checked.some(c => c.ok) ? null : 'The AI gave no idea that passed the rules. Ask again for a new set.',
   };
+}
+
+/** The words sent to the picture model for one idea. Built here from an idea that passes the rules again, and from the
+    item's name as the server stored it, so the browser cannot send its own description. The picture is a concept only. */
+export function ideaPictureRequest(session, raw) {
+  if (!session) throw new HttpError(404, 'Unknown session_id. Call /api/analyze first.');
+  const name = String(session.item?.category ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 40);
+  if (!name || name === 'unknown') throw new HttpError(400, 'The item was not recognised, so there is nothing to draw.');
+  const type = matchType(name);
+  if (type && !type.reuse_whole) throw new HttpError(400, 'This kind of device is not safe to keep or decorate, so it is not drawn as an upcycled object.');
+  const c = checkIdea(raw);
+  if (!c.ok) throw new HttpError(400, `This idea cannot be made: ${c.reason}`);
+  const extras = c.idea.add_ons.map(a => ADD_ONS[a]);
+  const prompt = `Product photograph of one handmade upcycled object, the whole object in frame, on a plain light studio background, soft daylight. The object is "${c.idea.title}": ${c.idea.what_it_is} It is made from one whole ${name}${extras.length ? `, with ${extras.join(', ')}` : ''}. The ${name} is complete, closed and recognisable, with nothing taken off it. No wires plugged in, no lights, no flame, no food, no people, no text or logos.`;
+  return { prompt, title: c.idea.title };
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import type { AgentRun, Analysis, Handover, Ideas, PriceChanges, WorthWhatIf } from '../types';
+import type { AgentRun, Analysis, Combined, CombineMaking, Handover, IdeaMaking, Ideas, PriceChanges, WorthWhatIf } from '../types';
 import { StartForm, type StartInput } from '../components/StartForm';
+import { CombinePanel } from '../components/CombinePanel';
 import { FlowDiagram } from '../components/FlowDiagram';
 import { diagnosisRows } from '../components/flows';
 import { SafetyGate } from '../components/SafetyGate';
@@ -26,10 +27,18 @@ export type DiagnosisProps = {
   unknown?: Analysis | null;
   /** Upcycle ideas for that item, and the request for them. */
   ideas?: Ideas | null; onIdeas?: () => void;
+  /** Fetches an example's picture as a file. Left out, the examples fill in text only. */
+  loadPhoto?: (src: string, name: string) => Promise<File>;
+  /** Several items, one idea. Left out with onCombine, that section is not shown. */
+  combined?: Combined | null; onCombine?: (photos: File[]) => void; onImprove?: () => void; onCombineClear?: () => void;
+  /** Making a chosen idea with the user's own Hi3D account. Left out, ideas have no "Make this one". */
+  making?: CombineMaking;
+  /** The same for an idea made from one item. */
+  ideaMaking?: IdeaMaking;
 };
 
 /** One item, from photo to verdict. It only shows what the agent response holds; all requests are made by the caller. */
-export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset, whatIf = null, onWhatIf, unknown = null, ideas = null, onIdeas }: DiagnosisProps) {
+export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset, whatIf = null, onWhatIf, unknown = null, ideas = null, onIdeas, loadPhoto, combined = null, onCombine, onImprove, onCombineClear, making, ideaMaking }: DiagnosisProps) {
   const [step, setStep] = useState<number | undefined>();
   const [partPhoto, setPartPhoto] = useState<File | null>(null);
   const steps = run?.suggestion?.steps ?? [];
@@ -38,8 +47,9 @@ export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onA
   return (
     <div className="k-page">
       <div className="k-page__main">
-        {!run && unknown && <UnknownItem analysis={unknown} onReset={onReset} ideas={ideas} onIdeas={onIdeas} busy={busy} />}
-        {!run && !unknown && <StartForm onSubmit={onStart} busy={busy} error={error} />}
+        {!run && unknown && <UnknownItem analysis={unknown} onReset={onReset} ideas={ideas} onIdeas={onIdeas} busy={busy} making={ideaMaking} />}
+        {!run && !unknown && <StartForm onSubmit={onStart} busy={busy} error={combined ? null : error} loadPhoto={loadPhoto} />}
+        {!run && !unknown && onCombine && <CombinePanel result={combined} busy={busy} error={combined ? error : null} onCombine={onCombine} onImprove={onImprove} onClear={onCombineClear ?? (() => {})} loadPhoto={loadPhoto} making={making} />}
         {run && (
           <>
             <div className="k-page__item k-card">

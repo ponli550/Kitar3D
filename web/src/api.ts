@@ -1,5 +1,5 @@
 // The only file that talks to the backend. Components and pages never fetch.
-import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Design, Ideas, Inventory, LlmUsage, OwnCreation, OwnHi3d, ModelPart, OrgType, PriceChanges, UpcycleRun, WorthWhatIf } from './types';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Combined, CombinedIdea, Idea, Concept, Design, Ideas, Inventory, LlmUsage, OwnCreation, OwnHi3d, ModelPart, OrgType, PriceChanges, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
 
 const BASE = import.meta.env.VITE_API_BASE ?? '';
@@ -23,6 +23,26 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   }
   return data as T;
 }
+
+/** A picture published with the site, as a file, so an example can be attached like a chosen photo. */
+export const pictureFile = async (src: string, name: string) => {
+  const res = await fetch(src);
+  if (!res.ok) throw new Error('The example photo could not be loaded.');
+  const blob = await res.blob();
+  if (!blob.type.startsWith('image/')) throw new Error('The example photo could not be loaded.');
+  return new File([blob], name, { type: blob.type });
+};
+
+/** A photo made small enough that six fit in one request: at most 1024 px on the long side, as JPEG. */
+export const smallPhoto = async (file: File, max = 1024) => {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return { image_base64: canvas.toDataURL('image/jpeg', 0.82).split(',')[1], mime: 'image/jpeg' };
+};
 
 export const fileToDataUrl = (file: File) => new Promise<string>((resolve, reject) => {
   const r = new FileReader();
@@ -48,6 +68,8 @@ export const api = {
   fleet: (body: { csv: string; org_type: OrgType }) => call<FleetData>('/api/fleet', body),
   worthWhatIf: (body: { model_id: string; fault_id: string } & PriceChanges) => call<WorthWhatIf>('/api/worth/whatif', body),
   ideas: (session_id: string) => call<Ideas>('/api/ideas', { session_id }),
+  combine: async (photos: File[]) => call<Combined>('/api/combine', { photos: await Promise.all(photos.map(f => smallPhoto(f))) }),
+  combineImprove: (c: Combined) => call<Combined>('/api/combine/improve', { items: c.items.filter(x => x.state === 'allowed').map(x => ({ n: x.n, name: x.name })), ideas: c.ideas }),
   inventory: () => call<Inventory & { note?: string }>('/api/upcycle/inventory'),
   upcycleStart: (body: { session_id?: string; model_id?: string; inventory: Inventory }) => call<UpcycleRun>('/api/upcycle/start', body),
   upcycleReply: (body: { upcycle_id: string; answers: string[] }) => call<UpcycleRun>('/api/upcycle/reply', body),
@@ -62,6 +84,13 @@ export const api = {
   // Without approve_credits this only returns the price. With it, the job is sent and the credits are spent.
   hi3dGenerate: (body: { image_base64: string; mime: string; approve_credits?: number }) =>
     call<{ status: 'needs_approval' | 'submitted'; quote: Hi3dQuote; task_id?: string; message?: string }>('/api/hi3d/generate', body),
+  // Making a chosen combined idea. Without approve_credits these only return the price.
+  combinePicture: (c: Combined, idea: CombinedIdea, approve_credits?: number) =>
+    call<{ status: 'needs_approval' | 'submitted'; quote: Hi3dQuote; task_id?: string; message?: string }>('/api/combine/picture', { items: c.items.filter(x => x.state === 'allowed').map(x => ({ n: x.n, name: x.name })), idea, ...(approve_credits == null ? {} : { approve_credits }) }),
+  ideaPicture: (session_id: string, idea: Idea, approve_credits?: number) =>
+    call<{ status: 'needs_approval' | 'submitted'; quote: Hi3dQuote; task_id?: string; message?: string }>('/api/ideas/picture', { session_id, idea, ...(approve_credits == null ? {} : { approve_credits }) }),
+  combineModel: (picture_task_id: string, approve_credits?: number) =>
+    call<{ status: 'needs_approval' | 'submitted'; quote: Hi3dQuote; task_id?: string; message?: string }>('/api/combine/model', { picture_task_id, ...(approve_credits == null ? {} : { approve_credits }) }),
   hi3dTask: (task_id: string) => call<Hi3dTask>(`/api/hi3d/task?kind=generate&task_id=${encodeURIComponent(task_id)}`),
   conceptRevise: (body: { concept_id: string; change: string }) => call<Concept>('/api/concept/revise', body),
 };

@@ -22,7 +22,9 @@ test('ideas: opening, powering or food use is dropped with the rule it broke', (
   assert.equal(checkIdea({ ...good, steps: ['Clean it.', 'Plug it in to check it glows.'] }).rule, 'stays_unpowered');
   assert.equal(checkIdea({ ...good, title: 'Ice bucket', what_it_is: 'Holds ice and drinks at a party.' }).rule, 'no_food');
   assert.equal(checkIdea({ title: 'x', what_it_is: '', steps: [] }).rule, 'incomplete');
-  assert.equal(IDEA_RULES.length, 3);
+  assert.equal(checkIdea({ ...good, what_it_is: 'A holder for a small candle.' }).rule, 'no_flame');
+  assert.equal(checkIdea({ ...good, steps: ['Drill two holes in the side.', 'Hang it up.'] }).rule, 'stays_closed');
+  assert.equal(IDEA_RULES.length, 4);
 });
 
 test('ideas: with no AI key nothing is invented, and an unrecognised item is refused', async () => {

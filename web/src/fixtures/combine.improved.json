@@ -1,0 +1,129 @@
+{
+ "rules": [
+  {
+   "id": "stays_closed",
+   "text": "The device is never opened or taken apart."
+  },
+  {
+   "id": "stays_unpowered",
+   "text": "It is never plugged in, powered or rewired."
+  },
+  {
+   "id": "no_food",
+   "text": "It is not used for food, drink or animals."
+  },
+  {
+   "id": "no_flame",
+   "text": "Nothing burns or gets hot on or in it."
+  },
+  {
+   "id": "stays_whole",
+   "text": "Every item stays whole: no piece is taken off any of them."
+  },
+  {
+   "id": "joins_two",
+   "text": "An idea joins at least two of the allowed items, named by photo number."
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Fan Base Console Table",
+   "what_it_is": "A sturdy console table for an entryway. The heavy fan base provides a solid foundation for the flat tabletop.",
+   "steps": [
+    "Place the standing fan (1) on the floor. The wide, flat base will be the table's main support.",
+    "Place the keyboard (3) face down on a flat surface. Apply a thick line of strong construction adhesive along the entire length of the keyboard's back edge.",
+    "Carefully lift the keyboard and press its back edge firmly onto the flat top of the fan's base. Hold until the adhesive sets.",
+    "Place the electric kettle (2) on its side on the floor. Apply adhesive to the kettle's flat side.",
+    "Lift the fan-keyboard assembly and press the free edge of the keyboard onto the side of the kettle. This creates the second leg and completes the tabletop.",
+    "To create a backstop, apply adhesive to the flat back of the radio (4)."
+   ],
+   "materials": [
+    "Strong construction adhesive or epoxy glue"
+   ],
+   "could_sell": true,
+   "sell_as": "Upcycled Console Table",
+   "links": [
+    {
+     "kind": "sell",
+     "label": "Carousell",
+     "url": "https://www.carousell.com.my/search/Upcycled%20Console%20Table"
+    },
+    {
+     "kind": "sell",
+     "label": "Mudah",
+     "url": "https://www.mudah.my/malaysia/for-sale?q=Upcycled%20Console%20Table"
+    },
+    {
+     "kind": "sell",
+     "label": "Facebook Marketplace",
+     "url": "https://www.facebook.com/marketplace/search?query=Upcycled%20Console%20Table"
+    }
+   ],
+   "uses": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "roles": [
+    {
+     "n": 1,
+     "becomes": "Primary table leg and base"
+    },
+    {
+     "n": 2,
+     "becomes": "Secondary table leg"
+    },
+    {
+     "n": 3,
+     "becomes": "Tabletop"
+    },
+    {
+     "n": 4,
+     "becomes": "Back panel"
+    }
+   ]
+  },
+  {
+   "title": "Kettle and Cooker Caddy",
+   "what_it_is": "A desktop organizer for pens and supplies. The kettle holds tall items, and the cooker's inner bowl holds smaller ones.",
+   "steps": [
+    "Place the electric kettle (2) on its side on a flat surface.",
+    "Apply a thick bead of strong construction adhesive to the flat side of the kettle.",
+    "Place the rice cooker (5) on its side and press its side firmly against the adhesive on the kettle. Ensure the bottom surfaces are aligned to create a stable base.",
+    "Place the keyboard (3) on top of the kettle, with the keys facing up. The curved top of the kettle will cradle the keyboard.",
+    "Apply adhesive to the bottom of the keyboard where it contacts the kettle.",
+    "Press the keyboard firmly onto the kettle to secure it."
+   ],
+   "materials": [
+    "Strong construction adhesive"
+   ],
+   "could_sell": false,
+   "sell_as": "Desk Organizer",
+   "links": [],
+   "uses": [
+    2,
+    3,
+    5
+   ],
+   "roles": [
+    {
+     "n": 2,
+     "becomes": "Tall supply holder"
+    },
+    {
+     "n": 3,
+     "becomes": "Pen holder"
+    },
+    {
+     "n": 5,
+     "becomes": "Sturdy base and small supply holder"
+    }
+   ]
+  }
+ ],
+ "dropped": [],
+ "by": "ilmu",
+ "improved": true,
+ "message": null
+}
