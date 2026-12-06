@@ -246,3 +246,18 @@ typed change
 `revision.state` is `applied`, `unchanged` (the agent refused or did not understand the change; `message` says why) or `failed`. With no ILMU key the offline designer answers the revision. Every response carries `sketch_svg`, a plain drawing made by code from the design, for when there is no picture, and a `trace` of the steps run. At most 8 revisions per design; the last 4 versions keep their picture.
 
 Not proven: no image model has been chosen or called. Hi3D's API has no text-to-image endpoint. Whether ILMU serves images is unknown (`scripts/image-check.mjs` answers it with the team key), and the personal-points Hi3D MCP tool list has not been read. Tests run against a local stand-in only.
+
+## Unknown items and the e-waste test set (added 6 Dec)
+
+An item with no parts file is no longer an error. `POST /api/analyze` returns `model_id: null` with an `unknown`
+block: the list of devices Kitar3D has files for, three safe steps written by code (do not open it, do not bin or burn
+it, take it whole to e-waste collection) and a map link to collection centres. No parts, masses or prices are given.
+
+The identification step asks the AI for the item's own name first and only then whether it is a listed device. Code
+(`pickListed` in `src/llm.js`) accepts the listed device only when the two share a word, so "electric kettle" can no
+longer be filed under "microwave oven" and shown a microwave's numbers.
+
+`backend/eval/items.jsonl` holds 33 descriptions in Malay and English with the parts file each should match, or `null`.
+`node --env-file-if-exists=.env eval/run.mjs` runs them through the real AI and lists every miss. It spends quota and is
+not part of `npm test`. Last run on 6 Dec 2026: 33 of 33. Before the changes above, a kettle, a table fan and a ceiling
+fan were filed under listed devices. The set is text only; photos are not covered.

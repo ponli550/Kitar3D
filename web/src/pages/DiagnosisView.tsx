@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { AgentRun, Handover, PriceChanges, WorthWhatIf } from '../types';
+import type { AgentRun, Analysis, Handover, PriceChanges, WorthWhatIf } from '../types';
 import { StartForm, type StartInput } from '../components/StartForm';
 import { FlowDiagram } from '../components/FlowDiagram';
 import { diagnosisRows } from '../components/flows';
@@ -8,6 +8,7 @@ import { QuestionCard } from '../components/QuestionCard';
 import { PhotoDrop } from '../components/PhotoDrop';
 import { VerdictCard } from '../components/VerdictCard';
 import { PriceWhatIf } from '../components/PriceWhatIf';
+import { UnknownItem } from '../components/UnknownItem';
 import { RepairSteps } from '../components/RepairSteps';
 import { PartsSheet } from '../components/PartsSheet';
 import { JobCard } from '../components/JobCard';
@@ -21,10 +22,12 @@ export type DiagnosisProps = {
   onPartPhoto: (photo: File) => void; onUpcycle: (handover: Handover) => void; onReset: () => void;
   /** The 50% rule run again with typed prices. Left out, the what-if panel is not shown. */
   whatIf?: WorthWhatIf | null; onWhatIf?: (changes: PriceChanges) => void;
+  /** Set when the item has no parts file: the page shows what can still be done instead of the start form. */
+  unknown?: Analysis | null;
 };
 
 /** One item, from photo to verdict. It only shows what the agent response holds; all requests are made by the caller. */
-export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset, whatIf = null, onWhatIf }: DiagnosisProps) {
+export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset, whatIf = null, onWhatIf, unknown = null }: DiagnosisProps) {
   const [step, setStep] = useState<number | undefined>();
   const [partPhoto, setPartPhoto] = useState<File | null>(null);
   const steps = run?.suggestion?.steps ?? [];
@@ -33,7 +36,8 @@ export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onA
   return (
     <div className="k-page">
       <div className="k-page__main">
-        {!run && <StartForm onSubmit={onStart} busy={busy} error={error} />}
+        {!run && unknown && <UnknownItem analysis={unknown} onReset={onReset} />}
+        {!run && !unknown && <StartForm onSubmit={onStart} busy={busy} error={error} />}
         {run && (
           <>
             <div className="k-page__item k-card">

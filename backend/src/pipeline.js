@@ -5,7 +5,8 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { validateItem, validateSuggestion, ASPECTS } from './contracts.js';
 import { perceive } from './llm.js';
-import { matchModel, getModel, categories, DATA_DIR } from './library.js';
+import { matchModel, getModel, categories, factors, DATA_DIR } from './library.js';
+import { recycleLinks } from './links.js';
 import { aspects, nextAspect, pathsFor, WHAT_IF } from './aspects/index.js';
 import { assess } from './aspects/total-loss.js';
 import { runHooks, applyPatch } from './hooks.js';
@@ -25,6 +26,21 @@ export { HttpError };
 
 const ORG_TYPES = ['household', 'government', 'school', 'company', 'ngo'];
 
+// An item with no parts file still gets an answer: what is safe to do with any e-waste, written by code.
+// No parts, masses or prices are given, because there is no sourced file to take them from.
+function unknownItem() {
+  return {
+    known: categories(),
+    steps: [
+      { title: 'Do not open it', text: 'Kitar3D has no parts file for this kind of device, so it cannot say which parts are safe to touch. Some devices hold a charge or contain mercury, lead or lithium.' },
+      { title: 'Do not bin it or burn it', text: factors.legal.landfill },
+      { title: 'Take it whole to e-waste collection', text: 'A registered collection centre or a licensed recovery facility takes whole devices, working or not.' },
+    ],
+    law_source: factors.legal.source,
+    link: recycleLinks()[0],
+  };
+}
+
 export async function analyze({ image_base64, mime, text, org_type = 'household' }) {
   if (!ORG_TYPES.includes(org_type)) throw new HttpError(400, `org_type must be one of ${ORG_TYPES.join(', ')}.`);
   if (!image_base64 && !text) throw new HttpError(400, 'Send image_base64, text, or both.');
@@ -40,6 +56,7 @@ export async function analyze({ image_base64, mime, text, org_type = 'household'
     aspects: model ? pathsFor(model) : [],
     what_if: model ? WHAT_IF : [],
     message: model ? null : 'No 3D model for this kind of item yet.',
+    unknown: model ? null : unknownItem(),
     face: face(model ? 'next' : 'unknown'),
   };
 }

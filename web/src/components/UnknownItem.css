@@ -1,0 +1,11 @@
+.k-unknown { display: grid; gap: var(--k-space-3); border-left: var(--k-space-2) solid var(--k-warning); }
+.k-unknown p, .k-unknown h3 { margin: 0; }
+.k-unknown__head { display: flex; justify-content: space-between; align-items: start; gap: var(--k-space-3); }
+.k-unknown__kicker { font-family: var(--k-font-num); font-size: var(--k-text-xs); text-transform: uppercase; color: var(--k-warning); font-weight: 600; }
+.k-unknown__title { margin: 0; font-family: var(--k-font-display); font-weight: 700; text-transform: uppercase; font-size: var(--k-text-xl); line-height: 1.05; }
+.k-unknown__reset { font: inherit; font-size: var(--k-text-sm); background: none; border: 0; padding: 0; text-decoration: underline; color: inherit; cursor: pointer; }
+.k-unknown__seen { display: grid; gap: var(--k-space-2); justify-items: start; padding: var(--k-space-3); border: var(--k-rule) solid var(--k-ai); background: var(--k-ai-bg); }
+.k-unknown__sub { display: flex; justify-content: space-between; align-items: center; gap: var(--k-space-3); margin-bottom: var(--k-space-2); }
+.k-unknown__sub h3 { font-family: var(--k-font-display); font-size: var(--k-text-lg); text-transform: uppercase; }
+.k-unknown__steps { margin: 0 0 var(--k-space-2); padding-left: var(--k-space-5); display: grid; gap: var(--k-space-2); }
+.k-unknown__link { justify-self: start; text-decoration: none; }

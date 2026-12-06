@@ -6,6 +6,7 @@ import type { StartInput } from './components/StartForm';
 import { Shell, type Route } from './pages/Shell';
 import { Landing } from './pages/Landing';
 import type { Hi3dWork } from './components/Hi3dShowcase';
+import type { EndScenesData } from './components/EndScenes';
 import type { SavedRecipe } from './components/SavedRecipes';
 import { DiagnosisView } from './pages/DiagnosisView';
 import { UpcycleView } from './pages/UpcycleView';
@@ -35,11 +36,13 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [run, setRun] = useState<AgentRun | null>(null);
   const [whatIf, setWhatIf] = useState<WorthWhatIf | null>(null);
+  const [unknown, setUnknown] = useState<Analysis | null>(null);
   const [up, setUp] = useState<Upcycle | null>(null);
   const [report, setReport] = useState<FleetData | null>(null);
   const [off, setOff] = useState<WrittenOff | null>(null);
   const [m3d, setM3d] = useState<Make3D>(NO_3D);
   const [work, setWork] = useState<Hi3dWork | null>(null);
+  const [ends, setEnds] = useState<EndScenesData | null>(null);
   const [sample, setSample] = useState<{ category: string; links: ModelPart[] } | null>(null);
   const [example, setExample] = useState<{ input: string; report: FleetData } | null>(null);
   const [saved, setSaved] = useState<SavedRecipe[]>(readSaved);
@@ -56,6 +59,7 @@ export default function App() {
     api.fleet({ csv: EXAMPLE_LIST, org_type: 'government' }).then(report => setExample({ input: EXAMPLE_LIST, report }), () => setExample(null));
     // The record of what the team made with Hi3D: a static file next to the picture and the model it lists.
     fetch('/hi3d/work.json').then(r => (r.ok ? r.json() : null)).then(setWork, () => setWork(null));
+    fetch('/hi3d/scenes.json').then(r => (r.ok ? r.json() : null)).then(setEnds, () => setEnds(null));
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
@@ -76,12 +80,13 @@ export default function App() {
   };
 
   // The item is recognised first. A written-off kind of device goes to the options; anything else goes to the diagnosis agent.
-  const start = (input: StartInput) => { setWhatIf(null); return go(async () => {
+  const start = (input: StartInput) => { setWhatIf(null); setUnknown(null); return go(async () => {
     const analysis = await api.analyze(input);
-    if (!analysis.model_id) throw new Error(`${analysis.message ?? 'This kind of item is not known yet.'} Recognised as: ${analysis.item.category ?? 'nothing'}.`);
+    // No parts file for this kind of item: not an error. The page shows what the AI saw and what is safe to do.
+    if (!analysis.model_id) return { unknown: analysis };
     if (analysis.kind === 'total_loss') return { analysis, result: await api.aspect('sell_parts', { session_id: analysis.session_id }) };
     return { run: await api.agentStart(input) };
-  }, r => ('run' in r ? setRun(r.run!) : setOff({ analysis: r.analysis!, aspect: 'sell_parts', result: r.result!, confirm: {} }))); };
+  }, r => ('unknown' in r ? setUnknown(r.unknown!) : 'run' in r ? setRun(r.run!) : setOff({ analysis: r.analysis!, aspect: 'sell_parts', result: r.result!, confirm: {} }))); };
   const showAspect = (o: WrittenOff, aspect: Aspect, confirm = o.confirm) => {
     setOff({ ...o, aspect, confirm, result: null });
     void go(() => api.aspect(aspect, { session_id: o.analysis.session_id, confirm }), result => setOff(x => (x ? { ...x, result } : x)));
@@ -116,9 +121,9 @@ export default function App() {
     api.hi3dUsage().then(usage => setSpend(s => ({ ...s, usage })), () => setSpend(s => ({ ...s, usage: null })));
   }, [route]);
   if (route === 'settings') page = <SettingsView server={health} balance={spend.balance} usage={spend.usage} creditPrice={creditPrice} onCreditPrice={savePrice} saved={saved} onRemoveSaved={id => keep(saved.filter(r => r.id !== id))} />;
-  else if (route === 'about') page = <Landing models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} example={example} />;
+  else if (route === 'about') page = <Landing ends={ends} models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} example={example} />;
   else if (route === 'assets') page = (
-    <FleetView report={report} busy={busy} error={error} onReset={() => setReport(null)}
+    <FleetView ends={ends} report={report} busy={busy} error={error} onReset={() => setReport(null)}
       onSubmit={(input: { csv: string; org_type: OrgType }) => go(() => api.fleet(input), setReport)} />
   );
   else if (up) page = (
@@ -136,7 +141,7 @@ export default function App() {
       onBack={() => { setUp(null); setError(null); }} />
   );
   else if (off) page = (
-    <WrittenOffView category={off.result?.model.category ?? off.analysis.item.category ?? 'item'} aspect={off.aspect} result={off.result} busy={busy} error={error}
+    <WrittenOffView ends={ends} category={off.result?.model.category ?? off.analysis.item.category ?? 'item'} aspect={off.aspect} result={off.result} busy={busy} error={error}
       onAspect={aspect => showAspect(off, aspect)}
       onConfirm={kind => showAspect(off, off.aspect, { ...off.confirm, [kind]: true })}
       onReset={() => { setOff(null); setError(null); }} />
@@ -150,7 +155,8 @@ export default function App() {
       onUpcycle={startUpcycle}
       whatIf={whatIf}
       onWhatIf={changes => run?.model_id && run.worth?.fault_id && go(() => api.worthWhatIf({ model_id: run.model_id!, fault_id: run.worth!.fault_id!, ...changes }), setWhatIf)}
-      onReset={() => { setRun(null); setWhatIf(null); setError(null); }} />
+      unknown={unknown}
+      onReset={() => { setRun(null); setWhatIf(null); setUnknown(null); setError(null); }} />
   );
   return <Shell route={route} server={health === 'down' ? 'down' : health ? { llm: health.llm } : null}>{page}</Shell>;
 }

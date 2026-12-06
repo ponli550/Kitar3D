@@ -75,7 +75,9 @@ export type Concept = {
 };
 
 // One item on the main backend: /api/analyze, then /api/aspect/<name>.
-export type Analysis = { session_id: string; item: { category: string | null; notes?: string; source?: string }; model_id: string | null; kind: string | null; aspects: string[]; message: string | null };
+/** What the server says about an item it has no parts file for (backend/src/pipeline.js, unknownItem). */
+export type UnknownItem = { known: string[]; steps: { title: string; text: string }[]; law_source: string; link: Link };
+export type Analysis = { session_id: string; unknown?: UnknownItem | null; item: { category: string | null; confidence?: number; visible_damage?: string[]; notes?: string; source?: string }; model_id: string | null; kind: string | null; aspects: string[]; message: string | null };
 export type Aspect = 'sell_parts' | 'upcycle' | 'recycle' | 'end_of_life';
 export type AspectResult = {
   aspect: string; decision: RuleEntry['decision']; hook_log: RuleEntry[];

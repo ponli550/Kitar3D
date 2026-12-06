@@ -38,18 +38,38 @@ export function parseJson(text) {
   return JSON.parse(text.slice(start, end + 1));
 }
 
-const perceivePrompt = known => `You identify a household electrical item from a photo.
-Reply with JSON only:
-{"category": string (exactly one of ${JSON.stringify(known)} if it is one of those, else a generic English name, or "unknown"), "brand": string|null, "model": string|null,
- "confidence": number 0..1, "visible_damage": string[], "notes": string}
+// The AI names the item in its own words first, and only then says whether that is one of the listed devices.
+// Asking for the name first stops it from filing an unlisted device (a kettle, a television) under the nearest listed one.
+const perceivePrompt = known => `You identify a household electrical item from a photo, the owner's words, or both.
+Reply with JSON only, with the keys in this order:
+{"name": string (what the item is, a short generic English name such as "electric kettle"; "unknown" if you cannot tell),
+ "listed": string|null (exactly one of ${JSON.stringify(known)} only if "name" is that same kind of device, otherwise null),
+ "brand": string|null, "model": string|null, "confidence": number 0..1, "visible_damage": string[], "notes": string}
+"listed" is null for every device that is not on the list, however similar. A kettle, a rice cooker, a television or a router is not on the list.
+Keep the kind the owner gives in "name": a table fan (kipas meja), a ceiling fan (kipas siling) or a wall fan is named as that, and it is not a standing fan. An iron (seterika) is an iron.
+The owner's words count as much as the photo: if they name the item, that is its name.
 If you are unsure, lower the confidence. Do not guess a brand or model you cannot read.`;
+
+const WORDS_IGNORED = new Set(['electric', 'electrical', 'old', 'broken', 'the', 'and', 'for']);
+const nameWords = v => String(v || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !WORDS_IGNORED.has(w));
+export function pickListed(listed, name, known) {
+  const hit = typeof listed === 'string' ? known.find(k => k.toLowerCase() === listed.toLowerCase()) : null;
+  if (!hit) return null;
+  if (!name) return hit;
+  const a = nameWords(name), b = nameWords(hit);
+  return a.some(x => b.some(y => x.includes(y) || y.includes(x))) ? hit : null;
+}
 
 export async function perceive({ imageBase64, mime = 'image/jpeg', text = '', known = [] }) {
   if (!KEY) return mockPerceive(text, !!imageBase64);
   const content = [{ type: 'text', text: text ? `The owner says: ${text}` : 'Identify this item.' }];
   if (imageBase64) content.push({ type: 'image_url', image_url: { url: `data:${mime};base64,${imageBase64}` } });
   const out = await chat(VISION_MODEL, [{ role: 'system', content: perceivePrompt(known) }, { role: 'user', content }]);
-  return { category: String(out.category || 'unknown').toLowerCase(), brand: out.brand ?? null, model: out.model ?? null,
+  // A listed device is used only when the AI picked it from the list AND its own name for the item shares a word with it
+  // ("pedestal fan" and "standing fan"; not "electric kettle" and "microwave oven"). Anything else keeps the AI's own
+  // name and matches no parts file. This check is code, so a wrong pick by the AI cannot put an item under the wrong device.
+  const listed = pickListed(out.listed, out.name, known);
+  return { category: String(listed || out.name || out.category || 'unknown').toLowerCase(), brand: out.brand ?? null, model: out.model ?? null,
     confidence: Number(out.confidence) || 0, visible_damage: Array.isArray(out.visible_damage) ? out.visible_damage.map(String) : [],
     notes: String(out.notes || ''), source: 'ilmu' };
 }

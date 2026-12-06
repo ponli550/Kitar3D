@@ -70,6 +70,11 @@ test('repair: a burnt motor is not worth fixing and is handed over to upcycle (A
 test('unknown item: no model, no aspects', async () => {
   const a = await analyze({ text: 'my thing is broken' });
   assert.equal(a.model_id, null);
+  // An unknown item is not a dead end: safe steps and a collection link, and no invented parts or prices.
+  assert.equal(a.unknown.steps.length, 3);
+  assert.match(a.unknown.link.url, /^https:\/\/www\.google\.com\/maps\//);
+  assert.ok(a.unknown.known.includes('standing fan'));
+  assert.deepEqual(a.aspects, []);
   await assert.rejects(runAspect('repair', { session_id: a.session_id }), /No model matched/);
 });
 
@@ -183,4 +188,15 @@ test('circular path: sell, recycle and end of life run, feedback hands over', as
   assert.equal(f.next_aspect, 'sell');
   assert.equal(feedback({ session_id: a.session_id, aspect: 'repair', outcome: 'worked' }).next_aspect, null);
   assert.equal(readFileSync(process.env.FEEDBACK_FILE, 'utf8').trim().split('\n').length, 2);
+});
+
+test('identify: a listed device is accepted only when the AI\'s own name for the item agrees with it', async () => {
+  const { pickListed } = await import('../src/llm.js');
+  const known = ['standing fan', 'microwave oven', 'laptop', 'smartphone', 'desktop pc', 'printer'];
+  assert.equal(pickListed('microwave oven', 'electric kettle', known), null); // a kettle is not filed as a microwave
+  assert.equal(pickListed('standing fan', 'pedestal fan', known), 'standing fan');
+  assert.equal(pickListed('Smartphone', 'mobile phone', known), 'smartphone');
+  assert.equal(pickListed('microwave oven', 'microwave', known), 'microwave oven');
+  assert.equal(pickListed('toaster', 'toaster', known), null); // not on the list at all
+  assert.equal(pickListed(null, 'television', known), null);
 });
