@@ -28,3 +28,25 @@ export const ExampleCaseChosen = meta.story({
     await expect(args.onSubmit).toHaveBeenCalledWith({ text: EXAMPLE_CASES[0].text, photo: null, org_type: 'household' });
   },
 });
+
+/** With a way to load pictures, an example also attaches its photo, and the photo is sent with the text. */
+export const ExampleAttachesPhoto = meta.story({
+  args: { loadPhoto: fn(async (_src: string, name: string) => new File(['example'], name, { type: 'image/jpeg' })) },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Microwave does not heat' }));
+    await expect(args.loadPhoto).toHaveBeenCalledWith(EXAMPLE_CASES[2].photo.src, EXAMPLE_CASES[2].photo.file);
+    await expect(await canvas.findByRole('img', { name: 'Your photo: example-microwave.jpg' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Check this item' }));
+    await expect(args.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ text: EXAMPLE_CASES[2].text, photo: expect.objectContaining({ name: 'example-microwave.jpg' }) }));
+  },
+});
+
+/** A picture that cannot be loaded leaves the description in place and no photo attached. */
+export const ExamplePhotoFails = meta.story({
+  args: { loadPhoto: fn(async () => { throw new Error('offline'); }) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Fan smells burnt' }));
+    await expect(canvas.getByRole('textbox')).toHaveValue(EXAMPLE_CASES[0].text);
+    await expect(canvas.queryByRole('img', { name: /Your photo/ })).toBeNull();
+  },
+});

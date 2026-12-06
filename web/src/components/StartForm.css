@@ -8,5 +8,6 @@
 
 .k-start__examples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) dashed var(--k-line); background: var(--k-surface-2); }
 .k-start__examples .k-muted { flex-basis: 100%; margin: 0; font-size: var(--k-text-sm); }
-.k-start__example { font: inherit; font-size: var(--k-text-sm); font-weight: 600; padding: var(--k-space-1) var(--k-space-3); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; cursor: pointer; }
+.k-start__example { display: inline-flex; align-items: center; gap: var(--k-space-2); font: inherit; font-size: var(--k-text-sm); font-weight: 600; padding: var(--k-space-1) var(--k-space-3) var(--k-space-1) var(--k-space-1); border: var(--k-rule) solid var(--k-line); background: var(--k-bg); color: inherit; cursor: pointer; }
+.k-start__thumb { width: var(--k-space-6); height: var(--k-space-6); object-fit: cover; border: var(--k-rule) solid var(--k-line-soft); }
 .k-start__example[aria-pressed='true'] { background: var(--k-accent); color: var(--k-accent-ink); }
