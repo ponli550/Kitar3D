@@ -1,5 +1,5 @@
 import { aiCostLine } from '../types';
-import type { CheckResult, Concept, Handover, Inventory, LlmUsage, UpcycleRun } from '../types';
+import type { CheckResult, Concept, Handover, Inventory, LlmUsage, TokenPrice, UpcycleRun } from '../types';
 import { FlowDiagram } from '../components/FlowDiagram';
 import { upcycleRows, type UpcycleStage } from '../components/flows';
 import { InventoryPicker } from '../components/InventoryPicker';
@@ -22,7 +22,9 @@ export type UpcycleProps = {
   /** The accepted design is already kept in this browser. */
   saved?: boolean; onSave?: () => void; creditPrice?: string;
   /** ILMU calls and tokens the server recorded. */
-  ai?: LlmUsage | null;
+  ai?: LlmUsage | null; tokenPrice?: TokenPrice;
+  /** Whether this browser signed in to Hi3D with the user's own account. */
+  ownAccount?: boolean;
   onInventory: (value: Inventory) => void; onStart: () => void; onAnswer: (answers: string[]) => void;
   onConcept: () => void; onRevise: (change: string) => void; onApprove: () => void; onBack: () => void;
 };
@@ -75,11 +77,11 @@ export function UpcycleView(p: UpcycleProps) {
             </div>
           </section>
         )}
-        {p.approved && p.make3d && <Make3DPanel {...p.make3d} hasConcept={p.concept?.image.state === 'ready'} busy={p.busy} onUseDrawing={design ? () => void drawingOf(design.title).then(f => f && p.make3d!.onQuote(f)) : undefined} />}
+        {p.approved && p.make3d && <Make3DPanel {...p.make3d} hasConcept={p.concept?.image.state === 'ready'} busy={p.busy} ownAccount={p.ownAccount} onUseDrawing={design ? () => void drawingOf(design.title).then(f => f && p.make3d!.onQuote(f)) : undefined} />}
         {p.approved && design && (
           <CostSheet creditPrice={p.creditPrice} product={design.title}
             jobs={p.make3d?.task && p.make3d.quote && p.make3d.task.state !== 'failed' ? [{ step: '3D model', task_id: p.make3d.task.task_id, credits: p.make3d.quote.credits }] : []}
-            notRecorded={[aiCostLine(p.ai), ...(p.concept?.image.state === 'ready' ? ['The concept picture (its price is not recorded)'] : [])]} />
+            notRecorded={[aiCostLine(p.ai, p.tokenPrice), ...(p.concept?.image.state === 'ready' ? ['The concept picture (its price is not recorded)'] : [])]} />
         )}
         {design && <DesignModel3D key={design.id} design={design} />}
             {design && <DesignViews key={`views-${design.id}`} design={design} />}

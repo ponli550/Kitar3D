@@ -78,13 +78,27 @@ export type Concept = {
 /** What the server says about an item it has no parts file for (backend/src/pipeline.js, unknownItem). */
 /** ILMU calls and tokens as the server recorded them (GET /api/llm/usage). No price: none is sourced. */
 export type LlmUsage = { mode: string; recorded: { since: string; calls: number; failed: number; prompt_tokens: number; completion_tokens: number; calls_without_token_count: number; by_model: Record<string, number> } | null; note: string };
-/** One line for a cost sheet: what was recorded, said as a cost that is still not in the total because it has no price. */
-export function aiCostLine(u: LlmUsage | null | undefined): string {
+/** What the user pays ILMU, as typed: RM for one million tokens in and one million tokens out. Empty means not entered. */
+export type TokenPrice = { input: string; output: string };
+const typedRm = (v: string | undefined) => { const n = Number(v); return v != null && v.trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null; };
+/** The ringgit cost of the recorded tokens at the typed prices, or null when a price is missing or nothing is recorded. */
+export function aiCostRm(u: LlmUsage | null | undefined, price?: TokenPrice | null): number | null {
+  const i = typedRm(price?.input), o = typedRm(price?.output);
+  if (!u?.recorded || i === null || o === null) return null;
+  return (u.recorded.prompt_tokens * i + u.recorded.completion_tokens * o) / 1e6;
+}
+/** One line for a cost sheet: what was recorded and, when both token prices are typed, what that costs. It is for the whole server, so it is never added to one product's total. */
+export function aiCostLine(u: LlmUsage | null | undefined, price?: TokenPrice | null): string {
   if (!u) return 'ILMU AI calls (the record could not be read)';
   if (!u.recorded) return u.mode === 'ilmu' ? 'ILMU AI calls (none recorded since the server started)' : 'ILMU AI calls (none: the server has no AI key)';
-  const r = u.recorded, tokens = r.prompt_tokens + r.completion_tokens;
-  return `ILMU AI: ${r.calls} calls and ${tokens.toLocaleString('en-MY')} tokens recorded for the whole server since ${r.since.slice(0, 10)}, with no price per token to turn them into ringgit`;
+  const r = u.recorded, tokens = r.prompt_tokens + r.completion_tokens, rm = aiCostRm(u, price);
+  const base = `ILMU AI: ${r.calls} calls and ${tokens.toLocaleString('en-MY')} tokens recorded for the whole server since ${r.since.slice(0, 10)}`;
+  return rm === null ? `${base}, with no price per token entered to turn them into ringgit` : `${base}: RM ${rm.toFixed(2)} at your token prices, for every product together`;
 }
+/** Whether this browser has signed in to Hi3D with the user's own account (GET /api/hi3d/connect/status). */
+export type OwnHi3d = { connected: boolean; connected_at?: string; credits?: number | null; message?: string };
+/** One thing the signed-in user made with Hi3D (GET /api/hi3d/connect/history). */
+export type OwnCreation = { task_id: string; kind: string; status: string; created_at: string | null; model_page: string | null; can_view: boolean };
 export type CatalogueShape = 'cylinder' | 'box' | 'tall_box' | 'flat' | 'small' | 'round' | 'long';
 export type CatalogueHazard = { id: string; text: string };
 /** A kind of e-waste from the catalogue (backend/data/catalogue.json): warnings and an outline, never a number. */
@@ -113,5 +127,5 @@ export type AspectResult = {
 
 // Hi3D: picture to 3D model (backend/src/hi3d.js). Every paid job needs the quoted price sent back first.
 export type Hi3dQuote = { model: string; resolution: string; textured: boolean; credits: number };
-export type Hi3dTask = { kind: string; task_id: string; state: string; url: string | null; cover_url: string | null; credits_consumed: number | null; done: boolean; message?: string };
+export type Hi3dTask = { kind: string; task_id: string; state: string; url: string | null; cover_url: string | null; credits_consumed: number | null; done: boolean; message?: string | null; model_page?: string | null };
 export type Hi3dUsage = { entries: { at: string; via: string; kind: string; task_id: string; credits: number; output?: string; product?: string }[]; totals: { jobs: number; credits: number } };

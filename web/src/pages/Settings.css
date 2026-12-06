@@ -16,3 +16,12 @@
 .k-settings__later span { grid-column: 1; font-size: var(--k-text-sm); color: var(--k-muted); }
 .k-settings__later button { grid-column: 2; grid-row: 1 / span 2; font: inherit; font-size: var(--k-text-sm); padding: var(--k-space-2) var(--k-space-3); border: var(--k-rule) solid var(--k-line-soft); background: var(--k-surface-2); color: var(--k-muted); cursor: not-allowed; }
 @media (max-width: 560px) { .k-settings__list div { grid-template-columns: 1fr; } }
+
+.k-settings__connect { justify-self: start; display: inline-block; text-decoration: none; }
+.k-settings__disconnect { justify-self: start; font: inherit; font-size: var(--k-text-sm); background: none; border: 0; padding: 0; text-decoration: underline; color: inherit; cursor: pointer; }
+
+.k-settings__tokens { border: var(--k-rule) solid var(--k-line-soft); padding: var(--k-space-3); margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--k-space-3); }
+.k-settings__tokens legend { font-weight: 600; padding: 0 var(--k-space-2); }
+.k-settings__tokens small { grid-column: 1 / -1; color: var(--k-muted); }
+
+.k-settings__sub { margin: var(--k-space-3) 0 0; font-family: var(--k-font-display); font-size: var(--k-text-lg); text-transform: uppercase; }

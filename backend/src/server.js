@@ -4,6 +4,7 @@ import { analyze, runAspect, feedback, designCheck, worthWhatIf, HttpError } fro
 import { llmMode, llmUsageReport } from './llm.js';
 import { listModels, getModel } from './library.js';
 import * as hi3d from './hi3d.js';
+import * as own from './hi3d-mcp.js';
 import { fleet } from './fleet.js';
 import { startAgent, replyAgent } from './agent.js';
 import { inventoryDefaults, startUpcycle, replyUpcycle, reviseUpcycle, getUpcycle } from './upcycle.js';
@@ -75,9 +76,17 @@ export const server = http.createServer(async (req, res) => {
     // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
     if (req.method === 'GET' && pathname === '/api/llm/usage') return send(res, 200, llmUsageReport());
     if (req.method === 'GET' && pathname === '/api/hi3d/usage') return send(res, 200, hi3d.usage());
-    if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, await hi3d.balance());
-    if (req.method === 'GET' && pathname === '/api/hi3d/task') return send(res, 200, await hi3d.task(Object.fromEntries(searchParams)));
-    if (req.method === 'POST' && pathname === '/api/hi3d/generate') return send(res, 200, await hi3d.generate(await readJson(req)));
+    // The user's own Hi3D account: sign-in at Hi3D, then jobs are paid from their credits, not the project's.
+    if (req.method === 'GET' && pathname === '/api/hi3d/connect') { const go = await own.connectStart(req); res.writeHead(302, { location: go.location, 'set-cookie': go.cookie, 'cache-control': 'no-store' }); return res.end(''); }
+    if (req.method === 'GET' && pathname === '/api/hi3d/connect/callback') { const go = await own.connectFinish(req, Object.fromEntries(searchParams)).catch(e => ({ location: `/#/settings?hi3d=${encodeURIComponent(e.message)}` })); res.writeHead(302, { location: go.location, 'cache-control': 'no-store' }); return res.end(''); }
+    if (req.method === 'GET' && pathname === '/api/hi3d/connect/status') return send(res, 200, await own.status(req));
+    if (req.method === 'GET' && pathname === '/api/hi3d/connect/history') return send(res, 200, await own.history(req));
+    if (req.method === 'POST' && pathname === '/api/hi3d/connect/disconnect') return send(res, 200, own.disconnect(req));
+    // A signed-in browser uses its own account for the three calls below; anyone else uses the server's keys.
+    const mine = own.isConnected(req);
+    if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, mine ? await own.balance(req) : await hi3d.balance());
+    if (req.method === 'GET' && pathname === '/api/hi3d/task') return send(res, 200, mine ? await own.task(req, Object.fromEntries(searchParams)) : await hi3d.task(Object.fromEntries(searchParams)));
+    if (req.method === 'POST' && pathname === '/api/hi3d/generate') return send(res, 200, mine ? await own.generate(req, await readJson(req)) : await hi3d.generate(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/hi3d/split') return send(res, 200, await hi3d.split(await readJson(req)));
     send(res, 404, { error: 'Not found.' });
   } catch (e) {

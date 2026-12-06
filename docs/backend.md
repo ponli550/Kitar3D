@@ -274,3 +274,25 @@ always means the device is not kept, whatever the row says.
 device may not be kept. Otherwise the AI invents four ideas and picks add-ons from a fixed list; code drops any idea that
 opens the device, powers it or uses it for food (`IDEA_RULES` in `src/ideas.js`), and the page draws each idea from the
 catalogue outline and those add-ons. Sell links are searches; no price is given.
+
+## The user's own Hi3D account
+
+`src/hi3d-mcp.js` lets a visitor sign in at Hi3D (OAuth with PKCE; this site registers itself with Hi3D on first use)
+and then makes 3D models with their own credits. The token is kept on the server against an HttpOnly cookie; the page
+never sees it. The server calls Hi3D's MCP server for the user: upload the picture, quote, create, check the task, and
+list what they have made.
+
+| Route | What it does |
+|---|---|
+| `GET /api/hi3d/connect` | Sends the browser to Hi3D to sign in |
+| `GET /api/hi3d/connect/callback` | Hi3D sends the browser back here; the code is exchanged for a token |
+| `GET /api/hi3d/connect/status` | Whether this browser is signed in, and its balance |
+| `GET /api/hi3d/connect/history` | What the user has made, read from Hi3D each time |
+| `POST /api/hi3d/connect/disconnect` | Forgets the token |
+
+A signed-in browser's calls to `/api/hi3d/balance`, `/api/hi3d/generate` and `/api/hi3d/task` use its own account; any
+other browser uses the server's keys as before. The rule is unchanged: nothing is created until the caller repeats the
+quoted price.
+
+`GET /api/llm/usage` returns the ILMU calls and tokens recorded since the server started. The page turns them into
+ringgit only with the per-million prices the user types in Settings; the server holds no price.

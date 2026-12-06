@@ -1,5 +1,5 @@
 // The only file that talks to the backend. Components and pages never fetch.
-import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Design, Ideas, Inventory, LlmUsage, ModelPart, OrgType, PriceChanges, UpcycleRun, WorthWhatIf } from './types';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Design, Ideas, Inventory, LlmUsage, OwnCreation, OwnHi3d, ModelPart, OrgType, PriceChanges, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
 
 const BASE = import.meta.env.VITE_API_BASE ?? '';
@@ -54,6 +54,9 @@ export const api = {
   designCheck: (body: { session_id?: string; model_id?: string; design: Design; inventory: Inventory }) => call<CheckResult>('/api/design/check', body),
   conceptStart: (body: { upcycle_id: string }) => call<Concept>('/api/concept', body),
   hi3dBalance: () => call<{ credits: number; spent_this_run: number; cap_this_run: number }>('/api/hi3d/balance'),
+  ownHistory: () => call<{ items: OwnCreation[] }>('/api/hi3d/connect/history'),
+  ownHi3d: () => call<OwnHi3d>('/api/hi3d/connect/status'),
+  ownHi3dDisconnect: () => call<OwnHi3d>('/api/hi3d/connect/disconnect', {}),
   llmUsage: () => call<LlmUsage>('/api/llm/usage'),
   hi3dUsage: () => call<Hi3dUsage>('/api/hi3d/usage'),
   // Without approve_credits this only returns the price. With it, the job is sent and the credits are spent.

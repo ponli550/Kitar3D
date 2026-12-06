@@ -30,6 +30,16 @@ export const UseTheDesignDrawing = meta.story({
     await expect(args.onUseDrawing).toHaveBeenCalled();
   },
 });
+/** Signed in to Hi3D: the panel says whose credits will be spent. */
+export const OwnAccount = meta.story({
+  args: { ownAccount: true },
+  play: async ({ canvas }) => { await expect(canvas.getByText(/paid from your own credits/)).toBeVisible(); },
+});
+/** Not signed in: the price can still be seen, and the panel points to Settings. */
+export const NoAccount = meta.story({
+  args: { ownAccount: false },
+  play: async ({ canvas }) => { await expect(canvas.getByRole('link', { name: 'connect your Hi3D account in Settings' })).toHaveAttribute('href', '#/settings'); },
+});
 export const WithConceptPicture = meta.story({
   args: { hasConcept: true },
   play: async ({ canvas, userEvent, args }) => {

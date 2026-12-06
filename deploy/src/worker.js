@@ -10,9 +10,10 @@ import { sessions as analyses } from '../../backend/src/pipeline.js';
 import { sessions as upcycles } from '../../backend/src/upcycle.js';
 import { concepts } from '../../backend/src/concept.js';
 import { llmUsage } from '../../backend/src/llm.js';
+import { connections, clients } from '../../backend/src/hi3d-mcp.js';
 
 const handle = server.listeners('request')[0];
-const STORES = { run: runs, analysis: analyses, upcycle: upcycles, concept: concepts, llm: llmUsage };
+const STORES = { run: runs, analysis: analyses, upcycle: upcycles, concept: concepts, llm: llmUsage, own: connections, site: clients };
 
 /** Runs the backend's own request handler on a Workers request. */
 function callBackend(request, body) {
@@ -45,7 +46,7 @@ export class Backend extends DurableObject {
 
   async fetch(request) {
     const response = await callBackend(request, await request.arrayBuffer());
-    if (request.method === 'POST') await this.keep();
+    if (request.method === 'POST' || new URL(request.url).pathname.startsWith('/api/hi3d/connect')) await this.keep();
     return response;
   }
 
