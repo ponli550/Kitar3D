@@ -4,6 +4,10 @@ Start here. Each document covers one thing.
 
 | Document | What it is | State |
 |---|---|---|
+| [architecture.md](architecture.md) | How the web app, the backend, the Worker and the AI services fit together | As built, 6 Dec 2026 |
+| [methods.md](methods.md) | How each answer is reached (the 50% rule, the 13 rules, the design check) and how it was tested | As built, 6 Dec 2026 |
+| [ai-integrations.md](ai-integrations.md) | Which AI services are called, for what, and what keeps each from deciding alone | As built, 6 Dec 2026 |
+| [design-system.md](design-system.md) | The look, the tokens, the shared classes and the component rules | As built, 6 Dec 2026 |
 | [backend.md](backend.md) | The backend as it is built today: pipeline, endpoints, rules, tests | Built and tested |
 | [agent-loop.md](agent-loop.md) | Design for the AI agent loop on the repair path | Design only; the newer two-agent design is in `plan.txt` |
 | [connectors.md](connectors.md) | Hi3D through a user's own account, and Kitar3D as an MCP server | Design only, not built |
@@ -12,6 +16,8 @@ Start here. Each document covers one thing.
 | [../web/README.md](../web/README.md) | The interface in Storybook: rules, components, what is not built | 10 components, 39 story tests pass |
 | [../plan.txt](../plan.txt) | Hackathon briefing, research, feature tiers, timeline | Living document |
 | [../evidence/README.md](../evidence/README.md) | Source articles behind the problem research | Done |
+
+The four documents dated 6 Dec 2026 describe the software as built and are newer than the status table and the "design only" notes further down this page.
 
 Where the plan and these documents disagree about how the software works, these documents are newer. The plan remains the reference for scope, tiers and the timeline.
 
