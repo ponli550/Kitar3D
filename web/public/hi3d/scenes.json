@@ -1,0 +1,51 @@
+{
+  "title": "If it is burned or dumped instead",
+  "what": "A standing fan, shown two ways it can end. Each is a picture made by AI and then turned into a 3D model with Hi3D.",
+  "caveat": "Illustrations only. They are not scans, measurements or predictions; the numbers Kitar3D shows come from its sourced tables.",
+  "scenes": [
+    {
+      "id": "burned",
+      "name": "Burned in the open",
+      "caption": "A standing fan after an open fire.",
+      "picture": "/hi3d/fan-burned.jpg",
+      "model": "/hi3d/fan-burned.glb",
+      "jobs": [
+        {
+          "step": "Picture",
+          "task_id": "80f5bf25f90149a99d512471e9fe420b",
+          "credits": 4
+        },
+        {
+          "step": "3D model",
+          "task_id": "60fefbe96b6548b98d98577732e2df98",
+          "credits": 45
+        }
+      ],
+      "model_page": "https://www.hi3d.ai/3d-model/60fefbe96b6548b98d98577732e2df98"
+    },
+    {
+      "id": "dumped",
+      "name": "Dumped in a landfill",
+      "caption": "A standing fan left in a landfill.",
+      "picture": "/hi3d/fan-dumped.jpg",
+      "model": "/hi3d/fan-dumped.glb",
+      "note": {
+        "text": "PP and ABS do not compost. They break into microplastics over centuries.",
+        "source": "Chamas et al. 2020, Degradation Rates of Plastics in the Environment"
+      },
+      "jobs": [
+        {
+          "step": "Picture",
+          "task_id": "42f5acac169d44f1ac78f3f5a118654d",
+          "credits": 4
+        },
+        {
+          "step": "3D model",
+          "task_id": "6d3c9853d21a46b7b97b8da9ad47ba44",
+          "credits": 45
+        }
+      ],
+      "model_page": "https://www.hi3d.ai/3d-model/6d3c9853d21a46b7b97b8da9ad47ba44"
+    }
+  ]
+}

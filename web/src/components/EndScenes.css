@@ -1,0 +1,13 @@
+/* Same warning dress as the what-if figures: dashed red border and a stamp. */
+.k-ends { display: grid; gap: var(--k-space-4); padding: var(--k-space-4); border: var(--k-rule-heavy) dashed var(--k-danger); background: var(--k-surface); min-width: 0; }
+.k-ends__head { display: grid; gap: var(--k-space-2); }
+.k-ends__head p, .k-ends__scene p { margin: 0; }
+.k-ends__banner { justify-self: start; color: var(--k-danger); background: var(--k-danger-bg); }
+.k-ends__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--k-space-4); align-items: start; }
+.k-ends__scene { display: grid; gap: var(--k-space-2); min-width: 0; }
+.k-ends__name { margin: 0; font-family: var(--k-font-display); font-size: var(--k-text-lg); font-weight: 700; text-transform: uppercase; }
+.k-ends__picture { margin: 0; border: var(--k-rule-heavy) solid var(--k-line); background: var(--k-bg); }
+.k-ends__picture img { display: block; width: 100%; height: 420px; object-fit: cover; }
+.k-ends__picture figcaption { padding: var(--k-space-2) var(--k-space-3); border-top: var(--k-rule) solid var(--k-line); font-size: var(--k-text-sm); }
+.k-ends__note { font-size: var(--k-text-sm); }
+.k-ends__jobs { font-family: var(--k-font-num); font-size: var(--k-text-xs); color: var(--k-muted); overflow-wrap: anywhere; }

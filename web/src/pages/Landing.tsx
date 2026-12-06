@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { DecisionBadge, type DecisionKind } from '../components/DecisionBadge';
 import { PartsSheet } from '../components/PartsSheet';
 import { Hi3dShowcase, type Hi3dWork } from '../components/Hi3dShowcase';
+import { EndScenes, type EndScenesData } from '../components/EndScenes';
 import { FleetReport, type FleetData } from '../components/FleetReport';
 import { ScrollScene, type SceneShape } from '../components/ScrollScene';
 import { setSound, whoosh, thud } from '../sound';
@@ -28,7 +29,7 @@ const LIMITS = [
 ];
 
 /** The page that says what Kitar3D is. The device list comes from the server; nothing on this page is a made-up figure. */
-export function Landing({ models, serverDown = false, sample = null, work = null, example = null }: { work?: Hi3dWork | null; example?: { input: string; report: FleetData } | null; models: { id: string; category: string }[] | null; serverDown?: boolean; sample?: { category: string; links: ModelPart[] } | null }) {
+export function Landing({ models, serverDown = false, sample = null, work = null, ends = null, example = null }: { ends?: EndScenesData | null; work?: Hi3dWork | null; example?: { input: string; report: FleetData } | null; models: { id: string; category: string }[] | null; serverDown?: boolean; sample?: { category: string; links: ModelPart[] } | null }) {
   const [active, setActive] = useState(-1);
   const [sound, setSoundOn] = useState(false);
   const last = useRef(-1);
@@ -99,6 +100,7 @@ export function Landing({ models, serverDown = false, sample = null, work = null
       )}
 
       {work && <Hi3dShowcase work={work} />}
+      {ends && <EndScenes data={ends} />}
 
       {example && (
         <section className="k-land__org" aria-label="For organisations">

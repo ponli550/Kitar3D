@@ -25,7 +25,13 @@ Hi3D call; a person approves every spend.** The AI never sends a Hi3D request, a
 | 13 | Record the usage | code | `backend/data/hi3d-usage.jsonl` | | one line per paid job |
 | 14 | Show it | code | `web/public/hi3d/work.json`, `Hi3dShowcase`, `ModelViewer` | | picture and model side by side with job ids and credits |
 
-Total: 2 paid jobs, 49 points.
+Total for the planter: 2 paid jobs, 49 points.
+
+Later the same morning the same steps were run twice more, for the "burned" and "dumped" illustrations of a
+standing fan shown beside the what-if figures: two pictures (jobs `80f5bf25f90149a99d512471e9fe420b` and
+`42f5acac169d44f1ac78f3f5a118654d`, 4 points each) and two models (jobs `60fefbe96b6548b98d98577732e2df98` and
+`6d3c9853d21a46b7b97b8da9ad47ba44`, 45 points each). The project owner approved all 98 points in one answer
+before the first job. Total across all three objects: 6 paid jobs, 147 points.
 
 ## What went wrong, and the rule each one gives
 

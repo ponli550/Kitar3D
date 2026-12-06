@@ -44,7 +44,7 @@ that must not appear (motors, cords, plugs, wiring).
 ## Usage record
 
 Every paid Hi3D job is written to `backend/data/hi3d-usage.jsonl` and served at `GET /api/hi3d/usage`.
-The app shows the running total next to the "Make it 3D" button. Total so far: 2 jobs, 49 credits.
+The app shows the running total next to the "Make it 3D" button. Total so far: 6 jobs, 147 credits (the planter, 49; the burned and dumped fan illustrations, 98).
 
 ## What is and is not automatic (stated plainly)
 

@@ -6,6 +6,7 @@ import { PartsTray } from '../components/PartsTray';
 import { PartsSheet } from '../components/PartsSheet';
 import { RecipeCard } from '../components/RecipeCard';
 import { WhatIfPanel } from '../components/WhatIfPanel';
+import { EndScenes, type EndScenesData } from '../components/EndScenes';
 import { RuleLog } from '../components/RuleLog';
 import './pages.css';
 
@@ -17,12 +18,14 @@ const TABS: { aspect: Aspect; label: string }[] = [
 ];
 
 export type WrittenOffProps = {
+  /** The burned and dumped 3D illustrations, shown with the what-if figures. */
+  ends?: EndScenesData | null;
   category: string; aspect: Aspect; result: AspectResult | null; busy?: boolean; error?: string | null;
   onAspect: (aspect: Aspect) => void; onConfirm: (kind: GateKind) => void; onReset: () => void;
 };
 
 /** A device that is written off: two options, the leftover route, and the what-if. Repair is not offered. */
-export function WrittenOffView({ category, aspect, result, busy = false, error, onAspect, onConfirm, onReset }: WrittenOffProps) {
+export function WrittenOffView({ category, aspect, result, busy = false, error, onAspect, onConfirm, onReset, ends = null }: WrittenOffProps) {
   const s = result?.suggestion;
   const option = result?.overview?.options.find(o => o.option === aspect);
   const offered = new Set((s?.parts ?? []).map(p => p.part));
@@ -62,6 +65,7 @@ export function WrittenOffView({ category, aspect, result, busy = false, error, 
               </section>
             )}
             {aspect === 'end_of_life' && s.numbers && <WhatIfPanel numbers={s.numbers} hazards={s.hazards ?? []} notes={s.notes} />}
+            {aspect === 'end_of_life' && ends && <EndScenes data={ends} />}
             {s.procedure && (
               <section className="k-card" aria-label="Government disposal procedure">
                 <h2 className="k-title">Government disposal procedure (AM 2.7)</h2>
