@@ -261,3 +261,16 @@ longer be filed under "microwave oven" and shown a microwave's numbers.
 `node --env-file-if-exists=.env eval/run.mjs` runs them through the real AI and lists every miss. It spends quota and is
 not part of `npm test`. Last run on 6 Dec 2026: 33 of 33. Before the changes above, a kettle, a table fan and a ceiling
 fan were filed under listed devices. The set is text only; photos are not covered.
+
+## Catalogue and upcycle ideas for items without a parts file
+
+`data/catalogue.json` lists over 100 kinds of e-waste by English and Malay name, each with hazard flags, an outline shape
+and whether the whole body may be kept. It was compiled by the team with AI help and its rows are not individually
+sourced, so it is used only for warnings, refusals and drawings, never for a mass or a price. `src/catalogue.js` matches
+the item's name against it (longest name first); a battery, mercury, a picture tube, refrigerant or a radioactive source
+always means the device is not kept, whatever the row says.
+
+`POST /api/ideas {session_id}` returns upcycle ideas for such an item. Code refuses before the AI is asked when the
+device may not be kept. Otherwise the AI invents four ideas and picks add-ons from a fixed list; code drops any idea that
+opens the device, powers it or uses it for food (`IDEA_RULES` in `src/ideas.js`), and the page draws each idea from the
+catalogue outline and those add-ons. Sell links are searches; no price is given.

@@ -76,7 +76,27 @@ export type Concept = {
 
 // One item on the main backend: /api/analyze, then /api/aspect/<name>.
 /** What the server says about an item it has no parts file for (backend/src/pipeline.js, unknownItem). */
-export type UnknownItem = { known: string[]; steps: { title: string; text: string }[]; law_source: string; link: Link };
+/** ILMU calls and tokens as the server recorded them (GET /api/llm/usage). No price: none is sourced. */
+export type LlmUsage = { mode: string; recorded: { since: string; calls: number; failed: number; prompt_tokens: number; completion_tokens: number; calls_without_token_count: number; by_model: Record<string, number> } | null; note: string };
+/** One line for a cost sheet: what was recorded, said as a cost that is still not in the total because it has no price. */
+export function aiCostLine(u: LlmUsage | null | undefined): string {
+  if (!u) return 'ILMU AI calls (the record could not be read)';
+  if (!u.recorded) return u.mode === 'ilmu' ? 'ILMU AI calls (none recorded since the server started)' : 'ILMU AI calls (none: the server has no AI key)';
+  const r = u.recorded, tokens = r.prompt_tokens + r.completion_tokens;
+  return `ILMU AI: ${r.calls} calls and ${tokens.toLocaleString('en-MY')} tokens recorded for the whole server since ${r.since.slice(0, 10)}, with no price per token to turn them into ringgit`;
+}
+export type CatalogueShape = 'cylinder' | 'box' | 'tall_box' | 'flat' | 'small' | 'round' | 'long';
+export type CatalogueHazard = { id: string; text: string };
+/** A kind of e-waste from the catalogue (backend/data/catalogue.json): warnings and an outline, never a number. */
+export type CatalogueType = { id: string; name: string; group: string; shape: CatalogueShape; reuse_whole: boolean; hazards: CatalogueHazard[] };
+export type IdeaAddOn = 'plant' | 'paint' | 'rope' | 'legs' | 'hanging' | 'cushion' | 'stationery' | 'hooks' | 'label' | 'shelf';
+export type Idea = { title: string; what_it_is: string; steps: string[]; materials: string[]; could_sell: boolean; sell_as: string; add_ons: IdeaAddOn[]; links: Link[] };
+/** Upcycle ideas for an item with no parts file (backend/src/ideas.js). The AI invents; code drops or refuses. */
+export type Ideas = {
+  item: string; by: 'ilmu' | 'mock' | 'code'; type: CatalogueType | null; basis: string; rules: { id: string; text: string }[];
+  ideas: Idea[]; dropped: { title: string; rule: string; reason: string }[]; refused: { reason: string; hazards: CatalogueHazard[] } | null; message: string | null;
+};
+export type UnknownItem = { type?: CatalogueType | null; catalogue?: { size: number; basis: string }; known: string[]; steps: { title: string; text: string }[]; law_source: string; link: Link };
 export type Analysis = { session_id: string; unknown?: UnknownItem | null; item: { category: string | null; confidence?: number; visible_damage?: string[]; notes?: string; source?: string }; model_id: string | null; kind: string | null; aspects: string[]; message: string | null };
 export type Aspect = 'sell_parts' | 'upcycle' | 'recycle' | 'end_of_life';
 export type AspectResult = {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { AgentRun, Analysis, Handover, PriceChanges, WorthWhatIf } from '../types';
+import type { AgentRun, Analysis, Handover, Ideas, PriceChanges, WorthWhatIf } from '../types';
 import { StartForm, type StartInput } from '../components/StartForm';
 import { FlowDiagram } from '../components/FlowDiagram';
 import { diagnosisRows } from '../components/flows';
@@ -24,10 +24,12 @@ export type DiagnosisProps = {
   whatIf?: WorthWhatIf | null; onWhatIf?: (changes: PriceChanges) => void;
   /** Set when the item has no parts file: the page shows what can still be done instead of the start form. */
   unknown?: Analysis | null;
+  /** Upcycle ideas for that item, and the request for them. */
+  ideas?: Ideas | null; onIdeas?: () => void;
 };
 
 /** One item, from photo to verdict. It only shows what the agent response holds; all requests are made by the caller. */
-export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset, whatIf = null, onWhatIf, unknown = null }: DiagnosisProps) {
+export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onAnswer, onPartPhoto, onUpcycle, onReset, whatIf = null, onWhatIf, unknown = null, ideas = null, onIdeas }: DiagnosisProps) {
   const [step, setStep] = useState<number | undefined>();
   const [partPhoto, setPartPhoto] = useState<File | null>(null);
   const steps = run?.suggestion?.steps ?? [];
@@ -36,7 +38,7 @@ export function DiagnosisView({ run, busy = false, error, onStart, onUnplug, onA
   return (
     <div className="k-page">
       <div className="k-page__main">
-        {!run && unknown && <UnknownItem analysis={unknown} onReset={onReset} />}
+        {!run && unknown && <UnknownItem analysis={unknown} onReset={onReset} ideas={ideas} onIdeas={onIdeas} busy={busy} />}
         {!run && !unknown && <StartForm onSubmit={onStart} busy={busy} error={error} />}
         {run && (
           <>

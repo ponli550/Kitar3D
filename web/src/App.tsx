@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, fileToDataUrl, type Health } from './api';
-import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Handover, Inventory, ModelPart, OrgType, UpcycleRun, WorthWhatIf } from './types';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Handover, Ideas, Inventory, LlmUsage, ModelPart, OrgType, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
 import type { StartInput } from './components/StartForm';
 import { Shell, type Route } from './pages/Shell';
@@ -37,6 +37,8 @@ export default function App() {
   const [run, setRun] = useState<AgentRun | null>(null);
   const [whatIf, setWhatIf] = useState<WorthWhatIf | null>(null);
   const [unknown, setUnknown] = useState<Analysis | null>(null);
+  const [ideas, setIdeas] = useState<Ideas | null>(null);
+  const [ai, setAi] = useState<LlmUsage | null>(null);
   const [up, setUp] = useState<Upcycle | null>(null);
   const [report, setReport] = useState<FleetData | null>(null);
   const [off, setOff] = useState<WrittenOff | null>(null);
@@ -80,7 +82,7 @@ export default function App() {
   };
 
   // The item is recognised first. A written-off kind of device goes to the options; anything else goes to the diagnosis agent.
-  const start = (input: StartInput) => { setWhatIf(null); setUnknown(null); return go(async () => {
+  const start = (input: StartInput) => { setWhatIf(null); setUnknown(null); setIdeas(null); return go(async () => {
     const analysis = await api.analyze(input);
     // No parts file for this kind of item: not an error. The page shows what the AI saw and what is safe to do.
     if (!analysis.model_id) return { unknown: analysis };
@@ -115,12 +117,15 @@ export default function App() {
   let page;
   const accepted = up?.concept?.design ?? up?.run?.design ?? null;
   // The settings page reads the balance and the usage record each time it is opened.
+  // The AI call count is read again whenever a page with a cost sheet comes up.
+  const approved = !!up?.approved;
+  useEffect(() => { if (route === 'settings' || approved) api.llmUsage().then(setAi, () => setAi(null)); }, [route, approved]);
   useEffect(() => {
     if (route !== 'settings') return;
     api.hi3dBalance().then(balance => setSpend(s => ({ ...s, balance })), () => setSpend(s => ({ ...s, balance: null })));
     api.hi3dUsage().then(usage => setSpend(s => ({ ...s, usage })), () => setSpend(s => ({ ...s, usage: null })));
   }, [route]);
-  if (route === 'settings') page = <SettingsView server={health} balance={spend.balance} usage={spend.usage} creditPrice={creditPrice} onCreditPrice={savePrice} saved={saved} onRemoveSaved={id => keep(saved.filter(r => r.id !== id))} />;
+  if (route === 'settings') page = <SettingsView server={health} balance={spend.balance} usage={spend.usage} ai={ai} creditPrice={creditPrice} onCreditPrice={savePrice} saved={saved} onRemoveSaved={id => keep(saved.filter(r => r.id !== id))} />;
   else if (route === 'about') page = <Landing ends={ends} models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} example={example} />;
   else if (route === 'assets') page = (
     <FleetView ends={ends} report={report} busy={busy} error={error} onReset={() => setReport(null)}
@@ -136,6 +141,7 @@ export default function App() {
       onApprove={() => { patchUp({ approved: true }); setM3d(NO_3D); void api.hi3dUsage().then(usage => setM3d(m => ({ ...m, usage })), () => {}); }}
       make3d={{ quote: m3d.quote, balance: m3d.balance, task: m3d.task, usage: m3d.usage, onQuote: quote3d, onApprove: approve3d }}
       creditPrice={creditPrice}
+      ai={ai}
       saved={!!accepted && saved.some(r => r.id === accepted.id)}
       onSave={() => accepted && keep([{ id: accepted.id, title: accepted.title, what_it_is: accepted.what_it_is, pieces: accepted.pieces.length, steps: accepted.steps.length, tools: accepted.tools, saved_at: new Date().toISOString() }, ...saved.filter(r => r.id !== accepted.id)])}
       onBack={() => { setUp(null); setError(null); }} />
@@ -156,7 +162,9 @@ export default function App() {
       whatIf={whatIf}
       onWhatIf={changes => run?.model_id && run.worth?.fault_id && go(() => api.worthWhatIf({ model_id: run.model_id!, fault_id: run.worth!.fault_id!, ...changes }), setWhatIf)}
       unknown={unknown}
-      onReset={() => { setRun(null); setWhatIf(null); setUnknown(null); setError(null); }} />
+      ideas={ideas}
+      onIdeas={() => unknown && go(() => api.ideas(unknown.session_id), setIdeas)}
+      onReset={() => { setRun(null); setWhatIf(null); setUnknown(null); setIdeas(null); setError(null); }} />
   );
   return <Shell route={route} server={health === 'down' ? 'down' : health ? { llm: health.llm } : null}>{page}</Shell>;
 }

@@ -1,0 +1,181 @@
+{
+ "item": "electric kettle",
+ "type": {
+  "id": "electric_kettle",
+  "name": "electric kettle",
+  "group": "kitchen",
+  "shape": "cylinder",
+  "reuse_whole": true,
+  "hazards": [
+   {
+    "id": "heating_element",
+    "text": "Has a heating element and mains wiring inside."
+   }
+  ]
+ },
+ "basis": "Compiled by the team with AI help on 6 Dec 2026 from general knowledge of what these devices contain. The rows were not each checked against a source. It is used for warnings, for refusing unsafe upcycling and for drawings, never for a number.",
+ "rules": [
+  {
+   "id": "stays_closed",
+   "text": "The device is never opened or taken apart."
+  },
+  {
+   "id": "stays_unpowered",
+   "text": "It is never plugged in, powered or rewired."
+  },
+  {
+   "id": "no_food",
+   "text": "It is not used for food, drink or animals."
+  }
+ ],
+ "ideas": [
+  {
+   "title": "The Kilner-Style Planter",
+   "what_it_is": "A vintage-style indoor planter pot for a small succulent.",
+   "steps": [
+    "Cut the power cord off flush with the base.",
+    "Carefully wipe down the kettle's exterior.",
+    "Apply a coat of matte paint to the kettle body, avoiding the lid and handle.",
+    "Fill the kettle with potting soil.",
+    "Plant a succulent in the soil through the spout."
+   ],
+   "materials": [
+    "matte paint",
+    "potting soil",
+    "small succulent"
+   ],
+   "could_sell": true,
+   "sell_as": "Kettle succulent planter",
+   "add_ons": [
+    "paint",
+    "plant",
+    "label"
+   ],
+   "links": [
+    {
+     "kind": "sell",
+     "label": "Carousell",
+     "url": "https://www.carousell.com.my/search/Kettle%20succulent%20planter"
+    },
+    {
+     "kind": "sell",
+     "label": "Mudah",
+     "url": "https://www.mudah.my/malaysia/for-sale?q=Kettle%20succulent%20planter"
+    },
+    {
+     "kind": "sell",
+     "label": "Facebook Marketplace",
+     "url": "https://www.facebook.com/marketplace/search?query=Kettle%20succulent%20planter"
+    }
+   ]
+  },
+  {
+   "title": "The Umbrella Stand",
+   "what_it_is": "A whimsical floor-standing stand for wet umbrellas.",
+   "steps": [
+    "Cut the power cord off flush with the base.",
+    "Wrap thick jute twine tightly around the body of the kettle.",
+    "Glue the end of the twine securely.",
+    "Attach three short wooden legs to the kettle's base for stability.",
+    "Place the kettle by the door to hold umbrellas."
+   ],
+   "materials": [
+    "thick jute twine",
+    "strong glue",
+    "three short wooden dowels or bun feet"
+   ],
+   "could_sell": true,
+   "sell_as": "Vintage umbrella stand",
+   "add_ons": [
+    "rope",
+    "legs",
+    "hooks"
+   ],
+   "links": [
+    {
+     "kind": "sell",
+     "label": "Carousell",
+     "url": "https://www.carousell.com.my/search/Vintage%20umbrella%20stand"
+    },
+    {
+     "kind": "sell",
+     "label": "Mudah",
+     "url": "https://www.mudah.my/malaysia/for-sale?q=Vintage%20umbrella%20stand"
+    },
+    {
+     "kind": "sell",
+     "label": "Facebook Marketplace",
+     "url": "https://www.facebook.com/marketplace/search?query=Vintage%20umbrella%20stand"
+    }
+   ]
+  },
+  {
+   "title": "The Craft Caddy",
+   "what_it_is": "A desk organizer for paintbrushes, pens, and tools.",
+   "steps": [
+    "Cut the power cord off flush with the base.",
+    "Securely glue the lid shut so it cannot be opened.",
+    "Paint the kettle's body with a chalk paint finish.",
+    "Use it to stand pens, pencils, and paintbrushes in the spout.",
+    "Attach a small label to the handle to identify its contents."
+   ],
+   "materials": [
+    "strong glue",
+    "chalk paint",
+    "a small piece of cardstock for a label"
+   ],
+   "could_sell": true,
+   "sell_as": "Kettle desk organizer",
+   "add_ons": [
+    "paint",
+    "stationery",
+    "label"
+   ],
+   "links": [
+    {
+     "kind": "sell",
+     "label": "Carousell",
+     "url": "https://www.carousell.com.my/search/Kettle%20desk%20organizer"
+    },
+    {
+     "kind": "sell",
+     "label": "Mudah",
+     "url": "https://www.mudah.my/malaysia/for-sale?q=Kettle%20desk%20organizer"
+    },
+    {
+     "kind": "sell",
+     "label": "Facebook Marketplace",
+     "url": "https://www.facebook.com/marketplace/search?query=Kettle%20desk%20organizer"
+    }
+   ]
+  },
+  {
+   "title": "The Studio Stool",
+   "what_it_is": "A small, quirky stool for a child's room or art studio.",
+   "steps": [
+    "Cut the power cord off flush with the base.",
+    "Cut a round piece of plywood slightly larger than the kettle's base.",
+    "Securely glue the plywood to the bottom of the kettle to create a solid, flat base.",
+    "Sew a thick, round cushion to fit snugly on top of the kettle lid.",
+    "Place the cushion on top to create a comfortable seat."
+   ],
+   "materials": [
+    "plywood round",
+    "strong wood glue",
+    "fabric, foam, and thread for the cushion"
+   ],
+   "could_sell": false,
+   "sell_as": "Upcycled kettle stool",
+   "add_ons": [
+    "cushion",
+    "paint",
+    "legs"
+   ],
+   "links": []
+  }
+ ],
+ "dropped": [],
+ "refused": null,
+ "by": "ilmu",
+ "message": null
+}

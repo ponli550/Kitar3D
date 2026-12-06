@@ -17,8 +17,17 @@ const meta = preview.meta({
 
 export const Decide = meta.story({
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Get the price' })).toBeDisabled();
+    await expect(canvas.getByRole('button', { name: 'Get the price for the photo' })).toBeDisabled();
+    await expect(canvas.getByLabelText('Or a photo of what you built')).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'No concept picture to use' })).toBeDisabled();
+  },
+});
+/** No photo needed: the drawing of the accepted design is the picture. */
+export const UseTheDesignDrawing = meta.story({
+  args: { onUseDrawing: fn() },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Use the drawing of this design' }));
+    await expect(args.onUseDrawing).toHaveBeenCalled();
   },
 });
 export const WithConceptPicture = meta.story({

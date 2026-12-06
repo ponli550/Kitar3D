@@ -16,15 +16,30 @@ const TEXT_MODEL = process.env.ILMU_TEXT_MODEL || 'ilmu-v3.1';
 
 export const llmMode = () => (KEY ? 'ilmu' : 'mock');
 
+// A count of every call to ILMU and the tokens it reported. A Map so the Worker can keep it in storage like a session.
+// There is no price here: Kitar3D has no sourced price per token.
+export const llmUsage = new Map();
+function record(model, usage, ok) {
+  const t = llmUsage.get('total') ?? { since: new Date().toISOString(), calls: 0, failed: 0, prompt_tokens: 0, completion_tokens: 0, calls_without_token_count: 0, by_model: {} };
+  t.calls += 1; if (!ok) t.failed += 1;
+  const counted = ok && Number.isFinite(usage?.prompt_tokens) && Number.isFinite(usage?.completion_tokens);
+  if (counted) { t.prompt_tokens += usage.prompt_tokens; t.completion_tokens += usage.completion_tokens; } else if (ok) t.calls_without_token_count += 1;
+  t.by_model[model] = (t.by_model[model] ?? 0) + 1;
+  llmUsage.set('total', { ...t, by_model: { ...t.by_model } });
+}
+/** What has been recorded, for /api/llm/usage. */
+export const llmUsageReport = () => ({ mode: llmMode(), recorded: llmUsage.get('total') ?? null, price_per_token: null, note: 'Calls and tokens as ILMU reported them. No price is applied: Kitar3D has no sourced price per token.' });
+
 export async function chat(model, messages, { temperature = 0 } = {}) {
   const res = await fetch(`${BASE}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
     body: JSON.stringify({ model, messages, temperature, response_format: { type: 'json_object' } }),
     signal: AbortSignal.timeout(30000),
-  });
-  if (!res.ok) throw new Error(`ILMU ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  }).catch(e => { record(model, null, false); throw e; });
+  if (!res.ok) { record(model, null, false); throw new Error(`ILMU ${res.status}: ${(await res.text()).slice(0, 200)}`); }
   const data = await res.json();
+  record(model, data.usage, true);
   return parseJson(data.choices?.[0]?.message?.content ?? '');
 }
 
@@ -104,9 +119,11 @@ export async function chatTools(messages, tools) {
       tools: tools.map(t => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.inputSchema } })),
     }),
     signal: AbortSignal.timeout(30000),
-  });
-  if (!res.ok) throw new Error(`ILMU ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const msg = (await res.json()).choices?.[0]?.message || {};
+  }).catch(e => { record(TEXT_MODEL, null, false); throw e; });
+  if (!res.ok) { record(TEXT_MODEL, null, false); throw new Error(`ILMU ${res.status}: ${(await res.text()).slice(0, 200)}`); }
+  const data = await res.json();
+  record(TEXT_MODEL, data.usage, true);
+  const msg = data.choices?.[0]?.message || {};
   return { content: typeof msg.content === 'string' ? msg.content : '', tool_calls: Array.isArray(msg.tool_calls) ? msg.tool_calls : [] };
 }
 

@@ -9,9 +9,10 @@ import { runs } from '../../backend/src/agent.js';
 import { sessions as analyses } from '../../backend/src/pipeline.js';
 import { sessions as upcycles } from '../../backend/src/upcycle.js';
 import { concepts } from '../../backend/src/concept.js';
+import { llmUsage } from '../../backend/src/llm.js';
 
 const handle = server.listeners('request')[0];
-const STORES = { run: runs, analysis: analyses, upcycle: upcycles, concept: concepts };
+const STORES = { run: runs, analysis: analyses, upcycle: upcycles, concept: concepts, llm: llmUsage };
 
 /** Runs the backend's own request handler on a Workers request. */
 function callBackend(request, body) {

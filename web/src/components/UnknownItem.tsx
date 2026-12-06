@@ -1,4 +1,5 @@
-import type { Analysis } from '../types';
+import type { Analysis, Ideas } from '../types';
+import { IdeaSketch, ADD_ON_LABEL } from './IdeaSketch';
 import { DecisionBadge } from './DecisionBadge';
 import './UnknownItem.css';
 
@@ -6,11 +7,16 @@ import './UnknownItem.css';
  * An item Kitar3D has no parts file for. It still gets an answer: what the AI saw, and the steps that are safe for any
  * e-waste. No parts, masses or prices are shown, because there is no sourced file to take them from.
  */
-export function UnknownItem({ analysis, onReset }: { analysis: Analysis; onReset: () => void }) {
+export function UnknownItem({ analysis, onReset, ideas = null, onIdeas, busy = false }: {
+  analysis: Analysis; onReset: () => void;
+  /** Upcycle ideas from the server, once asked for. Left out with onIdeas, the ideas section is not shown. */
+  ideas?: Ideas | null; onIdeas?: () => void; busy?: boolean;
+}) {
   const u = analysis.unknown;
   const name = analysis.item.category && analysis.item.category !== 'unknown' ? analysis.item.category : null;
   const pct = analysis.item.confidence == null ? null : Math.round(analysis.item.confidence * 100);
   const damage = analysis.item.visible_damage ?? [];
+  const type = u?.type ?? null;
   return (
     <article className="k-unknown k-card" aria-label="Item not in the library">
       <header className="k-unknown__head">
@@ -37,6 +43,59 @@ export function UnknownItem({ analysis, onReset }: { analysis: Analysis; onReset
             <p className="k-muted">Source for the rule on bins and landfill: {u.law_source}.</p>
           </section>
           <a className="k-button k-unknown__link" href={u.link.url} target="_blank" rel="noreferrer">{u.link.label}</a>
+          {u.catalogue && (
+            <section aria-label="What the catalogue says">
+              <div className="k-unknown__sub"><h3>Known about this kind of device</h3><DecisionBadge kind="code" /></div>
+              {type ? (
+                <>
+                  <p>Found in the catalogue of {u.catalogue.size} kinds as: <strong>{type.name}</strong>.</p>
+                  {type.hazards.length > 0 ? <ul className="k-unknown__hazards">{type.hazards.map(h => <li key={h.id}>{h.text}</li>)}</ul> : <p>The catalogue lists no special hazard for it. That is not a check of this unit: keep it closed.</p>}
+                </>
+              ) : <p>Not in the catalogue of {u.catalogue.size} kinds either, so no warning specific to it can be given.</p>}
+              <p className="k-muted">{u.catalogue.basis}</p>
+            </section>
+          )}
+          {onIdeas && name && (
+            <section className="k-unknown__ideas" aria-label="Upcycle ideas">
+              <div className="k-unknown__sub"><h3>Upcycle it whole</h3><DecisionBadge kind="ai" /></div>
+              {!ideas && <p>The AI can invent things to make from it without opening it. Code checks every idea and draws it.</p>}
+              {ideas?.refused && (
+                <div className="k-unknown__refused" role="status">
+                  <p><strong>No upcycling for this one.</strong> {ideas.refused.reason}</p>
+                  <ul className="k-unknown__hazards">{ideas.refused.hazards.map(h => <li key={h.id}>{h.text}</li>)}</ul>
+                  <p className="k-muted">Decided by code from the catalogue. The AI was not asked.</p>
+                </div>
+              )}
+              {ideas && !ideas.refused && (
+                <>
+                  <p className="k-muted">Every idea shown passed these rules: {ideas.rules.map(r => r.text).join(' ')}</p>
+                  {ideas.message && <p role="status">{ideas.message}</p>}
+                  <ul className="k-unknown__idealist">
+                    {ideas.ideas.map(idea => (
+                      <li key={idea.title} className="k-idea">
+                        <IdeaSketch shape={ideas.type?.shape ?? null} addOns={idea.add_ons} title={idea.title} />
+                        <div className="k-idea__text">
+                          <h4>{idea.title}</h4>
+                          <p>{idea.what_it_is}</p>
+                          <ol>{idea.steps.map(s => <li key={s}>{s}</li>)}</ol>
+                          {idea.materials.length > 0 && <p className="k-muted">You need: {idea.materials.join(', ')}.</p>}
+                          <p className="k-muted">Drawing made by code{idea.add_ons.length ? ` from: ${idea.add_ons.map(a => ADD_ON_LABEL[a]).join(', ')}` : ''}. It is a diagram, not a photo.</p>
+                          {idea.links.length > 0 && <p className="k-idea__sell">Could sell. No price is given; see what similar things go for: {idea.links.map(l => <a key={l.url} href={l.url} target="_blank" rel="noreferrer">{l.label}</a>)}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  {ideas.dropped.length > 0 && (
+                    <div className="k-unknown__dropped">
+                      <div className="k-unknown__sub"><h4>Ideas the code dropped</h4><DecisionBadge kind="code" /></div>
+                      <ul>{ideas.dropped.map(d => <li key={d.title}><strong>{d.title}.</strong> Broke the rule: {d.reason}</li>)}</ul>
+                    </div>
+                  )}
+                </>
+              )}
+              {!ideas?.refused && <button type="button" className="k-button" onClick={onIdeas} disabled={busy}>{busy ? 'Thinking…' : ideas ? 'Ask for new ideas' : 'Get upcycle ideas'}</button>}
+            </section>
+          )}
         </>
       )}
     </article>

@@ -13,6 +13,7 @@ import { runHooks, applyPatch } from './hooks.js';
 import { handoverFor, whatIf } from './worth.js';
 import { checkDesign } from './design-check.js';
 import { HttpError } from './errors.js';
+import { matchType, catalogueSize, catalogueBasis } from './catalogue.js';
 
 export const sessions = new Map();
 const FEEDBACK_FILE = process.env.FEEDBACK_FILE || path.join(DATA_DIR, 'feedback.jsonl');
@@ -28,8 +29,9 @@ const ORG_TYPES = ['household', 'government', 'school', 'company', 'ngo'];
 
 // An item with no parts file still gets an answer: what is safe to do with any e-waste, written by code.
 // No parts, masses or prices are given, because there is no sourced file to take them from.
-function unknownItem() {
+function unknownItem(item) {
   return {
+    type: matchType(item?.category), catalogue: { size: catalogueSize(), basis: catalogueBasis() },
     known: categories(),
     steps: [
       { title: 'Do not open it', text: 'Kitar3D has no parts file for this kind of device, so it cannot say which parts are safe to touch. Some devices hold a charge or contain mercury, lead or lithium.' },
@@ -56,7 +58,7 @@ export async function analyze({ image_base64, mime, text, org_type = 'household'
     aspects: model ? pathsFor(model) : [],
     what_if: model ? WHAT_IF : [],
     message: model ? null : 'No 3D model for this kind of item yet.',
-    unknown: model ? null : unknownItem(),
+    unknown: model ? null : unknownItem(item),
     face: face(model ? 'next' : 'unknown'),
   };
 }

@@ -3,10 +3,14 @@ import preview from '../../.storybook/preview';
 import { UnknownItem } from './UnknownItem';
 import type { Analysis } from '../types';
 import kettle from '../fixtures/analyze.unknown.json';
+import fridge from '../fixtures/analyze.unknown.fridge.json';
+import kettleIdeas from '../fixtures/ideas.kettle.json';
+import fridgeIdeas from '../fixtures/ideas.fridge.json';
+import type { Ideas } from '../types';
 
 // The server's own answer for "Cerek elektrik saya tidak panas lagi", captured with the real AI.
 const analysis = kettle as unknown as Analysis;
-const meta = preview.meta({ component: UnknownItem, args: { analysis, onReset: fn() } });
+const meta = preview.meta({ component: UnknownItem, args: { analysis, onReset: fn(), onIdeas: fn() } });
 
 /** A device with no parts file still ends in something the owner can do. */
 export const ElectricKettle = meta.story({
@@ -23,4 +27,41 @@ export const ElectricKettle = meta.story({
 export const NotRecognised = meta.story({
   args: { analysis: { ...analysis, item: { ...analysis.item, category: 'unknown', notes: undefined } } },
   play: async ({ canvas }) => { await expect(canvas.getByRole('heading', { name: 'Item not recognised' })).toBeVisible(); },
+});
+
+/** Before ideas are asked for: the catalogue's warnings and one button. */
+export const CatalogueWarnings = meta.story({
+  play: async ({ canvas, userEvent, args }) => {
+    await expect(canvas.getByText(/Found in the catalogue of \d+ kinds as:/)).toBeVisible();
+    await expect(canvas.getByText(/Has a heating element/)).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Get upcycle ideas' }));
+    await expect(args.onIdeas).toHaveBeenCalled();
+  },
+});
+
+/** The real AI answer for the kettle: every idea drawn by code, with search links and no price. */
+export const KettleIdeas = meta.story({
+  args: { ideas: kettleIdeas as unknown as Ideas },
+  play: async ({ canvas }) => {
+    const ideas = kettleIdeas as unknown as Ideas;
+    await expect(canvas.getAllByRole('img', { name: /Diagram drawn by code/ })).toHaveLength(ideas.ideas.length);
+    await expect(canvas.getByRole('heading', { name: ideas.ideas[0].title })).toBeVisible();
+    await expect(canvas.queryByText(/RM\s?\d/)).toBeNull();
+    await expect(canvas.getByRole('button', { name: 'Ask for new ideas' })).toBeEnabled();
+  },
+});
+
+/** A fridge holds refrigerant: code refuses, the AI is never asked, and there is no button to try again. */
+export const FridgeRefused = meta.story({
+  args: { analysis: fridge as unknown as Analysis, ideas: fridgeIdeas as unknown as Ideas },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('No upcycling for this one.')).toBeVisible();
+    await expect(canvas.getByText(/The AI was not asked/)).toBeVisible();
+    await expect(canvas.queryByRole('button', { name: /ideas/ })).toBeNull();
+  },
+});
+
+export const AskingForIdeas = meta.story({
+  args: { busy: true },
+  play: async ({ canvas }) => { await expect(canvas.getByRole('button', { name: 'Thinking…' })).toBeDisabled(); },
 });

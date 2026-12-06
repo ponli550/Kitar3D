@@ -1,51 +1,68 @@
 {
-    "session_id": "0080682e-e2b6-461b-a0fd-5937c205e157",
-    "item": {
-        "category": "electric kettle",
-        "brand": null,
-        "model": null,
-        "confidence": 0.7,
-        "visible_damage": [],
-        "notes": "The owner's statement 'Cerek elektrik saya tidak panas lagi' translates to 'My electric kettle is not hot anymore', indicating a malfunctioning kettle. However, the 'listed' category is restricted to 'microwave oven', so it is mapped to that category.",
-        "source": "ilmu"
-    },
-    "model_id": null,
-    "match": "none",
-    "kind": null,
-    "aspects": [],
-    "what_if": [],
-    "message": "No 3D model for this kind of item yet.",
-    "unknown": {
-        "known": [
-            "desktop pc",
-            "laptop",
-            "microwave oven",
-            "printer",
-            "smartphone",
-            "standing fan"
-        ],
-        "steps": [
-            {
-                "title": "Do not open it",
-                "text": "Kitar3D has no parts file for this kind of device, so it cannot say which parts are safe to touch. Some devices hold a charge or contain mercury, lead or lithium."
-            },
-            {
-                "title": "Do not bin it or burn it",
-                "text": "E-waste is a scheduled waste (code SW110) in Malaysia. It may not be put in a landfill; it must go to a registered collection centre or a licensed recovery facility."
-            },
-            {
-                "title": "Take it whole to e-waste collection",
-                "text": "A registered collection centre or a licensed recovery facility takes whole devices, working or not."
-            }
-        ],
-        "law_source": "Environmental Quality (Scheduled Wastes) Regulations 2005; Department of Environment guidance",
-        "link": {
-            "kind": "recycle",
-            "label": "E-waste collection centres near you",
-            "url": "https://www.google.com/maps/search/?api=1&query=e-waste%20collection%20centre"
-        }
-    },
-    "face": {
-        "mood": "confused"
+ "session_id": "eaeba6fd-cf0f-4169-9186-95126376ab77",
+ "item": {
+  "category": "electric kettle",
+  "brand": null,
+  "model": null,
+  "confidence": 0.9,
+  "visible_damage": [],
+  "notes": "The owner's statement 'Cerek elektrik saya tidak panas lagi' translates to 'My electric kettle is not hot anymore', identifying the item.",
+  "source": "ilmu"
+ },
+ "model_id": null,
+ "match": "none",
+ "kind": null,
+ "aspects": [],
+ "what_if": [],
+ "message": "No 3D model for this kind of item yet.",
+ "unknown": {
+  "type": {
+   "id": "electric_kettle",
+   "name": "electric kettle",
+   "group": "kitchen",
+   "shape": "cylinder",
+   "reuse_whole": true,
+   "hazards": [
+    {
+     "id": "heating_element",
+     "text": "Has a heating element and mains wiring inside."
     }
+   ]
+  },
+  "catalogue": {
+   "size": 122,
+   "basis": "Compiled by the team with AI help on 6 Dec 2026 from general knowledge of what these devices contain. The rows were not each checked against a source. It is used for warnings, for refusing unsafe upcycling and for drawings, never for a number."
+  },
+  "known": [
+   "desktop pc",
+   "laptop",
+   "microwave oven",
+   "printer",
+   "smartphone",
+   "standing fan"
+  ],
+  "steps": [
+   {
+    "title": "Do not open it",
+    "text": "Kitar3D has no parts file for this kind of device, so it cannot say which parts are safe to touch. Some devices hold a charge or contain mercury, lead or lithium."
+   },
+   {
+    "title": "Do not bin it or burn it",
+    "text": "E-waste is a scheduled waste (code SW110) in Malaysia. It may not be put in a landfill; it must go to a registered collection centre or a licensed recovery facility."
+   },
+   {
+    "title": "Take it whole to e-waste collection",
+    "text": "A registered collection centre or a licensed recovery facility takes whole devices, working or not."
+   }
+  ],
+  "law_source": "Environmental Quality (Scheduled Wastes) Regulations 2005; Department of Environment guidance",
+  "link": {
+   "kind": "recycle",
+   "label": "E-waste collection centres near you",
+   "url": "https://www.google.com/maps/search/?api=1&query=e-waste%20collection%20centre"
+  }
+ },
+ "face": {
+  "mood": "confused"
+ }
 }

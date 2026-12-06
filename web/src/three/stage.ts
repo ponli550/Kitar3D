@@ -12,7 +12,7 @@ export type Stage = { scene: THREE.Scene; camera: THREE.PerspectiveCamera; fit: 
 /** Starts a stage on a canvas. `setup` builds the scene and may return a function run every frame. Returns the clean-up. */
 export function mountStage(canvas: HTMLCanvasElement, setup: (stage: Stage) => ((seconds: number) => void) | void, opts: { orbit?: boolean; animate?: boolean } = {}): () => void {
   let renderer: THREE.WebGLRenderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { canvas.dataset.webgl = 'none'; return () => {}; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }); } catch { canvas.dataset.webgl = 'none'; return () => {}; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 5000);

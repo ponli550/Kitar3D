@@ -1,0 +1,1649 @@
+{
+ "note": "A catalogue of kinds of e-waste Kitar3D can name and warn about without a parts file. It holds no masses and no prices.",
+ "basis": "Compiled by the team with AI help on 6 Dec 2026 from general knowledge of what these devices contain. The rows were not each checked against a source. It is used for warnings, for refusing unsafe upcycling and for drawings, never for a number.",
+ "hazards": {
+  "battery_lithium": "Has a lithium battery. It can catch fire if pierced, crushed or heated.",
+  "battery_lead_acid": "Has a lead-acid battery: lead and acid.",
+  "holds_charge": "Capacitors inside can hold a dangerous charge long after it is unplugged.",
+  "mercury_lamp": "Has a lamp or tube with mercury. Breaking it releases mercury vapour.",
+  "crt_leaded_glass": "Has a picture tube of leaded glass under vacuum. It can implode and holds a high charge.",
+  "refrigerant": "Has refrigerant gas and compressor oil. Only a licensed handler may release them.",
+  "heating_element": "Has a heating element and mains wiring inside.",
+  "sharp_blades": "Has sharp blades.",
+  "toner_ink": "Has toner or ink. Toner dust should not be breathed in.",
+  "glass": "Has a glass panel or glass parts that shatter.",
+  "radioactive_source": "Ionisation types hold a small radioactive source. Never open it.",
+  "pressurised": "Has a pressurised or sealed tank.",
+  "magnetron": "Has a magnetron and a high-voltage capacitor."
+ },
+ "items": [
+  {
+   "id": "electric_kettle",
+   "name": "electric kettle",
+   "aliases": [
+    "cerek elektrik",
+    "kettle",
+    "jug kettle"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "rice_cooker",
+   "name": "rice cooker",
+   "aliases": [
+    "periuk nasi elektrik",
+    "periuk nasi"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "toaster",
+   "name": "toaster",
+   "aliases": [
+    "pembakar roti"
+   ],
+   "group": "kitchen",
+   "shape": "box",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "blender",
+   "name": "blender",
+   "aliases": [
+    "pengisar"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "sharp_blades",
+    "glass"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "food_processor",
+   "name": "food processor",
+   "aliases": [
+    "pemproses makanan"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "sharp_blades"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "hand_mixer",
+   "name": "hand mixer",
+   "aliases": [
+    "pengadun tangan",
+    "mixer"
+   ],
+   "group": "kitchen",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "stand_mixer",
+   "name": "stand mixer",
+   "aliases": [
+    "pengadun"
+   ],
+   "group": "kitchen",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "juicer",
+   "name": "juicer",
+   "aliases": [
+    "pemerah jus"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "sharp_blades"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "coffee_maker",
+   "name": "coffee maker",
+   "aliases": [
+    "pembancuh kopi",
+    "coffee machine",
+    "mesin kopi"
+   ],
+   "group": "kitchen",
+   "shape": "box",
+   "hazards": [
+    "heating_element",
+    "glass"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "air_fryer",
+   "name": "air fryer",
+   "aliases": [
+    "penggoreng udara"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "electric_oven",
+   "name": "electric oven",
+   "aliases": [
+    "ketuhar elektrik",
+    "oven",
+    "toaster oven"
+   ],
+   "group": "kitchen",
+   "shape": "box",
+   "hazards": [
+    "heating_element",
+    "glass"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "induction_cooker",
+   "name": "induction cooker",
+   "aliases": [
+    "dapur induksi",
+    "induction hob"
+   ],
+   "group": "kitchen",
+   "shape": "flat",
+   "hazards": [
+    "glass",
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "electric_stove",
+   "name": "electric stove",
+   "aliases": [
+    "dapur elektrik",
+    "hot plate"
+   ],
+   "group": "kitchen",
+   "shape": "flat",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "slow_cooker",
+   "name": "slow cooker",
+   "aliases": [
+    "periuk perlahan"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "pressure_cooker",
+   "name": "electric pressure cooker",
+   "aliases": [
+    "periuk tekanan elektrik",
+    "pressure cooker"
+   ],
+   "group": "kitchen",
+   "shape": "cylinder",
+   "hazards": [
+    "heating_element",
+    "pressurised"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "sandwich_maker",
+   "name": "sandwich maker",
+   "aliases": [
+    "pembuat sandwic",
+    "waffle maker"
+   ],
+   "group": "kitchen",
+   "shape": "box",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "water_dispenser",
+   "name": "water dispenser",
+   "aliases": [
+    "dispenser air",
+    "penapis air elektrik"
+   ],
+   "group": "kitchen",
+   "shape": "tall_box",
+   "hazards": [
+    "heating_element",
+    "refrigerant"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "water_heater",
+   "name": "water heater",
+   "aliases": [
+    "pemanas air"
+   ],
+   "group": "bathroom",
+   "shape": "box",
+   "hazards": [
+    "heating_element",
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "dishwasher",
+   "name": "dishwasher",
+   "aliases": [
+    "mesin basuh pinggan"
+   ],
+   "group": "kitchen",
+   "shape": "tall_box",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "refrigerator",
+   "name": "refrigerator",
+   "aliases": [
+    "peti sejuk",
+    "fridge",
+    "peti ais"
+   ],
+   "group": "cooling",
+   "shape": "tall_box",
+   "hazards": [
+    "refrigerant"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "freezer",
+   "name": "freezer",
+   "aliases": [
+    "peti sejuk beku",
+    "chest freezer"
+   ],
+   "group": "cooling",
+   "shape": "tall_box",
+   "hazards": [
+    "refrigerant"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "air_conditioner",
+   "name": "air conditioner",
+   "aliases": [
+    "penyaman udara",
+    "aircond",
+    "air cond"
+   ],
+   "group": "cooling",
+   "shape": "box",
+   "hazards": [
+    "refrigerant",
+    "holds_charge"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "dehumidifier",
+   "name": "dehumidifier",
+   "aliases": [
+    "penyahlembap"
+   ],
+   "group": "cooling",
+   "shape": "tall_box",
+   "hazards": [
+    "refrigerant"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "air_cooler",
+   "name": "air cooler",
+   "aliases": [
+    "penyejuk udara"
+   ],
+   "group": "cooling",
+   "shape": "tall_box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "air_purifier",
+   "name": "air purifier",
+   "aliases": [
+    "penulen udara"
+   ],
+   "group": "cooling",
+   "shape": "tall_box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "table_fan",
+   "name": "table fan",
+   "aliases": [
+    "kipas meja",
+    "desk fan"
+   ],
+   "group": "fans",
+   "shape": "round",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "ceiling_fan",
+   "name": "ceiling fan",
+   "aliases": [
+    "kipas siling"
+   ],
+   "group": "fans",
+   "shape": "round",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "wall_fan",
+   "name": "wall fan",
+   "aliases": [
+    "kipas dinding"
+   ],
+   "group": "fans",
+   "shape": "round",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "exhaust_fan",
+   "name": "exhaust fan",
+   "aliases": [
+    "kipas ekzos"
+   ],
+   "group": "fans",
+   "shape": "round",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "washing_machine",
+   "name": "washing machine",
+   "aliases": [
+    "mesin basuh"
+   ],
+   "group": "laundry",
+   "shape": "tall_box",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "clothes_dryer",
+   "name": "clothes dryer",
+   "aliases": [
+    "pengering pakaian"
+   ],
+   "group": "laundry",
+   "shape": "tall_box",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "iron",
+   "name": "iron",
+   "aliases": [
+    "seterika",
+    "steam iron"
+   ],
+   "group": "laundry",
+   "shape": "small",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "garment_steamer",
+   "name": "garment steamer",
+   "aliases": [
+    "pengukus pakaian"
+   ],
+   "group": "laundry",
+   "shape": "cylinder",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "vacuum_cleaner",
+   "name": "vacuum cleaner",
+   "aliases": [
+    "pembersih hampagas",
+    "vakum"
+   ],
+   "group": "cleaning",
+   "shape": "cylinder",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "robot_vacuum",
+   "name": "robot vacuum",
+   "aliases": [
+    "vakum robot"
+   ],
+   "group": "cleaning",
+   "shape": "round",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "cordless_vacuum",
+   "name": "cordless vacuum",
+   "aliases": [
+    "vakum tanpa wayar"
+   ],
+   "group": "cleaning",
+   "shape": "long",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "hair_dryer",
+   "name": "hair dryer",
+   "aliases": [
+    "pengering rambut"
+   ],
+   "group": "personal",
+   "shape": "small",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "hair_straightener",
+   "name": "hair straightener",
+   "aliases": [
+    "pelurus rambut",
+    "hair curler"
+   ],
+   "group": "personal",
+   "shape": "long",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "electric_shaver",
+   "name": "electric shaver",
+   "aliases": [
+    "pencukur elektrik",
+    "trimmer"
+   ],
+   "group": "personal",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium",
+    "sharp_blades"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "electric_toothbrush",
+   "name": "electric toothbrush",
+   "aliases": [
+    "berus gigi elektrik"
+   ],
+   "group": "personal",
+   "shape": "long",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "massager",
+   "name": "massager",
+   "aliases": [
+    "pengurut",
+    "massage gun"
+   ],
+   "group": "personal",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "weighing_scale",
+   "name": "digital scale",
+   "aliases": [
+    "penimbang digital",
+    "penimbang"
+   ],
+   "group": "personal",
+   "shape": "flat",
+   "hazards": [
+    "glass"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "television_flat",
+   "name": "television",
+   "aliases": [
+    "tv",
+    "televisyen",
+    "led tv",
+    "lcd tv",
+    "smart tv"
+   ],
+   "group": "screens",
+   "shape": "flat",
+   "hazards": [
+    "glass",
+    "holds_charge",
+    "mercury_lamp"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "television_crt",
+   "name": "crt television",
+   "aliases": [
+    "tv lama tiub",
+    "crt tv",
+    "tv tiub"
+   ],
+   "group": "screens",
+   "shape": "box",
+   "hazards": [
+    "crt_leaded_glass",
+    "holds_charge"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "monitor",
+   "name": "computer monitor",
+   "aliases": [
+    "monitor",
+    "skrin komputer"
+   ],
+   "group": "screens",
+   "shape": "flat",
+   "hazards": [
+    "glass",
+    "holds_charge",
+    "mercury_lamp"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "projector",
+   "name": "projector",
+   "aliases": [
+    "projektor"
+   ],
+   "group": "screens",
+   "shape": "box",
+   "hazards": [
+    "mercury_lamp",
+    "glass"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "tablet",
+   "name": "tablet",
+   "aliases": [
+    "tablet",
+    "ipad"
+   ],
+   "group": "mobile",
+   "shape": "flat",
+   "hazards": [
+    "battery_lithium",
+    "glass"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "e_reader",
+   "name": "e-reader",
+   "aliases": [
+    "pembaca e-buku",
+    "kindle"
+   ],
+   "group": "mobile",
+   "shape": "flat",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "feature_phone",
+   "name": "feature phone",
+   "aliases": [
+    "telefon butang",
+    "telefon lama"
+   ],
+   "group": "mobile",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "smartwatch",
+   "name": "smartwatch",
+   "aliases": [
+    "jam pintar",
+    "fitness band"
+   ],
+   "group": "mobile",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "power_bank",
+   "name": "power bank",
+   "aliases": [
+    "bank kuasa",
+    "powerbank"
+   ],
+   "group": "mobile",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "earbuds",
+   "name": "wireless earbuds",
+   "aliases": [
+    "fon telinga tanpa wayar",
+    "earphones",
+    "airpods"
+   ],
+   "group": "mobile",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "headphones",
+   "name": "headphones",
+   "aliases": [
+    "fon kepala",
+    "headset",
+    "wired headphones"
+   ],
+   "group": "audio",
+   "shape": "round",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "phone_charger",
+   "name": "phone charger",
+   "aliases": [
+    "pengecas telefon",
+    "charger",
+    "adapter"
+   ],
+   "group": "mobile",
+   "shape": "small",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "usb_cable",
+   "name": "cable",
+   "aliases": [
+    "kabel",
+    "wayar usb",
+    "kabel pengecas"
+   ],
+   "group": "mobile",
+   "shape": "long",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "router",
+   "name": "router",
+   "aliases": [
+    "router wifi",
+    "modem",
+    "wifi router"
+   ],
+   "group": "network",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "network_switch",
+   "name": "network switch",
+   "aliases": [
+    "suis rangkaian",
+    "hub"
+   ],
+   "group": "network",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "set_top_box",
+   "name": "set-top box",
+   "aliases": [
+    "dekoder",
+    "astro decoder",
+    "tv box"
+   ],
+   "group": "network",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "landline_phone",
+   "name": "landline phone",
+   "aliases": [
+    "telefon rumah",
+    "telefon talian tetap"
+   ],
+   "group": "network",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "fax_machine",
+   "name": "fax machine",
+   "aliases": [
+    "mesin faks"
+   ],
+   "group": "office",
+   "shape": "box",
+   "hazards": [
+    "toner_ink"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "inkjet_printer",
+   "name": "inkjet printer",
+   "aliases": [
+    "pencetak inkjet"
+   ],
+   "group": "office",
+   "shape": "box",
+   "hazards": [
+    "toner_ink"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "photocopier",
+   "name": "photocopier",
+   "aliases": [
+    "mesin fotostat",
+    "mesin salin"
+   ],
+   "group": "office",
+   "shape": "tall_box",
+   "hazards": [
+    "toner_ink",
+    "holds_charge"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "scanner",
+   "name": "scanner",
+   "aliases": [
+    "pengimbas"
+   ],
+   "group": "office",
+   "shape": "flat",
+   "hazards": [
+    "glass",
+    "mercury_lamp"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "paper_shredder",
+   "name": "paper shredder",
+   "aliases": [
+    "mesin pencincang kertas"
+   ],
+   "group": "office",
+   "shape": "tall_box",
+   "hazards": [
+    "sharp_blades"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "laminator",
+   "name": "laminator",
+   "aliases": [
+    "mesin laminat"
+   ],
+   "group": "office",
+   "shape": "long",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "calculator",
+   "name": "calculator",
+   "aliases": [
+    "kalkulator"
+   ],
+   "group": "office",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "keyboard",
+   "name": "keyboard",
+   "aliases": [
+    "papan kekunci"
+   ],
+   "group": "computer",
+   "shape": "long",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "mouse",
+   "name": "computer mouse",
+   "aliases": [
+    "tetikus"
+   ],
+   "group": "computer",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "webcam",
+   "name": "webcam",
+   "aliases": [
+    "kamera web"
+   ],
+   "group": "computer",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "external_drive",
+   "name": "external hard drive",
+   "aliases": [
+    "cakera keras luaran",
+    "hard disk",
+    "pemacu luaran"
+   ],
+   "group": "computer",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "usb_drive",
+   "name": "usb drive",
+   "aliases": [
+    "pendrive",
+    "pemacu kilat"
+   ],
+   "group": "computer",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "ups",
+   "name": "ups battery backup",
+   "aliases": [
+    "ups",
+    "bekalan kuasa tanpa gangguan"
+   ],
+   "group": "computer",
+   "shape": "box",
+   "hazards": [
+    "battery_lead_acid",
+    "holds_charge"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "server",
+   "name": "server",
+   "aliases": [
+    "pelayan komputer"
+   ],
+   "group": "computer",
+   "shape": "tall_box",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "game_console",
+   "name": "game console",
+   "aliases": [
+    "konsol permainan",
+    "playstation",
+    "xbox"
+   ],
+   "group": "entertainment",
+   "shape": "box",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "handheld_console",
+   "name": "handheld game console",
+   "aliases": [
+    "konsol mudah alih",
+    "nintendo switch"
+   ],
+   "group": "entertainment",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "game_controller",
+   "name": "game controller",
+   "aliases": [
+    "alat kawalan permainan",
+    "joystick"
+   ],
+   "group": "entertainment",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "dvd_player",
+   "name": "dvd player",
+   "aliases": [
+    "pemain dvd",
+    "vcd player",
+    "blu-ray player"
+   ],
+   "group": "entertainment",
+   "shape": "flat",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "vcr",
+   "name": "video cassette recorder",
+   "aliases": [
+    "perakam video",
+    "vcr"
+   ],
+   "group": "entertainment",
+   "shape": "flat",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "radio",
+   "name": "radio",
+   "aliases": [
+    "radio lama"
+   ],
+   "group": "audio",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "speaker",
+   "name": "speaker",
+   "aliases": [
+    "pembesar suara",
+    "wired speaker"
+   ],
+   "group": "audio",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "amplifier",
+   "name": "amplifier",
+   "aliases": [
+    "penguat",
+    "hi-fi",
+    "stereo"
+   ],
+   "group": "audio",
+   "shape": "box",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "turntable",
+   "name": "turntable",
+   "aliases": [
+    "pemain piring hitam"
+   ],
+   "group": "audio",
+   "shape": "flat",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "cassette_player",
+   "name": "cassette player",
+   "aliases": [
+    "pemain kaset",
+    "walkman"
+   ],
+   "group": "audio",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "karaoke_set",
+   "name": "karaoke set",
+   "aliases": [
+    "set karaoke"
+   ],
+   "group": "audio",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "microphone",
+   "name": "microphone",
+   "aliases": [
+    "mikrofon"
+   ],
+   "group": "audio",
+   "shape": "long",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "digital_camera",
+   "name": "digital camera",
+   "aliases": [
+    "kamera digital",
+    "kamera"
+   ],
+   "group": "camera",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium",
+    "holds_charge"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "camcorder",
+   "name": "camcorder",
+   "aliases": [
+    "kamera video"
+   ],
+   "group": "camera",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "cctv_camera",
+   "name": "cctv camera",
+   "aliases": [
+    "kamera cctv"
+   ],
+   "group": "camera",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "drone",
+   "name": "drone",
+   "aliases": [
+    "dron"
+   ],
+   "group": "camera",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "remote_control",
+   "name": "remote control",
+   "aliases": [
+    "alat kawalan jauh",
+    "remote"
+   ],
+   "group": "small_items",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "wall_clock",
+   "name": "wall clock",
+   "aliases": [
+    "jam dinding"
+   ],
+   "group": "small_items",
+   "shape": "round",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "alarm_clock",
+   "name": "alarm clock",
+   "aliases": [
+    "jam loceng"
+   ],
+   "group": "small_items",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "torch",
+   "name": "torch",
+   "aliases": [
+    "lampu suluh",
+    "flashlight"
+   ],
+   "group": "lighting",
+   "shape": "long",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "desk_lamp",
+   "name": "desk lamp",
+   "aliases": [
+    "lampu meja"
+   ],
+   "group": "lighting",
+   "shape": "long",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "fluorescent_tube",
+   "name": "fluorescent tube",
+   "aliases": [
+    "lampu kalimantang",
+    "tiub pendarfluor"
+   ],
+   "group": "lighting",
+   "shape": "long",
+   "hazards": [
+    "mercury_lamp",
+    "glass"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "cfl_bulb",
+   "name": "energy-saving bulb",
+   "aliases": [
+    "mentol jimat tenaga",
+    "cfl"
+   ],
+   "group": "lighting",
+   "shape": "small",
+   "hazards": [
+    "mercury_lamp",
+    "glass"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "led_bulb",
+   "name": "led bulb",
+   "aliases": [
+    "mentol led",
+    "mentol"
+   ],
+   "group": "lighting",
+   "shape": "small",
+   "hazards": [
+    "glass"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "string_lights",
+   "name": "string lights",
+   "aliases": [
+    "lampu hiasan",
+    "lampu lip-lap"
+   ],
+   "group": "lighting",
+   "shape": "long",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "emergency_light",
+   "name": "emergency light",
+   "aliases": [
+    "lampu kecemasan"
+   ],
+   "group": "lighting",
+   "shape": "box",
+   "hazards": [
+    "battery_lead_acid"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "extension_cord",
+   "name": "extension cord",
+   "aliases": [
+    "soket sambungan",
+    "extension",
+    "palam sambungan"
+   ],
+   "group": "power",
+   "shape": "long",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "solar_panel",
+   "name": "solar panel",
+   "aliases": [
+    "panel solar"
+   ],
+   "group": "power",
+   "shape": "flat",
+   "hazards": [
+    "glass"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "car_battery",
+   "name": "car battery",
+   "aliases": [
+    "bateri kereta"
+   ],
+   "group": "power",
+   "shape": "box",
+   "hazards": [
+    "battery_lead_acid"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "loose_batteries",
+   "name": "loose batteries",
+   "aliases": [
+    "bateri",
+    "bateri aa",
+    "bateri terpakai"
+   ],
+   "group": "power",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "e_scooter",
+   "name": "electric scooter",
+   "aliases": [
+    "skuter elektrik",
+    "e-scooter",
+    "basikal elektrik"
+   ],
+   "group": "mobility",
+   "shape": "long",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "vape",
+   "name": "vape",
+   "aliases": [
+    "rokok elektronik",
+    "vape pen"
+   ],
+   "group": "small_items",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "power_drill",
+   "name": "power drill",
+   "aliases": [
+    "gerudi elektrik",
+    "drill"
+   ],
+   "group": "tools",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "angle_grinder",
+   "name": "angle grinder",
+   "aliases": [
+    "pengisar sudut",
+    "grinder"
+   ],
+   "group": "tools",
+   "shape": "small",
+   "hazards": [
+    "sharp_blades"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "electric_saw",
+   "name": "electric saw",
+   "aliases": [
+    "gergaji elektrik"
+   ],
+   "group": "tools",
+   "shape": "long",
+   "hazards": [
+    "sharp_blades"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "soldering_iron",
+   "name": "soldering iron",
+   "aliases": [
+    "besi pateri"
+   ],
+   "group": "tools",
+   "shape": "long",
+   "hazards": [
+    "heating_element"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "sewing_machine",
+   "name": "sewing machine",
+   "aliases": [
+    "mesin jahit"
+   ],
+   "group": "household",
+   "shape": "box",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "electric_toy",
+   "name": "electric toy",
+   "aliases": [
+    "mainan elektrik",
+    "mainan bateri",
+    "kereta kawalan jauh"
+   ],
+   "group": "household",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "mosquito_zapper",
+   "name": "mosquito zapper",
+   "aliases": [
+    "perangkap nyamuk elektrik",
+    "raket nyamuk"
+   ],
+   "group": "household",
+   "shape": "long",
+   "hazards": [
+    "battery_lithium",
+    "holds_charge"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "smoke_detector",
+   "name": "smoke detector",
+   "aliases": [
+    "pengesan asap"
+   ],
+   "group": "household",
+   "shape": "round",
+   "hazards": [
+    "radioactive_source"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "doorbell",
+   "name": "doorbell",
+   "aliases": [
+    "loceng pintu"
+   ],
+   "group": "household",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "aquarium_pump",
+   "name": "aquarium pump",
+   "aliases": [
+    "pam akuarium",
+    "pam air"
+   ],
+   "group": "household",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "water_pump",
+   "name": "water pump",
+   "aliases": [
+    "pam air rumah"
+   ],
+   "group": "household",
+   "shape": "cylinder",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "treadmill",
+   "name": "treadmill",
+   "aliases": [
+    "mesin larian"
+   ],
+   "group": "fitness",
+   "shape": "flat",
+   "hazards": [
+    "holds_charge"
+   ],
+   "reuse_whole": true
+  },
+  {
+   "id": "blood_pressure_monitor",
+   "name": "blood pressure monitor",
+   "aliases": [
+    "alat tekanan darah"
+   ],
+   "group": "medical",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "thermometer_digital",
+   "name": "digital thermometer",
+   "aliases": [
+    "termometer digital"
+   ],
+   "group": "medical",
+   "shape": "small",
+   "hazards": [],
+   "reuse_whole": true
+  },
+  {
+   "id": "atm_card_reader",
+   "name": "card terminal",
+   "aliases": [
+    "mesin kad",
+    "terminal kad"
+   ],
+   "group": "office",
+   "shape": "small",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "bluetooth_speaker",
+   "name": "bluetooth speaker",
+   "aliases": [
+    "pembesar suara bluetooth",
+    "wireless speaker",
+    "portable speaker",
+    "smart speaker"
+   ],
+   "group": "audio",
+   "shape": "cylinder",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  },
+  {
+   "id": "wireless_headphones",
+   "name": "wireless headphones",
+   "aliases": [
+    "bluetooth headphones",
+    "fon kepala tanpa wayar",
+    "bluetooth headset"
+   ],
+   "group": "audio",
+   "shape": "round",
+   "hazards": [
+    "battery_lithium"
+   ],
+   "reuse_whole": false
+  }
+ ],
+ "never_keep": [
+  "battery_lead_acid",
+  "battery_lithium",
+  "crt_leaded_glass",
+  "mercury_lamp",
+  "radioactive_source",
+  "refrigerant"
+ ]
+}

@@ -1,0 +1,8 @@
+.k-sketch { width: 100%; max-width: 10rem; aspect-ratio: 1; background: var(--k-surface-2); border: var(--k-rule) solid var(--k-line-soft); color: var(--k-text); }
+.k-sketch line, .k-sketch path, .k-sketch rect, .k-sketch circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.k-sketch .k-sketch__body { fill: var(--k-surface); stroke-width: 3; }
+.k-sketch .k-sketch__ground { stroke: var(--k-line-soft); stroke-dasharray: 4 4; }
+.k-sketch .k-sketch__paint line { stroke: var(--k-accent); stroke-width: 4; }
+.k-sketch .k-sketch__rope line { stroke-width: 3; stroke-dasharray: 3 3; }
+.k-sketch .k-sketch__fill { fill: var(--k-accent); }
+.k-sketch .k-sketch__leaf path { fill: var(--k-code-bg); stroke: var(--k-code); }

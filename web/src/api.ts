@@ -1,5 +1,5 @@
 // The only file that talks to the backend. Components and pages never fetch.
-import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Design, Inventory, ModelPart, OrgType, PriceChanges, UpcycleRun, WorthWhatIf } from './types';
+import type { Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Concept, Design, Ideas, Inventory, LlmUsage, ModelPart, OrgType, PriceChanges, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
 
 const BASE = import.meta.env.VITE_API_BASE ?? '';
@@ -47,12 +47,14 @@ export const api = {
   agentReply: (body: { agent_id: string; unplugged?: true; answer?: string; photo?: string }) => call<AgentRun>('/api/agent/reply', body),
   fleet: (body: { csv: string; org_type: OrgType }) => call<FleetData>('/api/fleet', body),
   worthWhatIf: (body: { model_id: string; fault_id: string } & PriceChanges) => call<WorthWhatIf>('/api/worth/whatif', body),
+  ideas: (session_id: string) => call<Ideas>('/api/ideas', { session_id }),
   inventory: () => call<Inventory & { note?: string }>('/api/upcycle/inventory'),
   upcycleStart: (body: { session_id?: string; model_id?: string; inventory: Inventory }) => call<UpcycleRun>('/api/upcycle/start', body),
   upcycleReply: (body: { upcycle_id: string; answers: string[] }) => call<UpcycleRun>('/api/upcycle/reply', body),
   designCheck: (body: { session_id?: string; model_id?: string; design: Design; inventory: Inventory }) => call<CheckResult>('/api/design/check', body),
   conceptStart: (body: { upcycle_id: string }) => call<Concept>('/api/concept', body),
   hi3dBalance: () => call<{ credits: number; spent_this_run: number; cap_this_run: number }>('/api/hi3d/balance'),
+  llmUsage: () => call<LlmUsage>('/api/llm/usage'),
   hi3dUsage: () => call<Hi3dUsage>('/api/hi3d/usage'),
   // Without approve_credits this only returns the price. With it, the job is sent and the credits are spent.
   hi3dGenerate: (body: { image_base64: string; mime: string; approve_credits?: number }) =>

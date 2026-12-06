@@ -9,10 +9,12 @@ export type Make3DProps = {
   hasConcept: boolean; quote: Hi3dQuote | null; balance: number | null; task: Hi3dTask | null; usage: Hi3dUsage | null;
   busy?: boolean; error?: string | null;
   onQuote: (source: 'concept' | File) => void; onApprove: (credits: number) => void;
+  /** Uses the drawing of the accepted design, already on the page, as the picture. Left out, the button is not shown. */
+  onUseDrawing?: () => void;
 };
 
 /** The user's own decision to turn the crafted object into a 3D model with Hi3D. Nothing is spent until the quoted price is approved. */
-export function Make3DPanel({ hasConcept, quote, balance, task, usage, busy = false, error, onQuote, onApprove }: Make3DProps) {
+export function Make3DPanel({ hasConcept, quote, balance, task, usage, busy = false, error, onQuote, onApprove, onUseDrawing }: Make3DProps) {
   const [photo, setPhoto] = useState<File | null>(null);
   const short = quote != null && balance != null && balance < quote.credits;
   return (
@@ -24,11 +26,12 @@ export function Make3DPanel({ hasConcept, quote, balance, task, usage, busy = fa
       {error && <p className="k-make3d__error" role="alert">{error}</p>}
       {!quote && !task && (
         <>
-          <p>Turn the object into a 3D model you can turn around and keep. It is made from one picture: the concept picture, or a photo of what you built.</p>
-          <PhotoDrop file={photo} onChange={setPhoto} disabled={busy} />
+          <p>Turn the object into a 3D model you can turn around and keep. It is made from one picture. You do not need a photo: the drawing of the design you just accepted can be used as it is. A photo of what you built gives a truer model.</p>
+          {onUseDrawing && <button type="button" className="k-button" disabled={busy} onClick={onUseDrawing}>{busy ? 'Asking…' : 'Use the drawing of this design'}</button>}
+          <PhotoDrop file={photo} onChange={setPhoto} disabled={busy} label="Or a photo of what you built" />
           <div className="k-make3d__row">
             <button type="button" className="k-make3d__alt" disabled={busy || !hasConcept} onClick={() => onQuote('concept')}>{hasConcept ? 'Use the concept picture' : 'No concept picture to use'}</button>
-            <button type="button" className="k-button" disabled={busy || !photo} onClick={() => photo && onQuote(photo)}>{busy ? 'Asking…' : 'Get the price'}</button>
+            <button type="button" className="k-button" disabled={busy || !photo} onClick={() => photo && onQuote(photo)}>{busy ? 'Asking…' : 'Get the price for the photo'}</button>
           </div>
           <p className="k-muted">Getting the price is free and sends nothing to Hi3D.</p>
         </>

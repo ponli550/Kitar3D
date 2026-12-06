@@ -9,3 +9,16 @@
 .k-unknown__sub h3 { font-family: var(--k-font-display); font-size: var(--k-text-lg); text-transform: uppercase; }
 .k-unknown__steps { margin: 0 0 var(--k-space-2); padding-left: var(--k-space-5); display: grid; gap: var(--k-space-2); }
 .k-unknown__link { justify-self: start; text-decoration: none; }
+
+.k-unknown h4 { margin: 0; font-family: var(--k-font-display); font-size: var(--k-text-md); text-transform: uppercase; }
+.k-unknown__hazards { margin: var(--k-space-2) 0; padding-left: var(--k-space-5); display: grid; gap: var(--k-space-1); }
+.k-unknown__ideas { display: grid; gap: var(--k-space-3); justify-items: start; padding-top: var(--k-space-3); border-top: var(--k-rule) solid var(--k-line-soft); }
+.k-unknown__ideas .k-unknown__sub { justify-self: stretch; margin-bottom: 0; }
+.k-unknown__refused { justify-self: stretch; display: grid; gap: var(--k-space-2); padding: var(--k-space-3); border: var(--k-rule) solid var(--k-danger); background: var(--k-danger-bg); }
+.k-unknown__idealist { justify-self: stretch; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--k-space-3); }
+.k-idea { display: grid; grid-template-columns: 10rem 1fr; gap: var(--k-space-3); align-items: start; padding: var(--k-space-3); border: var(--k-rule) solid var(--k-line-soft); }
+.k-idea__text { display: grid; gap: var(--k-space-2); }
+.k-idea__text ol { margin: 0; padding-left: var(--k-space-5); }
+.k-idea__sell a { margin-left: var(--k-space-2); }
+.k-unknown__dropped { justify-self: stretch; padding: var(--k-space-3); border: var(--k-rule) solid var(--k-code); background: var(--k-code-bg); }
+.k-unknown__dropped ul { margin: 0; padding-left: var(--k-space-5); }

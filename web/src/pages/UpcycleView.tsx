@@ -1,4 +1,5 @@
-import type { CheckResult, Concept, Handover, Inventory, UpcycleRun } from '../types';
+import { aiCostLine } from '../types';
+import type { CheckResult, Concept, Handover, Inventory, LlmUsage, UpcycleRun } from '../types';
 import { FlowDiagram } from '../components/FlowDiagram';
 import { upcycleRows, type UpcycleStage } from '../components/flows';
 import { InventoryPicker } from '../components/InventoryPicker';
@@ -20,11 +21,23 @@ export type UpcycleProps = {
   make3d?: Omit<Make3DProps, 'hasConcept' | 'busy'> | null;
   /** The accepted design is already kept in this browser. */
   saved?: boolean; onSave?: () => void; creditPrice?: string;
+  /** ILMU calls and tokens the server recorded. */
+  ai?: LlmUsage | null;
   onInventory: (value: Inventory) => void; onStart: () => void; onAnswer: (answers: string[]) => void;
   onConcept: () => void; onRevise: (change: string) => void; onApprove: () => void; onBack: () => void;
 };
 
 /** The upcycle studio: stock check, questions, design, check, concept. It only shows what the backend returned. */
+// The 3D drawing of the design that is on this page, saved as a picture on white paper. Null when there is no drawing (no WebGL).
+function drawingOf(title: string): Promise<File | null> {
+  const src = document.querySelector<HTMLCanvasElement>('.k-model3d__canvas');
+  if (!src || src.dataset.webgl === 'none' || !src.width) return Promise.resolve(null);
+  const out = document.createElement('canvas'); out.width = src.width; out.height = src.height;
+  const g = out.getContext('2d'); if (!g) return Promise.resolve(null);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height); g.drawImage(src, 0, 0);
+  return new Promise(done => out.toBlob(b => done(b ? new File([b], `${title}.png`, { type: 'image/png' }) : null), 'image/png'));
+}
+
 export function UpcycleView(p: UpcycleProps) {
   const design = p.concept?.design ?? p.run?.design ?? null;
   const stage: UpcycleStage = p.approved ? 'approved' : p.concept ? 'concept' : design ? (p.check && !p.check.ok ? 'refused' : 'design') : p.run ? 'questions' : 'inventory';
@@ -62,11 +75,11 @@ export function UpcycleView(p: UpcycleProps) {
             </div>
           </section>
         )}
-        {p.approved && p.make3d && <Make3DPanel {...p.make3d} hasConcept={p.concept?.image.state === 'ready'} busy={p.busy} />}
+        {p.approved && p.make3d && <Make3DPanel {...p.make3d} hasConcept={p.concept?.image.state === 'ready'} busy={p.busy} onUseDrawing={design ? () => void drawingOf(design.title).then(f => f && p.make3d!.onQuote(f)) : undefined} />}
         {p.approved && design && (
           <CostSheet creditPrice={p.creditPrice} product={design.title}
             jobs={p.make3d?.task && p.make3d.quote && p.make3d.task.state !== 'failed' ? [{ step: '3D model', task_id: p.make3d.task.task_id, credits: p.make3d.quote.credits }] : []}
-            notRecorded={['ILMU AI calls (not recorded yet)', ...(p.concept?.image.state === 'ready' ? ['The concept picture (its price is not recorded)'] : [])]} />
+            notRecorded={[aiCostLine(p.ai), ...(p.concept?.image.state === 'ready' ? ['The concept picture (its price is not recorded)'] : [])]} />
         )}
         {design && <DesignModel3D key={design.id} design={design} />}
             {design && <DesignViews key={`views-${design.id}`} design={design} />}

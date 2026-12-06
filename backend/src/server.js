@@ -1,7 +1,7 @@
 // HTTP layer only. Run with: node --env-file-if-exists=.env src/server.js
 import http from 'node:http';
 import { analyze, runAspect, feedback, designCheck, worthWhatIf, HttpError } from './pipeline.js';
-import { llmMode } from './llm.js';
+import { llmMode, llmUsageReport } from './llm.js';
 import { listModels, getModel } from './library.js';
 import * as hi3d from './hi3d.js';
 import { fleet } from './fleet.js';
@@ -9,6 +9,8 @@ import { startAgent, replyAgent } from './agent.js';
 import { inventoryDefaults, startUpcycle, replyUpcycle, reviseUpcycle, getUpcycle } from './upcycle.js';
 import { startConcept, reviseConcept, getConcept } from './concept.js';
 import { imageInfo } from './image.js';
+import { ideasFor } from './ideas.js';
+import { getSession } from './pipeline.js';
 
 const PORT = Number(process.env.PORT) || 8787;
 const MAX_BODY = 12 * 1024 * 1024; // room for one phone photo as base64
@@ -62,6 +64,8 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/upcycle/revise') return send(res, 200, await reviseUpcycle(await readJson(req)));
     if (req.method === 'GET' && pathname.startsWith('/api/upcycle/')) return send(res, 200, getUpcycle(decodeURIComponent(pathname.slice('/api/upcycle/'.length))));
     if (req.method === 'POST' && pathname === '/api/design/check') return send(res, 200, designCheck(await readJson(req)));
+    // Upcycle ideas for an item with no parts file: the AI invents, code drops anything that opens or powers the device.
+    if (req.method === 'POST' && pathname === '/api/ideas') { const b = await readJson(req); return send(res, 200, await ideasFor(typeof b.session_id === 'string' ? getSession(b.session_id) : null)); }
     if (req.method === 'POST' && pathname === '/api/worth/whatif') return send(res, 200, worthWhatIf(await readJson(req)));
     if (req.method === 'POST' && pathname === '/api/feedback') return send(res, 200, feedback(await readJson(req)));
     // Upcycle concept image: a checked design in, a picture out; typed changes go back to the agent.
@@ -69,6 +73,7 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/concept/revise') return send(res, 200, await reviseConcept(await readJson(req)));
     if (req.method === 'GET' && pathname === '/api/concept') return send(res, 200, getConcept({ concept_id: searchParams.get('concept_id'), version: searchParams.get('version') ?? undefined }));
     // Hi3D: a user turns their own photo into a 3D model, or splits a model into parts.
+    if (req.method === 'GET' && pathname === '/api/llm/usage') return send(res, 200, llmUsageReport());
     if (req.method === 'GET' && pathname === '/api/hi3d/usage') return send(res, 200, hi3d.usage());
     if (req.method === 'GET' && pathname === '/api/hi3d/balance') return send(res, 200, await hi3d.balance());
     if (req.method === 'GET' && pathname === '/api/hi3d/task') return send(res, 200, await hi3d.task(Object.fromEntries(searchParams)));

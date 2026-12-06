@@ -5,7 +5,7 @@ import './PhotoDrop.css';
 const MAX_MB = 8;
 
 /** One photo of the item. The photo stays in the browser until the form is sent. */
-export function PhotoDrop({ file, onChange, disabled = false }: { file: File | null; onChange: (file: File | null) => void; disabled?: boolean }) {
+export function PhotoDrop({ file, onChange, disabled = false, label = 'Photo of the item' }: { file: File | null; onChange: (file: File | null) => void; disabled?: boolean; label?: string }) {
   const id = useId();
   const [url, setUrl] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export function PhotoDrop({ file, onChange, disabled = false }: { file: File | n
         </figure>
       ) : (
         <>
-          <label className="k-photo__label" htmlFor={id}>Photo of the item</label>
+          <label className="k-photo__label" htmlFor={id}>{label}</label>
           <p className="k-muted">Drop a photo here or choose one. Up to {MAX_MB} MB. Optional if you describe the item.</p>
           <input id={id} className="k-photo__input" type="file" accept="image/*" capture="environment" disabled={disabled} onChange={e => { pick(e.target.files?.[0]); e.target.value = ''; }} />
         </>
