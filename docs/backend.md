@@ -88,7 +88,6 @@ Every suggestion passes all of them. Each writes a line to `hook_log`.
 | No burning flame-retardant plastic | Such parts are taken out of the burning route |
 | Repair worth it | The 50% rule in `src/worth.js` (repair cost over the price of a new unit, upper part cost). DIY-safe part under 50%: approve. Not DIY-safe and part + labour under 50%: teardown steps removed, job card added. Otherwise: deny, hand over to `upcycle`. A missing price gives `cannot_decide` naming the figure, never a guess. The working and sources are in `suggestion.worth`, also returned as top-level `worth` with a `headline` sentence the page can show as it is; the ratio is in `numbers`. When not worth fixing, top-level `handover` names `upcycle` and the session. The fan's `labour_rm` is empty until someone gets a quote from a kedai elektrik; fill in `labour_rm` and `labour_source` (shop name and date) and the shop tier starts working |
 | Checked design only | A suggestion's `design` must pass `checkDesign()`; if not, deny, the design is removed and the reasons are returned in `design_check` |
-| Repair worth it | A fault marked not worth repairing is denied and handed over |
 
 ## Keys
 
