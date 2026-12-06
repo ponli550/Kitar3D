@@ -46,3 +46,9 @@ export const EverythingCounted = meta.story({
 });
 
 export const NoPaidJobs = meta.story({ args: { jobs: [] } });
+
+/** On the settings page the credit price is typed once, above the sheets, so the sheet has no field for it. */
+export const PriceSetOnPage = meta.story({
+  args: { priceSetOnPage: true, creditPrice: '0.10' },
+  play: async ({ canvas }) => { await expect(canvas.queryByLabelText(/one Hi3D credit/)).toBeNull(); },
+});

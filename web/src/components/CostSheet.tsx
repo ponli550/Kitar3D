@@ -12,8 +12,9 @@ const amount = (s: string) => { const n = Number(s); return s.trim() !== '' && N
  * Credits come from the usage record. The price of a credit and the bought materials are typed in by the maker:
  * Kitar3D has no source for either, so it never fills them in. Costs it cannot see are listed, not counted as zero.
  */
-export function CostSheet({ product, jobs, notRecorded = [], creditPrice = '' }: { product: string; jobs: CostJob[]; notRecorded?: string[]; /** The price saved in Settings, used as the starting value. */ creditPrice?: string }) {
-  const [rate, setRate] = useState(creditPrice);
+export function CostSheet({ product, jobs, notRecorded = [], creditPrice = '', priceSetOnPage = false }: { product: string; jobs: CostJob[]; notRecorded?: string[]; /** The price saved in Settings, used as the starting value. */ creditPrice?: string; /** The page already has the credit price field, so the sheet uses that price and shows no field of its own. */ priceSetOnPage?: boolean }) {
+  const [typed, setRate] = useState(creditPrice);
+  const rate = priceSetOnPage ? creditPrice : typed;
   const [materials, setMaterials] = useState<Material[]>([]);
   const [nextId, setNextId] = useState(1);
   const credits = jobs.reduce((a, j) => a + j.credits, 0);
@@ -43,11 +44,13 @@ export function CostSheet({ product, jobs, notRecorded = [], creditPrice = '' }:
         {jobs.length > 0 && <tfoot><tr><th scope="row" colSpan={2}>Total</th><td className="k-cost__num">{credits}</td></tr></tfoot>}
       </table>
 
-      <label className="k-cost__field">
-        <span>What you paid for one Hi3D credit (RM)</span>
-        <input type="number" inputMode="decimal" min="0" step="0.01" value={rate} onChange={e => setRate(e.target.value)} placeholder="not entered" />
-        <small>From your own Hi3D receipt: amount paid divided by credits bought. Kitar3D does not know this.</small>
-      </label>
+      {!priceSetOnPage && (
+        <label className="k-cost__field">
+          <span>What you paid for one Hi3D credit (RM)</span>
+          <input type="number" inputMode="decimal" min="0" step="0.01" value={rate} onChange={e => setRate(e.target.value)} placeholder="not entered" />
+          <small>From your own Hi3D receipt: amount paid divided by credits bought. Kitar3D does not know this.</small>
+        </label>
+      )}
 
       <fieldset className="k-cost__materials">
         <legend>Things you bought for it</legend>

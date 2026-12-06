@@ -114,8 +114,8 @@ export default function App() {
     api.hi3dBalance().then(balance => setSpend(s => ({ ...s, balance })), () => setSpend(s => ({ ...s, balance: null })));
     api.hi3dUsage().then(usage => setSpend(s => ({ ...s, usage })), () => setSpend(s => ({ ...s, usage: null })));
   }, [route]);
-  if (route === 'settings') page = <SettingsView server={health} balance={spend.balance} usage={spend.usage} creditPrice={creditPrice} onCreditPrice={savePrice} />;
-  else if (route === 'about') page = <Landing creditPrice={creditPrice} models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} example={example} saved={saved} onRemoveSaved={id => keep(saved.filter(r => r.id !== id))} />;
+  if (route === 'settings') page = <SettingsView server={health} balance={spend.balance} usage={spend.usage} creditPrice={creditPrice} onCreditPrice={savePrice} saved={saved} onRemoveSaved={id => keep(saved.filter(r => r.id !== id))} />;
+  else if (route === 'about') page = <Landing models={health && health !== 'down' ? (health.models as { id: string; category: string }[]) : null} serverDown={health === 'down'} sample={sample} work={work} example={example} />;
   else if (route === 'assets') page = (
     <FleetView report={report} busy={busy} error={error} onReset={() => setReport(null)}
       onSubmit={(input: { csv: string; org_type: OrgType }) => go(() => api.fleet(input), setReport)} />

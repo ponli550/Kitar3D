@@ -2,9 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { DecisionBadge, type DecisionKind } from '../components/DecisionBadge';
 import { PartsSheet } from '../components/PartsSheet';
 import { Hi3dShowcase, type Hi3dWork } from '../components/Hi3dShowcase';
-import { CostSheet } from '../components/CostSheet';
 import { FleetReport, type FleetData } from '../components/FleetReport';
-import { SavedRecipes, type SavedRecipe } from '../components/SavedRecipes';
 import { ScrollScene, type SceneShape } from '../components/ScrollScene';
 import { setSound, whoosh, thud } from '../sound';
 import type { ModelPart } from '../types';
@@ -30,7 +28,7 @@ const LIMITS = [
 ];
 
 /** The page that says what Kitar3D is. The device list comes from the server; nothing on this page is a made-up figure. */
-export function Landing({ models, serverDown = false, sample = null, work = null, example = null, saved, onRemoveSaved, creditPrice = '' }: { creditPrice?: string; work?: Hi3dWork | null; example?: { input: string; report: FleetData } | null; saved?: SavedRecipe[]; onRemoveSaved?: (id: string) => void; models: { id: string; category: string }[] | null; serverDown?: boolean; sample?: { category: string; links: ModelPart[] } | null }) {
+export function Landing({ models, serverDown = false, sample = null, work = null, example = null }: { work?: Hi3dWork | null; example?: { input: string; report: FleetData } | null; models: { id: string; category: string }[] | null; serverDown?: boolean; sample?: { category: string; links: ModelPart[] } | null }) {
   const [active, setActive] = useState(-1);
   const [sound, setSoundOn] = useState(false);
   const last = useRef(-1);
@@ -101,7 +99,6 @@ export function Landing({ models, serverDown = false, sample = null, work = null
       )}
 
       {work && <Hi3dShowcase work={work} />}
-      {work && <CostSheet key={creditPrice} creditPrice={creditPrice} product={work.title} jobs={work.jobs} notRecorded={['ILMU AI calls (not recorded yet)']} />}
 
       {example && (
         <section className="k-land__org" aria-label="For organisations">
@@ -116,7 +113,6 @@ export function Landing({ models, serverDown = false, sample = null, work = null
         </section>
       )}
 
-      {saved && onRemoveSaved && <SavedRecipes recipes={saved} onRemove={onRemoveSaved} />}
 
       <section className="k-land__grid">
         <div className="k-card">

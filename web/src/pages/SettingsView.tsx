@@ -1,5 +1,7 @@
 import type { Hi3dUsage } from '../types';
 import { ConnectorGuide } from '../components/ConnectorGuide';
+import { CostSheet } from '../components/CostSheet';
+import { SavedRecipes, type SavedRecipe } from '../components/SavedRecipes';
 import './Settings.css';
 
 export type SettingsProps = {
@@ -8,6 +10,8 @@ export type SettingsProps = {
   usage: Hi3dUsage | null;
   /** What the maker paid for one Hi3D credit, in RM, as typed. Kept in this browser. */
   creditPrice: string; onCreditPrice: (value: string) => void;
+  /** Recipes kept in this browser. */
+  saved: SavedRecipe[]; onRemoveSaved: (id: string) => void;
 };
 
 // Shown so the plan is visible. None of these can be switched on from this page yet.
@@ -18,7 +22,7 @@ const LATER = [
 ];
 
 /** What Kitar3D is running on and what it has spent. Everything shown is read from the server; the only thing saved here is the credit price. */
-export function SettingsView({ server, balance, usage, creditPrice, onCreditPrice }: SettingsProps) {
+export function SettingsView({ server, balance, usage, creditPrice, onCreditPrice, saved, onRemoveSaved }: SettingsProps) {
   const up = server && server !== 'down' ? server : null;
   const byProduct = new Map<string, { jobs: number; credits: number }>();
   for (const e of usage?.entries ?? []) {
@@ -65,6 +69,14 @@ export function SettingsView({ server, balance, usage, creditPrice, onCreditPric
         </table>
         <p className="k-muted">ILMU calls are not recorded yet, so they are not in any cost shown by Kitar3D.</p>
       </section>
+
+      {[...byProduct].filter(([name]) => name !== 'not linked to a product').map(([name]) => (
+        <CostSheet key={name} priceSetOnPage creditPrice={creditPrice} product={name}
+          jobs={(usage?.entries ?? []).filter(e => e.product === name).map(e => ({ step: e.kind === 'image' ? 'Picture' : e.kind === 'generate' ? '3D model' : e.kind, task_id: e.task_id, credits: Number(e.credits) || 0 }))}
+          notRecorded={['ILMU AI calls (not recorded yet)']} />
+      ))}
+
+      <SavedRecipes recipes={saved} onRemove={onRemoveSaved} />
 
       <ConnectorGuide recorded={(usage?.entries ?? []).map(e => ({ step: e.kind === 'image' ? 'Picture' : e.kind === 'generate' ? '3D model' : e.kind, task_id: e.task_id, credits: Number(e.credits) || 0 }))} />
 

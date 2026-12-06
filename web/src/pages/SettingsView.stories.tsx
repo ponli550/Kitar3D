@@ -8,13 +8,13 @@ import type { Hi3dUsage } from '../types';
 // The balance and the usage record are the server's own, captured. The credit price starts empty: Kitar3D has no source for it.
 const meta = preview.meta({
   component: SettingsView,
-  args: { server: { llm: 'ilmu', hi3d: true }, balance, usage: usage as Hi3dUsage, creditPrice: '', onCreditPrice: fn() },
+  args: { server: { llm: 'ilmu', hi3d: true }, balance, usage: usage as Hi3dUsage, creditPrice: '', onCreditPrice: fn(), saved: [], onRemoveSaved: fn() },
 });
 
 export const NoCreditPrice = meta.story({
   play: async ({ canvas, args }) => {
     await expect(canvas.getByText('enter the credit price')).toBeVisible();
-    await expect(canvas.getByText('hanging-planter')).toBeVisible();
+    await expect(canvas.getAllByText('hanging-planter').length).toBeGreaterThan(0);
     await userEvent.type(canvas.getByLabelText(/one Hi3D credit/), '1');
     await expect(args.onCreditPrice).toHaveBeenCalled();
     for (const b of canvas.getAllByRole('button', { name: 'Not built' })) await expect(b).toBeDisabled();
@@ -24,7 +24,7 @@ export const NoCreditPrice = meta.story({
 /** The price here is typed in for the story, the way a maker would type their own. */
 export const CreditPriceEntered = meta.story({
   args: { creditPrice: '0.10' },
-  play: async ({ canvas }) => { await expect(canvas.getAllByText('RM 4.90').length).toBe(2); },
+  play: async ({ canvas }) => { await expect(canvas.getAllByText('RM 4.90').length).toBeGreaterThanOrEqual(2); await expect(canvas.getByText('at least RM 4.90')).toBeVisible(); },
 });
 
 export const StandInAiAndNoHi3D = meta.story({ args: { server: { llm: 'mock', hi3d: false }, balance: null } });
