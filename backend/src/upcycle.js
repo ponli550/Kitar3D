@@ -20,7 +20,7 @@ import {
 } from './design.js';
 import { mockPropose, mockRevise, NoFitError, DEFAULT_OPTS } from './design-mock.js';
 
-const sessions = new Map();
+export const sessions = new Map();
 const MAX_ATTEMPTS = 3;   // design writes per turn before falling back
 const MAX_QUESTIONS = 2;  // questions the agent may ask in total
 const MAX_REVISIONS = 10;

@@ -24,7 +24,7 @@ const MAX_REVISIONS = 8;     // each revision costs AI calls and maybe an image
 const MAX_CHANGE = 300;
 const KEEP_IMAGES = 4;       // older versions keep their design but drop the picture, to bound memory
 const MAX_CONCEPTS = 30;
-const concepts = new Map();
+export const concepts = new Map();
 
 // Text that goes into the image prompt: letters, digits and simple punctuation only.
 const clean = (s, max = 60) => String(s ?? '').replace(/[^\p{L}\p{N} ,.'()-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max);

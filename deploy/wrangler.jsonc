@@ -1,0 +1,14 @@
+{
+  // Kitar3D on Cloudflare Workers: the built web app as static files, /api run by the backend code inside a Durable Object.
+  "name": "kitar3d",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "node gen-data.mjs" },
+  "alias": { "node:fs": "./src/fs-shim.js" },
+  "define": { "import.meta.dirname": "\"/app/src\"", "import.meta.url": "\"file:///app/src/module.js\"" },
+  "assets": { "directory": "../web/dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "BACKEND", "class_name": "Backend" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backend"] }],
+  "observability": { "enabled": true }
+}

@@ -19,7 +19,7 @@ export const MAX_STEPS = 8;
 const MIN_ITEM_CONFIDENCE = 0.6;
 const MAX_NOT_CONFIRMED = 2;
 const UNPLUG_QUESTION = 'Is the plug out of the wall socket? Confirm before any step is shown.';
-const runs = new Map();
+export const runs = new Map();
 
 // ---- tools: one list, passed to the model and run by code ----
 
