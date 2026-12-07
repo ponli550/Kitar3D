@@ -85,7 +85,12 @@ export function SettingsView({ server, balance, usage, creditPrice, onCreditPric
                 </table>
               )}
               {viewing?.url && <ModelViewer src={viewing.url} title="Your Hi3D model" credit={`Hi3D job ${viewing.task_id}`} />}
-              {viewing && !viewing.url && <p role="alert">Hi3D gave no file for that job.</p>}
+              {viewing && !viewing.url && (
+                <p role="alert">
+                  {viewing.message ?? 'Hi3D gave no file for that job.'}
+                  {viewing.model_page && <> <a href={viewing.model_page} target="_blank" rel="noreferrer">Open it on Hi3D</a></>}
+                </p>
+              )}
               <button type="button" className="k-settings__disconnect" onClick={onDisconnect}>Disconnect</button>
             </>
           )}

@@ -170,5 +170,5 @@ export type AspectResult = {
 
 // Hi3D: picture to 3D model (backend/src/hi3d.js). Every paid job needs the quoted price sent back first.
 export type Hi3dQuote = { model: string; resolution: string; textured: boolean; credits: number };
-export type Hi3dTask = { kind: string; task_id: string; state: string; url: string | null; cover_url: string | null; credits_consumed: number | null; done: boolean; message?: string | null; model_page?: string | null };
+export type Hi3dTask = { kind: string; task_id: string; state: string; url: string | null; cover_url: string | null; credits_consumed: number | null; done: boolean; message?: string | null; model_page?: string | null; /** True when Hi3D's link to the file has stopped working. */ expired?: boolean };
 export type Hi3dUsage = { entries: { at: string; via: string; kind: string; task_id: string; credits: number; output?: string; product?: string }[]; totals: { jobs: number; credits: number } };

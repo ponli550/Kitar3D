@@ -12,9 +12,11 @@ const answers = {
   create_generation: () => ({ task_id: 'modeltask001' }),
   get_task: a => a.task_id === 'pictask0001'
     ? { task_type: 'image2d', status: 'succeeded', preview_url: 'https://files.example/0.png', assets: [{ name: '0.png', format: 'PNG', url: 'https://files.example/0.png' }], actual_points: null }
+    : /^(old|new)model/.test(a.task_id) ? { task_type: 'model3d', status: 'succeeded', model_page_url: 'https://www.hi3d.ai/3d-model/' + a.task_id,
+        assets: [{ format: 'GLB', url: `http://127.0.0.1:${fake.address().port}/files/${a.task_id.slice(0, 3)}/preview/GLB0.glb` }] }
     : { task_type: 'model3d', status: 'running', stage: 'geometry', progress: 40, assets: [] },
 };
-const fake = http.createServer((q, s) => { let b = ''; q.on('data', c => b += c); q.on('end', () => {
+const fake = http.createServer((q, s) => { if (q.url.startsWith('/files/')) { s.writeHead(q.url.startsWith('/files/old') ? 403 : 200); return s.end(); } let b = ''; q.on('data', c => b += c); q.on('end', () => {
   const m = JSON.parse(b); if (!('id' in m)) { s.writeHead(202); return s.end(); }
   let result = {};
   if (m.method === 'tools/call') { calls.push(m.params.name); result = { structuredContent: answers[m.params.name](m.params.arguments) }; }
@@ -113,4 +115,12 @@ test('make one item over HTTP: the picture description comes from the stored ite
     assert.equal((await post({ session_id: 'nope', idea: one })).status, 404);
     assert.equal((await post({ session_id: 'sess_kettle', idea: one }, { 'content-type': 'application/json' })).status, 401);
   } finally { await new Promise(r => server.close(r)); }
+});
+
+test('own model: a file link Hi3D has let expire is reported as expired, not handed to the viewer', async () => {
+  const fresh = await own.task(req(), { task_id: 'newmodel0001' });
+  assert.equal(fresh.expired, false); assert.match(fresh.url, /\/files\/new\/preview\/GLB0\.glb$/);
+  const old = await own.task(req(), { task_id: 'oldmodel0001' });
+  assert.deepEqual([old.url, old.expired, old.state, old.model_page], [null, true, 'success', 'https://www.hi3d.ai/3d-model/oldmodel0001']);
+  assert.match(old.message, /download link has expired/);
 });

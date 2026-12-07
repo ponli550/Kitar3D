@@ -213,6 +213,17 @@ export async function modelFromPicture(req, { picture_task_id, approve_credits }
     label: q => ({ model: `hi3d${q.parameters?.version ?? ''}`, resolution: q.parameters?.model_type ?? 'quality', textured: q.parameters?.generation_type !== 'model_only' }) });
 }
 
+/**
+ * Whether a Hi3D file link still opens. Hi3D signs each link once, when the job finishes, and hands the same link back
+ * afterwards (get_task and get_task_outputs both returned a link that answered 403 "expired" on 7 Dec 2026, for a model
+ * made the day before). Only a plain refusal counts as gone: if the check itself cannot run, the link is kept.
+ */
+async function linkOpens(url) {
+  try { const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(4000) }); return ![401, 403, 404, 410].includes(r.status); }
+  catch { return true; }
+}
+const EXPIRED = 'Hi3D no longer serves the file for this job: its download link has expired, and Hi3D gives out no new one. The model itself is still in your Hi3D account.';
+
 /** A job's state, in the shape the page already reads. The model file is Hi3D's smaller preview copy when there is one. */
 export async function task(req, { task_id }) {
   if (!task_id) throw new HttpError(400, 'task_id is required.');
@@ -225,9 +236,11 @@ export async function task(req, { task_id }) {
       url: d.status === 'succeeded' ? img : null, cover_url: null, credits_consumed: d.actual_points ?? null, done, model_page: null, message: d.error?.message ?? null, account: 'yours' };
   }
   const glbs = (d.assets || []).filter(a => a.format === 'GLB');
-  const url = d.status === 'succeeded' ? (glbs.find(a => a.url.includes('/preview/')) ?? glbs[0])?.url ?? null : null;
+  const link = d.status === 'succeeded' ? (glbs.find(a => a.url.includes('/preview/')) ?? glbs[0])?.url ?? null : null;
+  const expired = !!link && !(await linkOpens(link));
+  const url = expired ? null : link;
   return { kind: 'generate', task_id, state: d.status === 'succeeded' ? 'success' : d.status === 'failed' ? 'failed' : `${d.stage || d.status}${d.progress != null ? ` ${d.progress}%` : ''}`,
-    url, cover_url: d.preview_url ?? null, credits_consumed: d.actual_points ?? null, done, model_page: d.model_page_url ?? null, message: d.error?.message ?? null, account: 'yours' };
+    url, cover_url: d.preview_url ?? null, credits_consumed: d.actual_points ?? null, done, model_page: d.model_page_url ?? null, message: expired ? EXPIRED : d.error?.message ?? null, expired, account: 'yours' };
 }
 
 /** What the signed-in user has made with Hi3D, newest first. It is read from Hi3D each time; Kitar3D keeps no copy. */

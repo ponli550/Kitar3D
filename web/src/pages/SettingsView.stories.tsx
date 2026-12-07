@@ -84,3 +84,13 @@ export const OwnCreations = meta.story({
     await expect(canvas.getByRole('link', { name: 'On Hi3D: 3D model aaaaaaaa' })).toHaveAttribute('href', expect.stringContaining('hi3d.ai/3d-model'));
   },
 });
+
+/** "View here" on an older model: Hi3D's link to the file has expired, so the page says so and points at Hi3D instead of showing an empty viewer. */
+export const OwnCreationLinkExpired = meta.story({
+  args: { ...OwnCreations.input.args, viewing: { kind: 'generate', task_id: 'aaaaaaaa11112222', state: 'success', url: null, cover_url: null, credits_consumed: null, done: true, expired: true,
+    message: 'Hi3D no longer serves the file for this job: its download link has expired, and Hi3D gives out no new one. The model itself is still in your Hi3D account.', model_page: 'https://www.hi3d.ai/3d-model/aaaaaaaa11112222' } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('alert')).toHaveTextContent(/download link has expired/);
+    await expect(canvas.getByRole('link', { name: 'Open it on Hi3D' })).toHaveAttribute('href', 'https://www.hi3d.ai/3d-model/aaaaaaaa11112222');
+  },
+});
