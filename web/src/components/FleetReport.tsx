@@ -14,15 +14,17 @@ export type FleetData = {
     hazards: Record<string, number> };
   by_device: Row[];
   unmatched: { rows: number; devices: number; items: { category: string | null; quantity: number; asset_id: string | null }[] };
+  /** Rows whose quantity is not a whole number above zero. Listed as written, never counted as one. */
+  unread_quantity?: { rows: number; items: { category: string | null; quantity: string; asset_id: string | null }[] };
   caveats: string[];
 };
 const n = (v: number) => v.toLocaleString('en-MY', { maximumFractionDigits: 1 });
 
-/** An asset list turned into totals. Rows that matched nothing are listed, not counted. */
+/** An asset list turned into totals. Rows that matched nothing, or whose quantity cannot be read, are listed, not counted. */
 export function FleetReport({ report }: { report: FleetData }) {
   const t = report.totals;
   const way = t.recovery.put_another_way;
-  if (t.devices === 0) return <section className="k-fleet k-card"><h2 className="k-title">Report</h2><p className="k-muted">No row in the list matched a device type Kitar3D knows.</p><Unmatched report={report} /></section>;
+  if (t.devices === 0) return <section className="k-fleet k-card"><h2 className="k-title">Report</h2><p className="k-muted">No row in the list could be counted.</p><Unread report={report} /><Unmatched report={report} /></section>;
   return (
     <section className="k-fleet" aria-label="Fleet report">
       <header className="k-fleet__head k-card">
@@ -55,9 +57,22 @@ export function FleetReport({ report }: { report: FleetData }) {
         ))}</tbody>
       </table>
       <div className="k-card"><h3 className="k-fleet__h">Devices that contain</h3><ul className="k-fleet__hazards">{Object.entries(t.hazards).map(([h, c]) => <li key={h}><span className="k-fleet__count">{n(c)}</span> {h.replace(/_/g, ' ')}</li>)}</ul></div>
+      <Unread report={report} />
       <Unmatched report={report} />
       <div className="k-card"><h3 className="k-fleet__h">Read these with the figures</h3><ul className="k-fleet__caveats">{report.caveats.map(c => <li key={c}>{c}</li>)}</ul></div>
     </section>
+  );
+}
+
+function Unread({ report }: { report: FleetData }) {
+  const u = report.unread_quantity;
+  if (!u || u.rows === 0) return null;
+  return (
+    <div className="k-card k-fleet__unmatched">
+      <h3 className="k-fleet__h">Quantity not read · not counted</h3>
+      <p className="k-muted">{u.rows} {u.rows === 1 ? 'row' : 'rows'}. A quantity must be a whole number above zero. Put quotes around a number with a comma in it: "1,200".</p>
+      <ul>{u.items.map((i, k) => <li key={k}>{i.asset_id ? `${i.asset_id}: ` : ''}{i.category ?? 'no type given'}, quantity given as "{i.quantity}"</li>)}</ul>
+    </div>
   );
 }
 

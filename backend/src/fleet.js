@@ -34,7 +34,19 @@ export function parseCsv(text) {
   const find = names => head.findIndex(h => names.includes(h));
   const ci = find(COLS.category), qi = find(COLS.quantity), ai = find(COLS.asset_id);
   if (ci < 0) throw new HttpError(400, `The CSV needs a column named one of: ${COLS.category.join(', ')}.`);
-  return rows.slice(1).map(r => ({ category: r[ci], quantity: qi >= 0 ? r[qi] : 1, asset_id: ai >= 0 ? r[ai] : null }));
+  return rows.slice(1).map(r => ({ category: r[ci], quantity: qi >= 0 ? r[qi] : 1, asset_id: ai >= 0 ? r[ai] : null,
+    // More filled cells than the header has: a comma inside a value split the row, so no cell can be trusted.
+    ...(r.slice(head.length).some(c => c) ? { split: r.slice(Math.max(qi, 0)).join(',') } : {}) }));
+}
+
+// How many devices a row stands for. Nothing given means one device per row. "1,200" and "1 200" are read as 1200.
+// Anything else that is not a whole number above zero gives null: the row is listed, not counted.
+export function readQuantity(value) {
+  const s = String(value ?? '').trim();
+  if (!s) return 1;
+  if (!/^(\d+|\d{1,3}([, ]\d{3})+)(\.0{1,2})?$/.test(s)) return null;
+  const n = Number(s.replace(/[, ]/g, ''));
+  return n > 0 && Number.isSafeInteger(n) ? n : null;
 }
 
 const pick = (numbers, id) => numbers.find(n => n.id === id)?.value ?? null;
@@ -46,9 +58,10 @@ export function fleet({ items, csv, org_type = 'government' }) {
   if (!Array.isArray(list) || !list.length) throw new HttpError(400, 'Send items (a list) or csv (text).');
   if (list.length > MAX_ROWS) throw new HttpError(413, `At most ${MAX_ROWS} rows.`);
 
-  const groups = new Map(); const unmatched = [];
+  const groups = new Map(); const unmatched = [], unread = [];
   for (const row of list) {
-    const qty = Math.max(1, Math.floor(Number(row.quantity) || 1));
+    const qty = row.split ? null : readQuantity(row.quantity);
+    if (qty === null) { unread.push({ category: row.category ?? null, quantity: String(row.split ?? row.quantity), asset_id: row.asset_id ?? null }); continue; }
     const { model } = matchModel({ category: row.category });
     if (!model) { unmatched.push({ category: row.category ?? null, quantity: qty, asset_id: row.asset_id ?? null }); continue; }
     const g = groups.get(model.id) || { model, quantity: 0, asset_ids: [] };
@@ -97,7 +110,8 @@ export function fleet({ items, csv, org_type = 'government' }) {
     totals: { ...t, what_if_burn: { simulation_only: true, recommended: false, ...t.what_if_burn } },
     by_device,
     unmatched: { rows: unmatched.length, devices: unmatched.reduce((a, u) => a + u.quantity, 0), items: unmatched.slice(0, 200) },
-    caveats: ['Masses and prices marked as estimates in the device files carry through to these totals.', 'Unmatched rows are not counted in any total.',
+    unread_quantity: { rows: unread.length, items: unread.slice(0, 200) },
+    caveats: ['Masses and prices marked as estimates in the device files carry through to these totals.', 'Unmatched rows, and rows whose quantity could not be read, are not counted in any total.',
       'Device masses are those of one typical published device per type, not of the listed assets.',
       'Parts whose mass is not in the source are listed but not weighed, so mass kept in use is a lower bound.', 'Burning and landfill figures are a simulation, not a recommendation.',
       'Carbon figures cover plastics, steel, aluminium, copper and plain glass only. Circuit boards, batteries and display panels have no published factor per kg and are reported as mass not counted.',

@@ -10,7 +10,7 @@ const { allocate, totalMass, optionNumbers, burnWhatIf, hazardFlags } = await im
 const { assess } = await import('../src/aspects/total-loss.js');
 const { runHooks } = await import('../src/hooks.js');
 const { emptySuggestion } = await import('../src/contracts.js');
-const { fleet, parseCsv } = await import('../src/fleet.js');
+const { fleet, parseCsv, readQuantity } = await import('../src/fleet.js');
 const { aspects, ORDER, TOTAL_LOSS_ORDER } = await import('../src/aspects/index.js');
 
 const laptop = () => getModel('laptop');
@@ -144,6 +144,21 @@ test('fleet: a CSV in Malay gives totals; unknown rows are listed, not guessed',
   assert.equal(way.tree_seedlings_10y_max, Math.floor(r.totals.recovery.co2e_avoided_max_kg / way.kg_co2_per_tree));
   assert.match(way.source, /epa\.gov/);
   assert.throws(() => fleet({ items: [] }), /Send items/);
+});
+
+test('fleet: a quantity that cannot be read is listed, never counted as one', () => {
+  for (const [given, want] of [['10', 10], [10, 10], ['1,200', 1200], ['1 200', 1200], ['12,345,678', 12345678], ['5.0', 5], ['', 1], [undefined, 1], [null, 1]]) assert.equal(readQuantity(given), want, `${given}`);
+  for (const bad of ['-5', -5, '0', 0, 'abc', '2.5', 2.5, '10 unit', '1,20', '1.000', '1e3']) assert.equal(readQuantity(bad), null, `${bad}`);
+  const r = fleet({ csv: 'No Siri,Jenis,Kuantiti\nA1,Komputer Riba,"1,200"\nA2,Telefon Bimbit,-5\nA3,Pencetak,abc\nA4,Komputer Riba,3,,\nA5,Komputer Meja,1,200\n' });
+  assert.equal(r.totals.devices, 1203);
+  assert.deepEqual(r.by_device.map(d => d.model_id), ['laptop']);
+  assert.deepEqual(r.unread_quantity, { rows: 3, items: [
+    { category: 'Telefon Bimbit', quantity: '-5', asset_id: 'A2' }, { category: 'Pencetak', quantity: 'abc', asset_id: 'A3' }, { category: 'Komputer Meja', quantity: '1,200', asset_id: 'A5' }] });
+  assert.equal(r.unmatched.rows, 0);
+  // No quantity column at all: one device per row.
+  const one = fleet({ csv: 'jenis\nKomputer Riba\nKomputer Riba\n' });
+  assert.equal(one.totals.devices, 2);
+  assert.equal(one.unread_quantity.rows, 0);
 });
 
 const STATED = { laptop: 2.778, 'desktop-pc': 10.472, smartphone: 0.16, 'office-printer': 8.243, 'microwave-oven': 10.599 };

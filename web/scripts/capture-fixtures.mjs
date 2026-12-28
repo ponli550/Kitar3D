@@ -66,6 +66,10 @@ if (!branch) {
   // An example asset list. The list is an example; every figure worked out from it is the backend's.
   const csv = 'No Siri,Jenis,Kuantiti\nA-001,Komputer Riba,120\nA-002,Komputer Meja,80\nA-003,Telefon Bimbit,40\nA-004,Pencetak,15\nA-005,Ketuhar Gelombang Mikro,3\nA-006,Laser printer,4\nA-007,Kerusi,6\n';
   save('fleet.government', { input_csv: csv, ...fleet({ csv, org_type: 'government' }) });
+  const mistyped = 'No Siri,Jenis,Kuantiti\nA-001,Komputer Riba,"1,200"\nA-002,Telefon Bimbit,-5\nA-003,Pencetak,abc\nA-004,Komputer Meja,1,200\n';
+  save('fleet.unread-quantity', { input_csv: mistyped, ...fleet({ csv: mistyped, org_type: 'government' }) });
+  const none = 'No Siri,Jenis,Kuantiti\nA-001,Pencetak,abc\n';
+  save('fleet.none-counted', { input_csv: none, ...fleet({ csv: none, org_type: 'government' }) });
 }
 
 // Diagnosis agent and the 50% rule (issues #3 and #4).
