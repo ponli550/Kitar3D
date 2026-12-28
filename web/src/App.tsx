@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { api, fileToDataUrl, pictureFile, type Health } from './api';
 import type { Making, Hi3dQuote, Hi3dTask, Hi3dUsage, AgentRun, Analysis, Aspect, AspectResult, CheckResult, Combined, CombineMake, Concept, Handover, Ideas, Inventory, LlmUsage, OwnCreation, OwnHi3d, TokenPrice, ModelPart, OrgType, UpcycleRun, WorthWhatIf } from './types';
 import type { FleetData } from './components/FleetReport';
@@ -155,6 +155,18 @@ export default function App() {
     setM3d(m => ({ ...m, task: { kind: 'generate', task_id: r.task_id!, state: 'submitted', url: null, cover_url: null, credits_consumed: null, done: false } }));
     poll(r.task_id);
   });
+
+  // A new result opens at its top, where the verdict is, not at the scroll position of the form it replaced. Unplugging,
+  // a what-if and a revised design change only part of a screen, so they stay where they are.
+  const itemView = up ? `upcycle ${up.approved ? 'approved' : up.concept ? 'concept' : up.run?.design ? 'design' : up.run ? 'questions' : 'stock'}`
+    : off ? 'written off' : run ? `diagnosis ${run.agent_id} ${run.worth ? 'verdict' : ''}` : unknown ? 'unknown' : 'start';
+  const view = `${itemView} / ${report ? 'report' : 'list'}`;
+  const shownView = useRef(view);
+  useLayoutEffect(() => {
+    if (shownView.current === view) return;
+    shownView.current = view;
+    window.scrollTo(0, 0);
+  }, [view]);
 
   useEffect(() => { keepWork({ run, whatIf, unknown, ideas, up, off, task: m3d.task }); }, [run, whatIf, unknown, ideas, up, off, m3d.task]);
   // A Hi3D job that was still building when the page was refreshed is picked up again.
